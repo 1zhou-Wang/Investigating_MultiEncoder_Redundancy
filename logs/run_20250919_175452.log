@@ -1,0 +1,80 @@
+2025-09-19 17:54:55.932 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:48 - Masking features from vision tower [0, 1, 2]
+2025-09-19 17:54:55.933 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: clip-448 with index: 0
+2025-09-19 17:55:00.266 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 17:55:00.266 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 17:55:34.370 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: probability tensor contains either `inf`, `nan` or element < 0, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f6cbdcab250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f6cbdcaa0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f6cbdcaa050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/18.jpg'}, {'type': 'text', 'value': 'Is the word in...
+               │     └ <function BaseModel.generate at 0x7f6cd886a9e0>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f6cbdc9fc40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/18.jpg'}, {'type': 'text', 'value': 'Is the word in...
+           │    └ <function Eagle.generate_inner at 0x7f6cbde87760>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f6cbdc9fc40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f6cbc1057e0>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f6cbdc9fc40>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f6cbc105750>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 152, in generate
+    return super().generate(
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'position_ids': None, 'attention_mask': None, 'inputs_embeds': tensor([[[ 0.0018, -0.0042,  0.0052,  ..., -0.0114,  0.0004, ...
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function GenerationMixin.generate at 0x7f6cd6922710>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/generation/utils.py", line 1520, in generate
+    return self.sample(
+           │    └ <function GenerationMixin.sample at 0x7f6cd69229e0>
+           └ EagleLlamaForCausalLM(
+               (model): EagleLlamaModel(
+                 (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/generation/utils.py", line 2653, in sample
+    next_tokens = torch.multinomial(probs, num_samples=1).squeeze(1)
+                  │     │           └ tensor([[nan, nan, nan,  ..., nan, nan, nan]], device='cuda:0')
+                  │     └ <built-in method multinomial of type object at 0x7f6db7431840>
+                  └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+
+RuntimeError: probability tensor contains either `inf`, `nan` or element < 0
+gle/lib/python3.10/site-packages/torch/__init__.py'>
+
+RuntimeError: probability tensor contains either `inf`, `nan` or element < 0

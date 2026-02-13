@@ -1,0 +1,47 @@
+2025-08-22 16:21:31.587 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkpoints/cambrian-13b
+2025-08-22 16:21:32.370 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 16:21:32.370 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 16:21:32.371 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-22 16:21:32.371 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 16:21:33.090 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-08-22 16:21:33.090 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 16:21:33.529 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-08-22 16:21:33.529 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 16:21:33.557 | INFO     | vlmeval.vlm.cambrian.model.language_model.cambrian_llama:__init__:69 - masked_index: []
+2025-08-22 16:23:29.648 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-08-22 16:40:26.313 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+nTower image size of 518 with 378
+2025-08-22 16:40:26.313 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 16:40:26.314 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': False, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 16:40:26.908 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: https://dashscope.aliyuncs.com/compatible-mode/v1
+2025-08-22 16:40:31.940 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 401 - {'error': {'message': "You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). ", 'type': 'invalid_request_error', 'param': None, 'code': None}, 'request_id': '390150c0-f2aa-97bd-a0fa-c1330cc3989b'}
+2025-08-22 16:40:44.179 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 401 - {'error': {'message': "You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). ", 'type': 'invalid_request_error', 'param': None, 'code': None}, 'request_id': '387a76dc-74e1-9124-8a5f-c425506d9735'}
+2025-08-22 16:40:52.107 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 401 - {'error': {'message': "You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). ", 'type': 'invalid_request_error', 'param': None, 'code': None}, 'request_id': '1801f803-199a-934f-b03c-955d9595fdaf'}
+2025-08-22 16:40:57.580 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset MME combination failed: argument of type 'AuthenticationError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fdf96c300d0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 4, 'verbose': False, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_MME.xlsx'
+                   │       └ <function ImageYORNDataset.evaluate at 0x7fdfbe3bf9a0>
+                   └ <vlmeval.dataset.image_yorn.ImageYORNDataset object at 0x7fdf96c1dfc0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_yorn.py", line 62, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7fdfc4725510>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7fdf30547550>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ AuthenticationError('Error code: 401 - {\'error\': {\'message\': "You didn\'t provide an API key. You need to provide your AP...
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7fdf30547550>
+       │                   └ AuthenticationError('Error code: 401 - {\'error\': {\'message\': "You didn\'t provide an API key. You need to provide your AP...
+       └ AuthenticationError('Error code: 401 - {\'error\': {\'message\': "You didn\'t provide an API key. You need to provide your AP...
+
+TypeError: argument of type 'AuthenticationError' is not iterable

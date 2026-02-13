@@ -1,0 +1,23 @@
+2025-09-19 19:13:41.401 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:49 - Masking features from vision tower [1, 2, 3]
+2025-09-19 19:13:41.402 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 0, Loading vision tower: clip-448
+2025-09-19 19:13:53.975 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 19:13:54.806 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 19:13:54.806 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 2, Loading vision tower: det-1024
+2025-09-19 19:13:54.807 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 19:13:54.807 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 19:13:54.807 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-19 19:20:31.761 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+er: pix2struct-1024 with index: 3
+2025-09-19 19:20:31.762 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-19 19:20:31.762 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-19 19:20:32.212 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-19 19:20:49.172 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-19 19:20:49.172 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 19:20:49.172 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-19 19:21:09.934 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-19 19:21:09.935 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 19:21:09.935 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None

@@ -1,0 +1,25 @@
+2025-08-25 14:22:30.869 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-25 14:22:31.537 | ERROR    | __main__:main:494 - Model Ddeepseek_vl_1.3b x Dataset MME combination failed: 'Ddeepseek_vl_1.3b', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7effe547be20>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7effe547acb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7effe547ac20>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Ddeepseek_vl_1.3b'
+            │             │             │                     └ 'Ddeepseek_vl_1.3b'
+            │             │             └ {}
+            │             └ 'Ddeepseek_vl_1.3b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'Ddeepseek_vl_1.3b'

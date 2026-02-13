@@ -1,0 +1,170 @@
+2025-08-26 10:09:59.236 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 10:10:02.820 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 10:10:22.349 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+b_MME.xlsx.
+2025-08-26 10:09:58.389 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MME_tmp.pkl.
+2025-08-26 10:09:58.394 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MME_auxmatch.xlsx.
+2025-08-26 10:09:58.397 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MME_score.csv.
+2025-08-26 10:09:59.236 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 10:09:59.236 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 10:10:00.300 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_7b x dataset MME has finished! 
+2025-08-26 10:10:00.301 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 10:10:00.302 | INFO     | __main__:main:476 - 
+---------------------  -
+perception             0
+reasoning              0
+OCR                    0
+artwork                0
+celebrity              0
+code_reasoning         0
+color                  0
+commonsense_reasoning  0
+count                  0
+existence              0
+landmark               0
+numerical_calculation  0
+position               0
+posters                0
+scene                  0
+text_translation       0
+---------------------  -
+2025-08-26 10:10:01.259 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MMBench_DEV_EN_qwen-plus_result.xlsx.
+2025-08-26 10:10:01.263 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MMBench_DEV_EN_acc.csv.
+2025-08-26 10:10:01.272 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MMBench_DEV_EN.xlsx.
+2025-08-26 10:10:01.295 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_MMBench_DEV_EN_qwen-plus_result.pkl.
+2025-08-26 10:10:02.820 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 10:10:02.821 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 10:10:04.115 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 10:10:07.609 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_7b x dataset MMBench_DEV_EN has finished! 
+2025-08-26 10:10:07.610 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 10:10:07.611 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.11082474226804123
+AR                                      0.23115577889447236
+CP                                      0.06756756756756757
+FP-C                                    0.08391608391608392
+FP-S                                    0.07508532423208192
+LR                                      0.1864406779661017
+RR                                      0.06086956521739131
+action_recognition                      0.018518518518518517
+attribute_comparison                    0.09090909090909091
+attribute_recognition                   0.1891891891891892
+celebrity_recognition                   0.0
+function_reasoning                      0.27848101265822783
+future_prediction                       0.125
+identity_reasoning                      0.06666666666666667
+image_emotion                           0.32
+image_quality                           0.018867924528301886
+image_scene                             0.019230769230769232
+image_style                             0.0
+image_topic                             0.027777777777777776
+nature_relation                         0.08333333333333333
+object_localization                     0.08641975308641975
+ocr                                     0.02564102564102564
+physical_property_reasoning             0.28
+physical_relation                       0.125
+social_relation                         0.0
+spatial_relationship                    0.15555555555555556
+structuralized_imagetext_understanding  0.21794871794871795
+--------------------------------------  --------------------
+2025-08-26 10:10:19.067 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_SEEDBench_IMG.xlsx.
+2025-08-26 10:10:19.071 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_SEEDBench_IMG_acc.csv.
+2025-08-26 10:10:19.082 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_SEEDBench_IMG_qwen-plus_result.xlsx.
+2025-08-26 10:10:19.089 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_7b/T20250825_Gbd4aa605/deepseek_vl_7b_SEEDBench_IMG_qwen-plus_result.pkl.
+2025-08-26 10:10:22.353 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 10:10:22.353 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 10:10:22.372 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 10:10:29.328 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_7b x dataset SEEDBench_IMG has finished! 
+2025-08-26 10:10:29.328 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 10:10:29.329 | INFO     | __main__:main:476 - 
+--------------------  -------------------
+split                 none
+Overall               0.3230044969083755
+Instance Attributes   0.3667455366745537
+Instance Identity     0.2943746586564719
+Instance Interaction  0.31958762886597936
+Instance Location     0.3374233128834356
+Instances Counting    0.30159378831221906
+Scene Understanding   0.2716909436352122
+Spatial Relation      0.3485540334855403
+Text Understanding    0.39285714285714285
+Visual Reasoning      0.40483383685800606
+--------------------  -------------------
+2025-08-26 10:10:31.391 | ERROR    | __main__:main:494 - Model deepseek_vl_7b x Dataset GQA_TestDev_Balanced combination failed: Error tokenizing data. C error: Calling read(nbytes) on source failed. Try engine='python'., skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f4a348cc0d0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 285, in main
+    dataset = build_dataset(dataset_name, **dataset_kwargs)
+              │             │               └ {}
+              │             └ 'GQA_TestDev_Balanced'
+              └ <function build_dataset at 0x7f4a1bb413f0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/__init__.py", line 239, in build_dataset
+    return cls(dataset=dataset_name, **kwargs)
+           │           │               └ {}
+           │           └ 'GQA_TestDev_Balanced'
+           └ <class 'vlmeval.dataset.image_vqa.ImageVQADataset'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 45, in __init__
+    data = self.load_data(dataset)
+           │    │         └ 'GQA_TestDev_Balanced'
+           │    └ <function ImageBaseDataset.load_data at 0x7f4a429e1c60>
+           └ <vlmeval.dataset.image_vqa.ImageVQADataset object at 0x7f4a1bac4070>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 146, in load_data
+    return self.prepare_tsv(url, file_md5)
+           │    │           │    └ '99b62f22e224d9b2f32dcbe41359d1c9'
+           │    │           └ 'https://opencompass.openxlab.space/utils/VLMEval/GQA_TestDev_Balanced.tsv'
+           │    └ <function ImageBaseDataset.prepare_tsv at 0x7f4a429e1a20>
+           └ <vlmeval.dataset.image_vqa.ImageVQADataset object at 0x7f4a1bac4070>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 104, in prepare_tsv
+    return load(data_path)
+           │    └ '/mnt/petrelfs/wangyizhou1/LMUData/GQA_TestDev_Balanced.tsv'
+           └ <function load at 0x7f4a3ab4cca0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ '/mnt/petrelfs/wangyizhou1/LMUData/GQA_TestDev_Balanced.tsv'
+           │        └ 'tsv'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7f49beba0f70>, 'json': <function load.<locals>.load_json at 0x7f49be914310>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 184, in load_tsv
+    return pd.read_csv(f, sep='\t')
+           │  │        └ '/mnt/petrelfs/wangyizhou1/LMUData/GQA_TestDev_Balanced.tsv'
+           │  └ <function read_csv at 0x7f4a406ded40>
+           └ <module 'pandas' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/dsvl/lib/python3.10/site-packages/pandas/__init__.py'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/dsvl/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           │     │                   └ {'delimiter': '\t', 'header': 'infer', 'names': None, 'index_col': None, 'usecols': None, 'dtype': None, 'engine': 'c', 'conv...
+           │     └ '/mnt/petrelfs/wangyizhou1/LMUData/GQA_TestDev_Balanced.tsv'
+           └ <function _read at 0x7f4a406decb0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/dsvl/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 626, in _read
+    return parser.read(nrows)
+           │      │    └ None
+           │      └ <function TextFileReader.read at 0x7f4a406df400>
+           └ <pandas.io.parsers.readers.TextFileReader object at 0x7f49be353fd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/dsvl/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1923, in read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+        │    │       └ <function CParserWrapper.read at 0x7f4a406dcd30>
+        │    └ <pandas.io.parsers.c_parser_wrapper.CParserWrapper object at 0x7f49be350490>
+        └ <pandas.io.parsers.readers.TextFileReader object at 0x7f49be353fd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/dsvl/lib/python3.10/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 234, in read
+    chunks = self._reader.read_low_memory(nrows)
+             │    │       │               └ None
+             │    │       └ <cyfunction TextReader.read_low_memory at 0x7f4a409447c0>
+             │    └ <pandas._libs.parsers.TextReader object at 0x7f49bec96b00>
+             └ <pandas.io.parsers.c_parser_wrapper.CParserWrapper object at 0x7f49be350490>
+  File "pandas/_libs/parsers.pyx", line 838, in pandas._libs.parsers.TextReader.read_low_memory
+  File "pandas/_libs/parsers.pyx", line 905, in pandas._libs.parsers.TextReader._read_rows
+  File "pandas/_libs/parsers.pyx", line 874, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 891, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2061, in pandas._libs.parsers.raise_parser_error
+
+pandas.errors.ParserError: Error tokenizing data. C error: Calling read(nbytes) on source failed. Try engine='python'.

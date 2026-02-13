@@ -1,0 +1,9 @@
+{
+    "Text Recognition": 278,
+    "Scene Text-centric VQA": 187,
+    "Doc-oriented VQA": 160,
+    "Key Information Extraction": 163,
+    "Handwritten Mathematical Expression Recognition": 79,
+    "Final Score": 867,
+    "Final Score Norm": 86.7
+}

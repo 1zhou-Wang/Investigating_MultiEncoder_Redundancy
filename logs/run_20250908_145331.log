@@ -1,0 +1,31 @@
+2025-09-08 14:53:37.601 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-08 14:53:37.601 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 0, Loading vision tower: clip-448
+2025-09-08 14:53:41.376 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 14:53:42.448 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-08 14:53:46.076 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 3, Loading vision tower: det-1024
+2025-09-08 14:57:13.938 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+3, Loading vision tower: det-1024
+2025-09-08 14:57:13.938 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-08 14:57:13.938 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-08 14:57:14.479 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-08 14:57:23.389 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MME has finished! 
+2025-09-08 14:57:23.389 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-08 14:57:23.390 | INFO     | __main__:main:476 - 
+---------------------  --------
+perception             1546.68
+reasoning               259.643
+OCR                     125
+artwork                 122.75
+celebrity               139.118
+code_reasoning           50
+color                   200
+commonsense_reasoning   107.143
+count                   150
+existence               195
+landmark                159.5
+numerical_calculation    52.5
+position                143.333
+posters                 148.98
+scene                   163
+text_translation         50
+---------------------  --------

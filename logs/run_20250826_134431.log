@@ -1,0 +1,15 @@
+2025-08-26 13:44:34.776 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-08-26 13:44:34.776 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-08-26 13:44:38.359 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-08-26 13:44:39.443 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-08-26 13:44:43.154 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-08-26 13:51:39.454 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+3, Loading vision tower: det-1024
+2025-08-26 13:51:39.454 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 13:51:39.455 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 13:51:39.952 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 13:51:56.875 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-08-26 13:51:56.875 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-26 13:51:56.875 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None

@@ -1,0 +1,1683 @@
+2025-09-17 10:41:01.582 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:01.617 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f040ca0b250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f040ca0a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f040ca0a050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f040ca0b520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f04155b81f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f040e8eb6d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f040cbe93f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x556cbfcdce90, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f0445b6ca60>
+           └ <pdb.Pdb object at 0x7f03c893b550>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f03c893b550>
+
+bdb.BdbQuit
+2025-09-17 10:41:02.977 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init2025-09-17 10:41:02.979 | INFO     | vlmeval.v2025-09-17 10:41:02.993 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMBench_DEV_EN combination failed: , skipping 2025-09-17 10:41:02.994 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMBench_DEV_EN combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f14e648f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f14e648e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f14e648e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f14e40501f0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f14f30b01f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f14f30f36d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f14e66693f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x559e72e45530, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f15236a4a60>
+           └ <pdb.Pdb object at 0x7f14a82e9720>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       �2025-09-17 10:41:14.849 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:14.873 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset SEEDBench_IMG combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f26bffcf250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f26bffce0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f26bffce050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f26bffcf520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f26d8c241f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f26d8c676d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f26d02753f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x5599672f6ea0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f27091e0a60>
+           └ <pdb.Pdb object at 0x7f2664fd1f90>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f2664fd1f90>
+
+bdb.BdbQuit
+2025-09-17 10:41:27.494 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:27.514 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset GQA_TestDev_Balanced combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f26bffcf250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f26bffce0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f26bffce050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f26bffcf520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f26d8c241f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f26d8c676d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f26d02753f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x55996f4b8b90, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f27091e0a60>
+           └ <pdb.Pdb object at 0x7f2664fd2380>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f2664fd2380>
+
+bdb.BdbQuit
+2025-09-17 10:41:28.974 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:29.008 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset ScienceQA_VAL combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fe9e2a231c0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fe9e2a22050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fe9e2a21fc0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7fe9e2a23490>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fe9ef5dc1f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7fe9ef6176d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7fe9e2c01360>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x557b356271a0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7fea1fc1ca60>
+           └ <pdb.Pdb object at 0x7fe974f29c00>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7fe974f29c00>
+
+bdb.BdbQuit
+2025-09-17 10:41:32.312 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init2025-09-17 10:41:32.445 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:32.459 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMMU_DEV_VAL combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f14e648f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f14e648e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f14e648e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f14e40501f0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f14f30b01f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f14f30f36d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f14e66693f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x559e72e45530, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f15236a4a60>
+           └ <pdb.Pdb object at 0x7f14a82e8250>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       �2025-09-17 10:41:34.134 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:34.148 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MathVista_MINI combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f26bffcf250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f26bffce0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f26bffce050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f26bffcf520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f26d8c241f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f26d8c676d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f26d02753f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x5599672f6ea0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f27091e0a60>
+           └ <pdb.Pdb object at 0x7f2664fd24d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f2664fd24d0>
+
+bdb.BdbQuit
+2025-09-17 10:41:37.264 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:37.285 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset AI2D_TEST combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f835f01f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f835f01e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f835f01e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f835f01f520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f8377c201f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f8377c5b6d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f835f2013f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x5632bce89810, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f83a8248a60>
+           └ <pdb.Pdb object at 0x7f82fd421cf0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f82fd421cf0>
+
+bdb.BdbQuit
+2025-09-17 10:41:40.571 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:40.585 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset ChartQA_TEST combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f835f01f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f835f01e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f835f01e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f835f01f520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f8377c201f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f8377c5b6d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f835f2013f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x5632bd9984c0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f83a8248a60>
+           └ <pdb.Pdb object at 0x7f82fd422a70>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f82fd422a70>
+
+bdb.BdbQuit
+2025-09-17 10:41:43.484 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:43.503 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset OCRBench combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f60b145b250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f60b145a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f60b145a050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f60b145b520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f60ba00c1f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f60ba0436d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f60b16353f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x55a95787a580, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f60ea2b4a60>
+           └ <pdb.Pdb object at 0x7f60492debf0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f60492debf0>
+
+bdb.BdbQuit
+2025-09-17 10:41:50.011 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:41:50.026 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset TextVQA_VAL combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fe9e2a231c0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fe9e2a22050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fe9e2a21fc0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7fe9e2a23490>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fe9ef5dc1f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7fe9ef6176d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7fe9e2c01360>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x557b356271a0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7fea1fc1ca60>
+           └ <pdb.Pdb object at 0x7fe9e2a4ae90>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7fe9e2a4ae90>
+
+bdb.BdbQuit
+2025-09-17 10:42:02.795 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:42:02.809 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset DocVQA_VAL combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f835f01f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f835f01e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f835f01e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f835f01f520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f8377c201f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f8377c5b6d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f835f2013f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x5632bce89810, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f83a8248a60>
+           └ <pdb.Pdb object at 0x7f82fd420d90>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f82fd420d90>
+
+bdb.BdbQuit
+2025-09-17 10:42:03.237 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:42:03.251 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMVP combination failed: , skipping this combi2025-09-17 10:42:03.211 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMVP combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f14e648f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f14e648e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f14e648e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f14e40501f0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f14f30b01f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f14f30f36d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f14e66693f0>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x559e72088b60, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f15236a4a60>
+           └ <pdb.Pdb object at 0x7f14a82e9f30>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       �2025-09-17 10:42:07.105 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:42:07.118 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset RealWorldQA combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f7f38ebf1c0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f7f38ebe050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f7f38ebdfc0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f7f38ebf490>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f7f41c441f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f7f41a8b6d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f7f39299360>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 54, in load_vision_towers
+    self.vision_towers = nn.ModuleList()
+    │                    │  └ <class 'torch.nn.modules.container.ModuleList'>
+    │                    └ <module 'torch.nn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/__init__.py'>
+    └ MultiBackboneChannelConcatenationVisionTower()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x556fe2c6a140, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+           │    └ <function Bdb.dispatch_line at 0x7f7f721e0a60>
+           └ <pdb.Pdb object at 0x7f7ef8b3a7d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f7ef8b3a7d0>
+
+bdb.BdbQuit
+�    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f14a82e9150>
+
+bdb.BdbQuit

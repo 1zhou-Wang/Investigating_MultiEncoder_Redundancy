@@ -1,0 +1,217 @@
+2025-08-25 15:01:22.979 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:03:36.649 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:10:42.719 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:17:10.129 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:18:15.615 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:19:49.299 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+nished! 
+2025-08-25 15:01:28.183 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-25 15:01:28.185 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1294.73
+reasoning               225.714
+OCR                      80
+artwork                 123
+celebrity               117.353
+code_reasoning           47.5
+color                   125
+commonsense_reasoning    90.7143
+count                   113.333
+existence               190
+landmark                155
+numerical_calculation    37.5
+position                116.667
+posters                 114.626
+scene                   159.75
+text_translation         50
+---------------------  ---------
+2025-08-25 15:03:36.649 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:03:36.649 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 15:03:37.846 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-25 15:03:41.439 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMBench_DEV_EN has finished! 
+2025-08-25 15:03:41.439 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-25 15:03:41.441 | INFO     | __main__:main:476 - 
+--------------------------------------  -------------------
+split                                   dev
+Overall                                 0.6503436426116839
+AR                                      0.6582914572864321
+CP                                      0.8074324324324325
+FP-C                                    0.5874125874125874
+FP-S                                    0.7064846416382252
+LR                                      0.3050847457627119
+RR                                      0.5217391304347826
+action_recognition                      0.9074074074074074
+attribute_comparison                    0.5454545454545454
+attribute_recognition                   0.7702702702702703
+celebrity_recognition                   0.797979797979798
+function_reasoning                      0.7341772151898734
+future_prediction                       0.475
+identity_reasoning                      0.9333333333333333
+image_emotion                           0.92
+image_quality                           0.37735849056603776
+image_scene                             0.9615384615384616
+image_style                             0.8301886792452831
+image_topic                             0.8055555555555556
+nature_relation                         0.4166666666666667
+object_localization                     0.5432098765432098
+ocr                                     0.6923076923076923
+physical_property_reasoning             0.41333333333333333
+physical_relation                       0.16666666666666666
+social_relation                         0.8372093023255814
+spatial_relationship                    0.24444444444444444
+structuralized_imagetext_understanding  0.21794871794871795
+--------------------------------------  -------------------
+2025-08-25 15:10:42.719 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:10:42.719 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 15:10:42.738 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-25 15:10:52.530 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset SEEDBench_IMG has finished! 
+2025-08-25 15:10:52.530 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-25 15:10:52.531 | INFO     | __main__:main:476 - 
+--------------------  ------------------
+split                 none
+Overall               0.6601320966835301
+Instance Attributes   0.6902559690255969
+Instance Identity     0.6805024576734026
+Instance Interaction  0.6494845360824743
+Instance Location     0.6226993865030674
+Instances Counting    0.5435226808336738
+Scene Understanding   0.7419252691576947
+Spatial Relation      0.4733637747336377
+Text Understanding    0.4642857142857143
+Visual Reasoning      0.7401812688821753
+--------------------  ------------------
+2025-08-25 15:17:10.129 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:17:10.130 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 15:17:13.379 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset GQA_TestDev_Balanced has finished! 
+2025-08-25 15:17:13.380 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-25 15:17:13.380 | INFO     | __main__:main:476 - 
+-------  -------
+Overall  59.3258
+choose   80.3366
+compare  61.7997
+logical  74.1542
+query    44.7906
+verify   80.1954
+-------  -------
+2025-08-25 15:18:15.615 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:18:15.615 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 15:18:15.634 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-25 15:18:18.647 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset ScienceQA_VAL has finished! 
+2025-08-25 15:18:18.647 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-25 15:18:18.652 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.6399618502622795
+Adaptations                          0.8854166666666666
+Adaptations and natural selection    0.5
+Age of Exploration                   1.0
+Ancient Egypt and Kush               1.0
+Ancient Mesopotamia                  1.0
+Animals                              1.0
+Astronomy                            0.5652173913043478
+Atoms and molecules                  0.4523809523809524
+Basic economic principles            0.25
+Chemical reactions                   1.0
+Cities                               0.375
+Classification                       0.7976190476190477
+Classification and scientific names  0.7872340425531915
+Climate change                       1.0
+Colonial America                     0.7857142857142857
+Context clues                        0.4
+Descriptive details                  1.0
+Designing experiments                0.5967741935483871
+Domain-specific vocabulary           0.4
+Early 19th century American history  1.0
+Early Americas                       0.5
+Earth events                         0.75
+Ecological interactions              0.52
+Ecosystems                           0.7313432835820896
+Engineering practices                0.7924528301886793
+English colonies in North America    0.6153846153846154
+Force and motion                     0.32
+Fossils                              0.4117647058823529
+Genes to traits                      0.2553191489361702
+Geography                            0.5633802816901409
+Government                           0.0
+Independent reading comprehension    1.0
+Informational texts: level 1         0.6
+Magnets                              0.37593984962406013
+Maps                                 0.4032258064516129
+Materials                            0.8793103448275862
+Medieval Asia                        0.0
+Natural resources and human impacts  0.5
+Oceania: geography                   0.425531914893617
+Oceans and continents                1.0
+Oceans and continents                1.0
+Particle motion and energy           0.19117647058823528
+Persuasive strategies                0.4444444444444444
+Physical Geography                   0.7674418604651163
+Plant reproduction                   0.5
+Plants                               0.8
+Plate tectonics                      0.5
+Read-alone texts                     1.0
+Rocks and minerals                   0.7560975609756098
+Rome and the Byzantine Empire        0.5
+Scientific names                     0.7857142857142857
+Solutions                            0.5373134328358209
+State capitals                       0.9528301886792453
+States                               1.0
+States of matter                     0.7631578947368421
+The American Revolution              0.6666666666666666
+The Americas: geography              0.6
+The Antebellum period                1.0
+The Civil War and Reconstruction     0.0
+The Silk Road                        1.0
+Thermal energy                       0.4444444444444444
+Velocity, acceleration, and forces   0.27450980392156865
+Visual elements                      0.8888888888888888
+Water cycle                          1.0
+Weather and climate                  0.359375
+World religions                      1.0
+-----------------------------------  -------------------
+2025-08-25 15:19:49.299 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:19:49.300 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 15:19:49.329 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-25 15:20:19.067 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMMU_DEV_VAL has finished! 
+2025-08-25 15:20:19.067 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-25 15:20:19.069 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  ------------------
+split                                validation           dev
+Overall                              0.3333333333333333   0.28
+Accounting                           0.26666666666666666  0.2
+Agriculture                          0.4                  0.0
+Architecture_and_Engineering         0.16666666666666666  0.4
+Art                                  0.4666666666666667   0.2
+Art_Theory                           0.4666666666666667   0.4
+Basic_Medical_Science                0.3333333333333333   0.2
+Biology                              0.3                  0.2
+Chemistry                            0.2                  0.6
+Clinical_Medicine                    0.3                  0.0
+Computer_Science                     0.23333333333333334  0.2
+Design                               0.5                  0.2
+Diagnostics_and_Laboratory_Medicine  0.4                  0.2
+Economics                            0.4                  0.6
+Electronics                          0.3333333333333333   0.2
+Energy_and_Power                     0.3                  0.2
+Finance                              0.26666666666666666  0.2
+Geography                            0.3                  0.0
+History                              0.23333333333333334  0.4
+Literature                           0.6666666666666666   0.4
+Manage                               0.2                  0.2
+Marketing                            0.43333333333333335  0.4
+Materials                            0.13333333333333333  0.4
+Math                                 0.36666666666666664  0.2
+Mechanical_Engineering               0.3333333333333333   0.6
+Music                                0.3                  0.0
+Pharmacy                             0.3                  0.2
+Physics                              0.26666666666666666  0.2
+Psychology                           0.23333333333333334  0.4
+Public_Health                        0.4                  0.2
+Sociology                            0.5                  0.8
+Art & Design                         0.43333333333333335  0.2
+Business                             0.31333333333333335  0.32
+Health & Medicine                    0.3466666666666667   0.16
+Humanities & Social Science          0.4083333333333333   0.5
+Science                              0.2866666666666667   0.24
+Tech & Engineering                   0.2714285714285714   0.2857142857142857
+-----------------------------------  -------------------  ------------------

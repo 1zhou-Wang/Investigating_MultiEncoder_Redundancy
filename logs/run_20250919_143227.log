@@ -1,0 +1,35 @@
+2025-09-19 14:32:32.967 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MME combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fef3c61f520>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fef3c61e3b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fef3c61e320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-8B-Plus'
+            │             │             │                     └ 'Eagle-X4-8B-Plus'
+            │             │             └ {}
+            │             └ 'Eagle-X4-8B-Plus'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 34, in __init__
+    assert osp.exists(model_path) or splitlen(model_path) == 2
+           │   │      │              │        └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b_det'
+           │   │      │              └ <function splitlen at 0x7fef65dc2ef0>
+           │   │      └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b_det'
+           │   └ <function exists at 0x7ff0271a24d0>
+           └ <module 'posixpath' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/posixpath.py'>
+
+AssertionError: assert osp.exists(model_path) or splitlen(model_path) == 2
+u1/miniconda3/envs/eagle/lib/python3.10/posixpath.py'>
+
+AssertionError: assert osp.exists(model_path) or splitlen(model_path) == 2

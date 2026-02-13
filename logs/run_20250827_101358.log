@@ -1,0 +1,397 @@
+2025-08-27 10:14:02.102 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:05.325 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:23.934 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:44.420 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:48.730 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:55.294 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:59.732 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:03.643 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:09.223 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:12.803 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:19.450 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:34.117 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:36.101 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:41.240 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:46.784 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:52.450 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+                   106.667
+commonsense_reasoning    74.2857
+count                    76.6667
+existence               170
+landmark                 89.75
+numerical_calculation    50
+position                105
+posters                  94.2177
+scene                   153
+text_translation         50
+---------------------  ---------
+2025-08-27 10:14:03.957 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMBench_DEV_EN.xlsx.
+2025-08-27 10:14:03.963 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMBench_DEV_EN_acc.csv.
+2025-08-27 10:14:03.967 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMBench_DEV_EN_qwen-plus_result.pkl.
+2025-08-27 10:14:03.974 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMBench_DEV_EN_qwen-plus_result.xlsx.
+2025-08-27 10:14:05.325 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:05.326 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:14:06.513 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:14:09.998 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMBench_DEV_EN has finished! 
+2025-08-27 10:14:09.998 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:14:10.000 | INFO     | __main__:main:476 - 
+--------------------------------------  -------------------
+split                                   dev
+Overall                                 0.5790378006872853
+AR                                      0.6834170854271356
+CP                                      0.7195945945945946
+FP-C                                    0.5524475524475524
+FP-S                                    0.621160409556314
+LR                                      0.211864406779661
+RR                                      0.3391304347826087
+action_recognition                      0.8148148148148148
+attribute_comparison                    0.5909090909090909
+attribute_recognition                   0.7297297297297297
+celebrity_recognition                   0.7474747474747475
+function_reasoning                      0.7468354430379747
+future_prediction                       0.375
+identity_reasoning                      0.8666666666666667
+image_emotion                           0.78
+image_quality                           0.3018867924528302
+image_scene                             0.9326923076923077
+image_style                             0.7169811320754716
+image_topic                             0.6388888888888888
+nature_relation                         0.22916666666666666
+object_localization                     0.37037037037037035
+ocr                                     0.6153846153846154
+physical_property_reasoning             0.5066666666666667
+physical_relation                       0.16666666666666666
+social_relation                         0.5581395348837209
+spatial_relationship                    0.2
+structuralized_imagetext_understanding  0.1282051282051282
+--------------------------------------  -------------------
+2025-08-27 10:14:20.987 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_SEEDBench_IMG_qwen-plus_result.pkl.
+2025-08-27 10:14:20.998 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_SEEDBench_IMG_qwen-plus_result.xlsx.
+2025-08-27 10:14:21.011 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_SEEDBench_IMG.xlsx.
+2025-08-27 10:14:21.015 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_SEEDBench_IMG_acc.csv.
+2025-08-27 10:14:23.934 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:23.934 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:14:23.952 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:14:30.109 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset SEEDBench_IMG has finished! 
+2025-08-27 10:14:30.109 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:14:30.110 | INFO     | __main__:main:476 - 
+--------------------  ------------------
+split                 none
+Overall               0.5857925801011804
+Instance Attributes   0.6373413637341364
+Instance Identity     0.6122337520480612
+Instance Interaction  0.5360824742268041
+Instance Location     0.532719836400818
+Instances Counting    0.3902738046587658
+Scene Understanding   0.6960101329955668
+Spatial Relation      0.4155251141552511
+Text Understanding    0.2857142857142857
+Visual Reasoning      0.6948640483383686
+--------------------  ------------------
+2025-08-27 10:14:42.285 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_GQA_TestDev_Balanced_acc.csv.
+2025-08-27 10:14:42.297 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_GQA_TestDev_Balanced.xlsx.
+2025-08-27 10:14:44.420 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:44.421 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:14:46.847 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset GQA_TestDev_Balanced has finished! 
+2025-08-27 10:14:46.847 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:14:46.848 | INFO     | __main__:main:476 - 
+-------  -------
+Overall  53.2199
+choose   74.4021
+compare  59.9321
+logical  70.3827
+query    38.3101
+verify   72.1581
+-------  -------
+2025-08-27 10:14:47.989 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_ScienceQA_VAL_qwen-plus_result.pkl.
+2025-08-27 10:14:47.996 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_ScienceQA_VAL.xlsx.
+2025-08-27 10:14:48.004 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_ScienceQA_VAL_qwen-plus_result.xlsx.
+2025-08-27 10:14:48.007 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_ScienceQA_VAL_acc.csv.
+2025-08-27 10:14:48.730 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:48.731 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:14:48.748 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:14:51.799 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset ScienceQA_VAL has finished! 
+2025-08-27 10:14:51.799 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:14:51.801 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.6304244158321411
+Adaptations                          0.7916666666666666
+Adaptations and natural selection    0.5
+Age of Exploration                   1.0
+Ancient Egypt and Kush               0.0
+Ancient Mesopotamia                  0.0
+Animals                              1.0
+Astronomy                            0.5434782608695652
+Atoms and molecules                  0.5238095238095238
+Basic economic principles            0.25
+Chemical reactions                   1.0
+Cities                               0.375
+Classification                       0.7976190476190477
+Classification and scientific names  0.7659574468085106
+Climate change                       1.0
+Colonial America                     0.6190476190476191
+Context clues                        0.4
+Descriptive details                  1.0
+Designing experiments                0.5806451612903226
+Domain-specific vocabulary           0.2
+Early 19th century American history  1.0
+Early Americas                       1.0
+Earth events                         0.75
+Ecological interactions              0.4
+Ecosystems                           0.6716417910447762
+Engineering practices                0.7924528301886793
+English colonies in North America    0.5897435897435898
+Force and motion                     0.4
+Fossils                              0.5882352941176471
+Genes to traits                      0.2127659574468085
+Geography                            0.36619718309859156
+Government                           0.0
+Independent reading comprehension    1.0
+Informational texts: level 1         0.6
+Magnets                              0.48120300751879697
+Maps                                 0.3225806451612903
+Materials                            0.8620689655172413
+Medieval Asia                        0.0
+Natural resources and human impacts  0.5
+Oceania: geography                   0.2978723404255319
+Oceans and continents                0.8
+Oceans and continents                0.5
+Particle motion and energy           0.39705882352941174
+Persuasive strategies                0.4444444444444444
+Physical Geography                   0.6976744186046512
+Plant reproduction                   0.6
+Plants                               0.8
+Plate tectonics                      0.5
+Read-alone texts                     1.0
+Rocks and minerals                   0.8292682926829268
+Rome and the Byzantine Empire        0.5
+Scientific names                     0.7857142857142857
+Solutions                            0.40298507462686567
+State capitals                       0.9622641509433962
+States                               1.0
+States of matter                     0.8421052631578947
+The American Revolution              0.6666666666666666
+The Americas: geography              0.6333333333333333
+The Antebellum period                1.0
+The Civil War and Reconstruction     0.0
+The Silk Road                        0.0
+Thermal energy                       0.6111111111111112
+Velocity, acceleration, and forces   0.43137254901960786
+Visual elements                      0.6666666666666666
+Water cycle                          1.0
+Weather and climate                  0.359375
+World religions                      0.6666666666666666
+-----------------------------------  -------------------
+2025-08-27 10:14:54.725 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMMU_DEV_VAL.xlsx.
+2025-08-27 10:14:54.729 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMMU_DEV_VAL_qwen-plus_result.pkl.
+2025-08-27 10:14:54.736 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMMU_DEV_VAL_qwen-plus_result.xlsx.
+2025-08-27 10:14:54.739 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMMU_DEV_VAL_acc.csv.
+2025-08-27 10:14:55.294 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:55.294 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:14:55.312 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:14:57.734 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMMU_DEV_VAL has finished! 
+2025-08-27 10:14:57.734 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:14:57.736 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  ----
+split                                validation           dev
+Overall                              0.31444444444444447  0.24
+Accounting                           0.2                  0.2
+Agriculture                          0.43333333333333335  0.0
+Architecture_and_Engineering         0.23333333333333334  0.2
+Art                                  0.4666666666666667   0.2
+Art_Theory                           0.36666666666666664  0.2
+Basic_Medical_Science                0.36666666666666664  0.2
+Biology                              0.2                  0.0
+Chemistry                            0.26666666666666666  0.6
+Clinical_Medicine                    0.23333333333333334  0.0
+Computer_Science                     0.26666666666666666  0.4
+Design                               0.5333333333333333   0.4
+Diagnostics_and_Laboratory_Medicine  0.43333333333333335  0.2
+Economics                            0.23333333333333334  0.4
+Electronics                          0.26666666666666666  0.0
+Energy_and_Power                     0.3                  0.2
+Finance                              0.2                  0.6
+Geography                            0.3333333333333333   0.0
+History                              0.2                  0.2
+Literature                           0.7                  0.4
+Manage                               0.26666666666666666  0.2
+Marketing                            0.43333333333333335  0.2
+Materials                            0.13333333333333333  0.0
+Math                                 0.3                  0.4
+Mechanical_Engineering               0.36666666666666664  0.6
+Music                                0.26666666666666666  0.0
+Pharmacy                             0.23333333333333334  0.0
+Physics                              0.2                  0.2
+Psychology                           0.16666666666666666  0.2
+Public_Health                        0.3333333333333333   0.2
+Sociology                            0.5                  0.8
+Art & Design                         0.4083333333333333   0.2
+Business                             0.26666666666666666  0.32
+Health & Medicine                    0.32                 0.12
+Humanities & Social Science          0.39166666666666666  0.4
+Science                              0.26                 0.24
+Tech & Engineering                   0.2857142857142857   0.2
+-----------------------------------  -------------------  ----
+2025-08-27 10:14:59.141 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MathVista_MINI_qwen-plus_score.csv.
+2025-08-27 10:14:59.145 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MathVista_MINI_qwen-plus.pkl.
+2025-08-27 10:14:59.151 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MathVista_MINI_qwen-plus.xlsx.
+2025-08-27 10:14:59.156 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MathVista_MINI.xlsx.
+2025-08-27 10:14:59.732 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:14:59.732 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:14:59.983 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MathVista_MINI has finished! 
+2025-08-27 10:14:59.983 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:14:59.984 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  ---  ---  -------  -------
+ 0  Overall                      1000  536  252  53.6     25.2
+ 1  scientific reasoning          122   94   37  77.0492  30.3279
+ 2  textbook question answering   158  107   53  67.7215  33.5443
+ 3  numeric commonsense           144   44   26  30.5556  18.0556
+ 4  arithmetic reasoning          353  117   76  33.1445  21.5297
+ 5  visual question answering     179   93   50  51.9553  27.933
+ 6  geometry reasoning            239  180   56  75.3138  23.431
+ 7  algebraic reasoning           281  205   70  72.9537  24.911
+ 8  geometry problem solving      208  169   46  81.25    22.1154
+ 9  math word problem             186   42   35  22.5806  18.8172
+10  logical reasoning              37   25   11  67.5676  29.7297
+11  figure question answering     269  125   68  46.4684  25.2788
+12  statistical reasoning         301  114   70  37.8738  23.2558
+--  ---------------------------  ----  ---  ---  -------  -------
+2025-08-27 10:15:02.815 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_AI2D_TEST_qwen-plus_result.xlsx.
+2025-08-27 10:15:02.819 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_AI2D_TEST_acc.csv.
+2025-08-27 10:15:02.825 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_AI2D_TEST.xlsx.
+2025-08-27 10:15:02.830 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_AI2D_TEST_qwen-plus_result.pkl.
+2025-08-27 10:15:03.643 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:03.644 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:03.662 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:15:06.149 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset AI2D_TEST has finished! 
+2025-08-27 10:15:06.150 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:06.151 | INFO     | __main__:main:476 - 
+-------------------------  -------------------
+split                      none
+Overall                    0.4209844559585492
+atomStructure              0.375
+eclipses                   0.45161290322580644
+faultsEarthquakes          0.6071428571428571
+foodChainsWebs             0.4139414802065404
+lifeCycles                 0.37410071942446044
+moonPhaseEquinox           0.3935018050541516
+partsOfA                   0.48459958932238195
+partsOfTheEarth            0.4230769230769231
+photosynthesisRespiration  0.46835443037974683
+rockCycle                  0.3582089552238806
+rockStrata                 0.43902439024390244
+solarSystem                0.3888888888888889
+typesOf                    0.4139941690962099
+volcano                    0.3125
+waterCNPCycle              0.5
+-------------------------  -------------------
+2025-08-27 10:15:08.874 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_ChartQA_TEST.xlsx.
+2025-08-27 10:15:08.878 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_ChartQA_TEST_acc.csv.
+2025-08-27 10:15:09.223 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:09.223 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:10.082 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset ChartQA_TEST has finished! 
+2025-08-27 10:15:10.082 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:10.083 | INFO     | __main__:main:476 - 
+--------------  -----
+test_human      26.08
+test_augmented  40.72
+Overall         33.4
+--------------  -----
+2025-08-27 10:15:12.628 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_OCRBench.xlsx.
+2025-08-27 10:15:12.632 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_OCRBench_score.json.
+2025-08-27 10:15:12.803 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:12.803 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:12.909 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset OCRBench has finished! 
+2025-08-27 10:15:12.909 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:12.909 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 3,
+    "Scene Text-centric VQA": 62,
+    "Doc-oriented VQA": 34,
+    "Key Information Extraction": 13,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 112,
+    "Final Score Norm": 11.2
+}
+2025-08-27 10:15:18.711 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_TextVQA_VAL.xlsx.
+2025-08-27 10:15:18.714 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_TextVQA_VAL_acc.csv.
+2025-08-27 10:15:19.451 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:19.451 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:20.577 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset TextVQA_VAL has finished! 
+2025-08-27 10:15:20.577 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:20.578 | INFO     | __main__:main:476 - 
+-  ------
+0  31.858
+-  ------
+2025-08-27 10:15:32.788 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_DocVQA_VAL_acc.csv.
+2025-08-27 10:15:32.797 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_DocVQA_VAL.xlsx.
+2025-08-27 10:15:34.117 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:34.117 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:35.843 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset DocVQA_VAL has finished! 
+2025-08-27 10:15:35.843 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:35.844 | INFO     | __main__:main:476 - 
+-------  -------
+val      18.8432
+Overall  18.8432
+-------  -------
+2025-08-27 10:15:36.022 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMVP_acc.csv.
+2025-08-27 10:15:36.026 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMVP_qwen-plus_result.xlsx.
+2025-08-27 10:15:36.029 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMVP_qwen-plus_result.pkl.
+2025-08-27 10:15:36.033 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_MMVP.xlsx.
+2025-08-27 10:15:36.101 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:36.101 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:36.129 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:15:37.614 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMVP has finished! 
+2025-08-27 10:15:37.614 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:37.615 | INFO     | __main__:main:476 - 
+-------  ----
+split    none
+Overall  0.57
+-------  ----
+2025-08-27 10:15:41.022 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_RealWorldQA_acc.csv.
+2025-08-27 10:15:41.026 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_RealWorldQA_qwen-plus_result.xlsx.
+2025-08-27 10:15:41.030 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_RealWorldQA.xlsx.
+2025-08-27 10:15:41.034 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_RealWorldQA_qwen-plus_result.pkl.
+2025-08-27 10:15:41.240 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:41.240 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:41.268 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:15:43.049 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset RealWorldQA has finished! 
+2025-08-27 10:15:43.049 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:43.050 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    none
+Overall  0.43529411764705883
+-------  -------------------
+2025-08-27 10:15:46.257 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-2D_qwen-plus_result.pkl.
+2025-08-27 10:15:46.263 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-2D.xlsx.
+2025-08-27 10:15:46.266 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-2D_acc.csv.
+2025-08-27 10:15:46.271 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-2D_<vlmeval.api.gpt.OpenAIWrapper object at 0x7f4f500f5480>_result.xlsx.
+2025-08-27 10:15:46.784 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:46.784 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:46.802 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:15:48.674 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset CV-Bench-2D has finished! 
+2025-08-27 10:15:48.674 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:48.675 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    2D
+COCO     0.622360248447205
+ADE20K   0.5955766192733017
+Overall  0.6089684338602533
+-------  ------------------
+2025-08-27 10:15:52.016 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-3D_acc.csv.
+2025-08-27 10:15:52.021 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-3D.xlsx.
+2025-08-27 10:15:52.027 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-3D_<vlmeval.api.gpt.OpenAIWrapper object at 0x7f4ef8504070>_result.xlsx.
+2025-08-27 10:15:52.031 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/deepseek_vl_1.3b/T20250826_Gbd4aa605/deepseek_vl_1.3b_CV-Bench-3D_qwen-plus_result.pkl.
+2025-08-27 10:15:52.450 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:15:52.451 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:15:52.469 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:15:55.123 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset CV-Bench-3D has finished! 
+2025-08-27 10:15:55.123 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:15:55.124 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.5666666666666667
+Depth     0.5783333333333334
+Distance  0.555
+--------  ------------------

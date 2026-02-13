@@ -1,0 +1,48 @@
+2025-09-02 14:58:30.769 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: palisiglip with index: 0
+2025-09-02 14:58:30.770 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-02 14:59:19.719 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 15:01:33.766 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 15:04:46.277 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 15:07:50.951 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+meval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-02 14:59:22.174 | INFO     | __main__:main:469 - The evaluation of model Eagle2-9B x dataset MMVP has finished! 
+2025-09-02 14:59:22.174 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-02 14:59:22.175 | INFO     | __main__:main:476 - 
+-------  ----
+split    none
+Overall  0.5
+-------  ----
+2025-09-02 15:01:33.766 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 15:01:33.767 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-02 15:01:33.785 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-02 15:01:35.837 | INFO     | __main__:main:469 - The evaluation of model Eagle2-9B x dataset RealWorldQA has finished! 
+2025-09-02 15:01:35.837 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-02 15:01:35.838 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    none
+Overall  0.42091503267973857
+-------  -------------------
+2025-09-02 15:04:46.277 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 15:04:46.277 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-02 15:04:46.296 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-02 15:04:48.460 | INFO     | __main__:main:469 - The evaluation of model Eagle2-9B x dataset CV-Bench-2D has finished! 
+2025-09-02 15:04:48.460 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-02 15:04:48.460 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    2D
+COCO     0.38509316770186336
+ADE20K   0.4676145339652449
+Overall  0.42635385083355415
+-------  -------------------
+2025-09-02 15:07:50.950 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 15:07:50.950 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-02 15:07:50.971 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-02 15:07:53.395 | INFO     | __main__:main:469 - The evaluation of model Eagle2-9B x dataset CV-Bench-3D has finished! 
+2025-09-02 15:07:53.396 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-02 15:07:53.396 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.585
+Depth     0.5633333333333334
+Distance  0.6066666666666667
+--------  ------------------

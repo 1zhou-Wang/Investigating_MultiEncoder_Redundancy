@@ -1,0 +1,137 @@
+2025-09-22 13:48:24.176 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [2]
+2025-09-22 13:48:24.178 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 13:48:27.400 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 13:48:28.267 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 13:48:31.639 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 13:58:46.528 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 14:05:36.883 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 14:15:24.739 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 14:16:04.561 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+lmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-22 13:58:54.967 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus-Average x dataset MMBench_DEV_EN has finished! 
+2025-09-22 13:58:54.968 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-22 13:58:54.970 | INFO     | __main__:main:476 - 
+--------------------------------------  -------------------
+split                                   dev
+Overall                                 0.711340206185567
+AR                                      0.7839195979899497
+CP                                      0.8344594594594594
+FP-C                                    0.5664335664335665
+FP-S                                    0.7610921501706485
+LR                                      0.3813559322033898
+RR                                      0.6608695652173913
+action_recognition                      0.8703703703703703
+attribute_comparison                    0.5227272727272727
+attribute_recognition                   0.9324324324324325
+celebrity_recognition                   0.7878787878787878
+function_reasoning                      0.8481012658227848
+future_prediction                       0.3
+identity_reasoning                      0.9555555555555556
+image_emotion                           0.8
+image_quality                           0.6226415094339622
+image_scene                             0.9423076923076923
+image_style                             0.8301886792452831
+image_topic                             0.8888888888888888
+nature_relation                         0.5
+object_localization                     0.5679012345679012
+ocr                                     0.7692307692307693
+physical_property_reasoning             0.6133333333333333
+physical_relation                       0.5
+social_relation                         0.9302325581395349
+spatial_relationship                    0.24444444444444444
+structuralized_imagetext_understanding  0.4230769230769231
+--------------------------------------  -------------------
+2025-09-22 14:05:36.883 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 14:05:36.884 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-22 14:05:36.908 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-22 14:05:46.427 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus-Average x dataset ScienceQA_VAL has finished! 
+2025-09-22 14:05:46.428 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-22 14:05:46.431 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.8025751072961373
+Adaptations                          0.9166666666666666
+Adaptations and natural selection    1.0
+Age of Exploration                   1.0
+Ancient Egypt and Kush               1.0
+Ancient Mesopotamia                  1.0
+Animals                              1.0
+Astronomy                            0.6739130434782609
+Atoms and molecules                  0.8809523809523809
+Basic economic principles            0.5625
+Chemical reactions                   1.0
+Cities                               0.75
+Classification                       0.8452380952380952
+Classification and scientific names  1.0
+Climate change                       1.0
+Colonial America                     0.9523809523809523
+Context clues                        0.6
+Descriptive details                  1.0
+Designing experiments                0.9516129032258065
+Domain-specific vocabulary           0.8
+Early 19th century American history  0.0
+Early Americas                       0.5
+Earth events                         1.0
+Ecological interactions              0.64
+Ecosystems                           0.9104477611940298
+Engineering practices                0.9433962264150944
+English colonies in North America    0.8974358974358975
+Force and motion                     0.8
+Fossils                              0.7647058823529411
+Genes to traits                      0.23404255319148937
+Geography                            0.9295774647887324
+Government                           1.0
+Independent reading comprehension    1.0
+Informational texts: level 1         1.0
+Magnets                              0.47368421052631576
+Maps                                 0.8387096774193549
+Materials                            0.896551724137931
+Medieval Asia                        1.0
+Natural resources and human impacts  1.0
+Oceania: geography                   0.5957446808510638
+Oceans and continents                1.0
+Oceans and continents                1.0
+Particle motion and energy           0.8088235294117647
+Persuasive strategies                0.6111111111111112
+Physical Geography                   0.8372093023255814
+Plant reproduction                   0.6
+Plants                               1.0
+Plate tectonics                      1.0
+Read-alone texts                     1.0
+Rocks and minerals                   0.926829268292683
+Rome and the Byzantine Empire        1.0
+Scientific names                     1.0
+Solutions                            0.746268656716418
+State capitals                       0.9591194968553459
+States                               1.0
+States of matter                     0.9473684210526315
+The American Revolution              0.6666666666666666
+The Americas: geography              0.5666666666666667
+The Antebellum period                1.0
+The Civil War and Reconstruction     1.0
+The Silk Road                        1.0
+Thermal energy                       0.5555555555555556
+Velocity, acceleration, and forces   0.39215686274509803
+Visual elements                      0.8888888888888888
+Water cycle                          1.0
+Weather and climate                  0.5625
+World religions                      0.3333333333333333
+-----------------------------------  -------------------
+2025-09-22 14:15:24.739 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 14:15:24.742 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-22 14:15:26.385 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus-Average x dataset TextVQA_VAL has finished! 
+2025-09-22 14:15:26.386 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-22 14:15:26.387 | INFO     | __main__:main:476 - 
+-  ------
+0  66.502
+-  ------
+2025-09-22 14:16:04.561 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 14:16:04.564 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-22 14:16:04.588 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-22 14:16:06.283 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus-Average x dataset MMVP has finished! 
+2025-09-22 14:16:06.284 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-22 14:16:06.285 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    none
+Overall  0.6933333333333334
+-------  ------------------

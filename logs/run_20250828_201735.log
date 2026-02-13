@@ -1,0 +1,86 @@
+2025-08-28 20:17:35.426 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 20:17:37.217 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:__init__:45 - Masking features from vision tower []
+2025-08-28 20:18:07.583 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset MME combination failed: Sizes of tensors must match except in dimension 2. Expected size 256 but got size 1024 for tensor number 1 in the list., skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f6514cec1f0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f6514cb7010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f6514cb6f80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+               │     └ <function BaseModel.generate at 0x7f651e984c10>
+               └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f6514ce49a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+           │    └ <function Eagle2Chat.generate_inner at 0x7f6514c343a0>
+           └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f6514ce49a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 204, in generate_inner
+    return self.generate_v2(message, dataset)
+           │    │           │        └ 'MME'
+           │    │           └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+           │    └ <function Eagle2Chat.generate_v2 at 0x7f6514c34310>
+           └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f6514ce49a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 189, in generate_v2
+    response = self.model.chat(
+               │    │     └ <function Eagle2ChatModel.chat at 0x7f65107701f0>
+               │    └ Eagle2ChatModel(
+               │        (vision_model): MultiBackboneChannelConcatenationVisionModel(
+               │          (vision_model): MultiBackboneChannelConc...
+               └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f6514ce49a0>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 390, in chat
+    generation_output = self.generate(
+                        │    └ <function Eagle2ChatModel.generate at 0x7f6510770310>
+                        └ Eagle2ChatModel(
+                            (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                              (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'pixel_values': tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │     │                   [-0.6797, -0.7578, -0.8750...
+           │     └ (Eagle2ChatModel(
+           │         (vision_model): MultiBackboneChannelConcatenationVisionModel(
+           │           (vision_model): MultiBackboneChannelCon...
+           └ <function Eagle2ChatModel.generate at 0x7f6510770280>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 426, in generate
+    vit_embeds = self.extract_feature(pixel_values)
+                 │    │               └ tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+                 │    │                           [-0.6797, -0.7578, -0.8750,  ...,  0.4746, ...
+                 │    └ <function Eagle2ChatModel.extract_feature at 0x7f65107700d0>
+                 └ Eagle2ChatModel(
+                     (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                       (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 285, in extract_feature
+    vit_embeds = self.mlp1(torch.cat([siglip_embeds, convnext_embeds], dim=-1))
+                 │         │     │    │              └ tensor([[[ 6.6016e-01,  2.3535e-01, -6.0547e-01,  ..., -8.0078e-02,
+                 │         │     │    │                           8.1641e-01,  7.2266e-02],
+                 │         │     │    │                         [ 2.0898e-0...
+                 │         │     │    └ tensor([[[-9.9121e-02, -9.6191e-02, -2.4219e-01,  ..., -8.6914e-02,
+                 │         │     │                -1.2891e-01,  4.1504e-02],
+                 │         │     │               [-1.0986e-0...
+                 │         │     └ <built-in method cat of type object at 0x7f6742b83840>
+                 │         └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/__init__.py'>
+                 └ Eagle2ChatModel(
+                     (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                       (vision_model): MultiBackboneChannelConc...
+
+RuntimeError: Sizes of tensors must match except in dimension 2. Expected size 256 but got size 1024 for tensor number 1 in the list.

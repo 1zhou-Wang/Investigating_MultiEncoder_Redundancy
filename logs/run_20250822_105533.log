@@ -1,0 +1,19 @@
+2025-08-22 10:55:36.478 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkpoints/cambrian-13b
+2025-08-22 10:55:36.946 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading *2025-08-22 10:55:36.946 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 10:55:36.947 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 10:55:36.947 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-222025-08-22 10:55:37.303 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading *2025-08-22 10:55:37.387 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-08-222025-08-22 10:55:37.563 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading *2025-08-22 10:55:37.737 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-08-22 10:55:37.737 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Towe2025-08-22 10:56:29.682 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-08-22 11:05:31.485 | INFO     | __main__:main:383 - args.retry: None, args.judge: None
+inoVisionTower image size of 518 with 378
+2025-08-22 11:05:31.485 | INFO     | __main__:main:383 - args.retry: None, args.judge: None
+2025-08-22 11:05:31.486 | INFO     | __main__:main:413 - {'nproc': 4, 'verbose': False, 'retry': 3}
+2025-08-22 11:05:33.594 | INFO     | __main__:main:468 - The evaluation of model cambrian_13b x dataset ChartQA_TEST has finished! 
+2025-08-22 11:05:33.594 | INFO     | __main__:main:469 - Evaluation Results:
+2025-08-22 11:05:33.596 | INFO     | __main__:main:475 - 
+--------------  -----
+test_augmented  89.52
+test_human      56.48
+Overall         73
+--------------  -----

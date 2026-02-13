@@ -1,0 +1,25 @@
+2025-08-21 15:55:29.678 | WARNING  | __main__:main:218 - --reuse is not set, will not reuse previous (before one day) temporary files
+2025-08-21 15:55:31.124 | ERROR    | __main__:main:493 - Model cambrian-13b x Dataset ChartQA_TEST combination failed: 'cambrian-13b', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 503, in <module>
+    main()
+    └ <function main at 0x7f0ac49a5120>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 364, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f0ac4967eb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f0ac4967e20>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 117, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'cambrian-13b'
+            │             │             │                     └ 'cambrian-13b'
+            │             │             └ {}
+            │             └ 'cambrian-13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'cambrian-13b'

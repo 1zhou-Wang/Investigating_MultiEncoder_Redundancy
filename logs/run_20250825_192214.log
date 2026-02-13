@@ -1,0 +1,10 @@
+2025-08-25 19:23:44.330 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ediction & temporary pickle files
+2025-08-25 19:23:44.330 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 19:23:44.330 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 19:23:44.801 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-25 19:24:01.771 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-08-25 19:24:01.771 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-25 19:24:01.772 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None

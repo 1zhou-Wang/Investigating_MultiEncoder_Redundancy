@@ -1,0 +1,12 @@
+2025-08-29 16:55:17.079 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-29 16:55:18.564 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/34_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.569 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/68_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.573 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/14_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.577 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/28_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.581 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/58_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.584 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/38_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.589 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/04_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.592 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/78_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.596 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/08_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.600 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/24_MMMU_DEV_VAL.pkl.
+2025-08-29 16:55:18.604 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/llava_v1.5_13b/T20250828_Gbd4aa605/48_MMMU_DEV_VAL.pkl.

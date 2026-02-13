@@ -1,0 +1,9 @@
+2025-09-08 13:48:07.951 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [1, 2, 3]
+2025-09-08 13:48:07.951 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 0, Loading vision tower: clip-448
+2025-09-08 13:48:10.534 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 13:48:11.793 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:69 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-08 13:48:11.794 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-08 13:48:11.794 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:69 - Skipping vision tower: pix2struct-1024 with index: 2
+2025-09-08 13:48:11.794 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 3, Loading vision tower: det-1024
+2025-09-08 13:48:11.794 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:69 - Skipping vision tower: det-1024 with index: 3
+timodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:69 - Skipping vision tower: det-1024 with index: 3

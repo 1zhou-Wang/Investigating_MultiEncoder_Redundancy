@@ -1,0 +1,31 @@
+2025-11-13 15:45:11.068 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-11-13 15:45:11.069 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-11-13 15:45:14.680 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-11-13 15:45:15.515 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-11-13 15:45:18.965 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-11-13 15:49:06.848 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+x: 3, Loading vision tower: det-1024
+2025-11-13 15:49:06.848 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-11-13 15:49:06.849 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-11-13 15:49:07.351 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-11-13 15:49:13.718 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MME has finished! 
+2025-11-13 15:49:13.718 | INFO     | __main__:main:470 - Evaluation Results:
+2025-11-13 15:49:13.720 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1537.28
+reasoning               263.929
+OCR                     125
+artwork                 125
+celebrity               144.706
+code_reasoning           50
+color                   195
+commonsense_reasoning    96.4286
+count                   163.333
+existence               195
+landmark                146
+numerical_calculation    60
+position                131.667
+posters                 149.32
+scene                   162.25
+text_translation         57.5
+---------------------  ---------

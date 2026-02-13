@@ -1,0 +1,37 @@
+2025-09-09 12:42:54.718 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from /mnt/petrelfs/wangyizhou1/checkpoints/cambrian-8b
+2025-09-09 12:42:55.590 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-09-09 12:42:55.590 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 12:42:55.591 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-09-09 12:42:55.591 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 12:42:57.176 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-09-09 12:42:57.177 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 12:42:57.546 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-09-09 12:42:57.546 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 12:42:57.576 | INFO     | vlmeval.vlm.cambrian.model.language_model.cambrian_llama:__init__:69 - masked_index: [0, 2, 3]
+2025-09-09 12:43:39.694 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-09-09 12:46:12.335 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+nTower image size of 518 with 378
+2025-09-09 12:46:12.335 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-09 12:46:12.336 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-09 12:46:12.792 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-09 12:46:22.863 | INFO     | __main__:main:469 - The evaluation of model cambrian_8b x dataset MME has finished! 
+2025-09-09 12:46:22.863 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-09 12:46:22.864 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1003.8
+reasoning               287.143
+OCR                      95
+artwork                  94
+celebrity               100
+code_reasoning           47.5
+color                   110
+commonsense_reasoning    97.1429
+count                   103.333
+existence               125
+landmark                 63.5
+numerical_calculation    50
+position                 73.3333
+posters                 123.129
+scene                   116.5
+text_translation         92.5
+---------------------  ---------

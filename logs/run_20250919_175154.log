@@ -1,0 +1,94 @@
+2025-09-19 17:51:58.562 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: name 'logger' is not defined, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f891fc732e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f891fc72170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f891fc720e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f891fc73370>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/builder.py", line 115, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f89388b80d0>)>
+            └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f88c5370a60>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatenationVisionTo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 47, in __init__
+    logger.info(
+
+NameError: name 'logger' is not defined
+r/multi_backbone_channel_concatenation_encoder.py", line 47, in __init__
+    logger.info(
+
+NameError: name 'logger' is not defined

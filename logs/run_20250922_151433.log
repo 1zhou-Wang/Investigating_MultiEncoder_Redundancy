@@ -1,0 +1,138 @@
+2025-09-22 15:14:39.128 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-09-22 15:14:39.129 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 15:14:42.585 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 15:14:43.850 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 15:14:47.994 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 15:16:20.689 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset MMBench_DEV_EN combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/78_MMBench_DEV_EN.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fdcd653f490>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fdcd653e3b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fdcd653e320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 156, in infer_data
+    dump(res, out_file)
+    │    │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/78_MMBench_DEV_EN.pkl'
+    │    └ {264: 'B. It has water that is rich in nutrients. It also has many different types of organisms.', 308: 'The diagram shows ho...
+    └ <function dump at 0x7fdd03da3640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 159, in dump
+    return handlers[suffix](data, f, **kwargs)
+           │        │       │     │    └ {}
+           │        │       │     └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/78_MMBench_DEV_EN.pkl'
+           │        │       └ {264: 'B. It has water that is rich in nutrients. It also has many different types of organisms.', 308: 'The diagram shows ho...
+           │        └ 'pkl'
+           └ {'pkl': <function dump.<locals>.dump_pkl at 0x7fdcd00d1cf0>, 'json': <function dump.<locals>.dump_json at 0x7fdcd00d1000>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 138, in dump_pkl
+    pickle.dump(data, open(pth, 'wb'))
+    │      │    │          └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/78_MMBench_DEV_EN.pkl'
+    │      │    └ {264: 'B. It has water that is rich in nutrients. It also has many different types of organisms.', 308: 'The diagram shows ho...
+    │      └ <built-in function dump>
+    └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/78_MMBench_DEV_EN.pkl'
+2025-09-22 15:16:22.593 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-09-22 15:16:22.594 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 15:16:25.839 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 15:16:26.815 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 15:16:30.741 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 15:23:16.076 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 16:41:38.895 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+uts/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605'
+         └ 'bd4aa605'
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 247, in ls
+    ans = [osp.join(dirname, x) for x in os.listdir(dirname)]
+           │   │    │                    │  │       └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605'
+           │   │    │                    │  └ <built-in function listdir>
+           │   │    │                    └ <module 'os' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/os.py'>
+           │   │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605'
+           │   └ <function join at 0x7fbe0f9a6c20>
+           └ <module 'posixpath' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/posixpath.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605'
+2025-09-22 15:23:16.619 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-09-22 15:23:16.621 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 15:23:19.581 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 15:23:20.479 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 15:23:23.660 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 15:30:46.435 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset TextVQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fbd24e13400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fbd24e12320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/{}8_TextVQA_VAL.pkl'
+    │        │      └ <function load at 0x7fbd49807760>
+    │        └ <method 'update' of 'dict' objects>
+    └ {34602: 'Dakota Digital', 34610: '"ALEY MARSHALL"', 34618: 'Jim beam', 34626: '"WARNING"', 34634: 'JEFF VANDERMEEER & MARK RO...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fbd24ed5000>, 'json': <function load.<locals>.load_json at 0x7fbd24ed4f70>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+2025-09-22 15:30:50.228 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-09-22 15:30:50.229 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 15:30:53.790 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 15:30:54.675 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 15:30:58.325 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 15:41:38.108 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset MMVP combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_MMVP.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fbd24e13400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fbd24e12320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/{}8_MMVP.pkl'
+    │        │      └ <function load at 0x7fbd49807760>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: "The butterfly's wings are closer to being open, which is option A. This is evident from the visible spread of the wings,...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_MMVP.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fbd54454700>, 'json': <function load.<locals>.load_json at 0x7fbce0c37f40>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_MMVP.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_MMVP.pkl'

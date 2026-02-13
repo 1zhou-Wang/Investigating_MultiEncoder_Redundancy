@@ -1,0 +1,26 @@
+2025-09-19 17:31:13.841 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ediction & temporary pickle files
+2025-09-19 17:31:13.841 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-19 17:31:13.841 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-19 17:31:14.343 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-19 17:31:17.090 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-7B x dataset MME has finished! 
+2025-09-19 17:31:17.090 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-19 17:31:17.092 | INFO     | __main__:main:476 - 
+---------------------  --------
+perception             1468.78
+reasoning               306.071
+OCR                     140
+artwork                 121.25
+celebrity               126.765
+code_reasoning           47.5
+color                   165
+commonsense_reasoning   133.571
+count                   148.333
+existence               195
+landmark                144
+numerical_calculation    42.5
+position                123.333
+posters                 138.095
+scene                   167
+text_translation         82.5
+---------------------  --------

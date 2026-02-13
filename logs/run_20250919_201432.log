@@ -1,0 +1,54 @@
+2025-09-19 20:14:35.216 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:49 - Masking features from vision tower [1, 2, 3]
+2025-09-19 20:14:35.216 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 0, Loading vision tower: clip-448
+2025-09-19 20:14:46.740 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers2025-09-19 20:14:51.884 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 20:14:53.210 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 20:14:53.211 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 2, Loading vision tower: det-1024
+2025-09-19 20:14:53.211 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 20:14:53.211 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 20:14:53.211 | INFO     | eagle.model.multimodal2025-09-19 20:16:35.671 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fd192b6b250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fd192b6a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fd192b6a050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/905.jpg'}, {'type': 'text', 'value': 'I am going to...
+               │     └ <function BaseModel.generate at 0x7fd1a18c69e0>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fd192b5fd30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/905.jpg'}, {'type': 'text', 'value': 'I am going to...
+           │    └ <function Eagle.generate_inner at 0x7fd192d47760>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fd192b5fd30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 116, in generate_inner
+    save_vision_attention_scores(
+    └ <function save_vision_attention_scores at 0x7fd192d47520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/save_attention_features.py", line 104, in save_vision_attention_scores
+    print(f"Saved attention data to {process_file_path} (total entries: {len(existing_data)})")
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('Saved attention data to attention_analysis/eagle_x4_7b_mme_3_rank_2.pkl (total entries: 100)',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fd198210040>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ 'Saved attention data to attention_analysis/eagle_x4_7b_mme_3_rank_2.pkl (total entries: 100)'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fd288c35080>
+
+BrokenPipeError: [Errno 32] Broken pipe

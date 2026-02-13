@@ -1,0 +1,2 @@
+2025-08-28 20:47:44.159 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 20:47:45.953 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: palisiglip with index: 0

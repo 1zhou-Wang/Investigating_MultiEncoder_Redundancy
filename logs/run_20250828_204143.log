@@ -1,0 +1,2 @@
+2025-08-28 20:41:43.968 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 20:41:45.789 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: convnext-1024 with index: 1

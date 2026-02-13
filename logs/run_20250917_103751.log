@@ -1,0 +1,185 @@
+2025-09-17 10:37:56.737 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-17 10:39:57.036 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fbc84a63250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fbc84a620e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fbc84a62050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+2025-09-17 10:39:57.038 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1bbfe43250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1bbfe420e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f1bbfe42050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f1bbfe43400>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f1bd8a581f0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7f1bd8a58280>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4286, in _load_pretrained_model
+    new_error_msgs, offload_index, state_dict_index = _load_state_dict_into_meta_model(
+    │               │                                 └ <function _load_state_dict_into_meta_model at 0x7f1bd8a45f30>
+    │               └ None
+    └ []
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 772, in _load_state_dict_into_meta_model
+    old_param = model
+                └ EagleLlamaForCausalLM(
+                    (model): EagleLlamaModel(
+                      (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                      (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 772, in _load_state_dict_into_meta_model
+    old_param = model
+                └ EagleLlamaForCausalLM(
+                    (model): EagleLlamaModel(
+                      (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                      (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x55b57c72b4e0, file '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/mod...
+           │    └ <function Bdb.dispatch_line at 0x7f1c09084a60>
+           └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 114, in dispatch_line
+    self.user_line(frame)
+    │    │         └ <frame at 0x55b57c72b4e0, file '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/mod...
+    │    └ <function Pdb.user_line at 0x7f1c08d62320>
+    └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 262, in user_line
+    self.interaction(frame, None)
+    │    │           └ <frame at 0x55b57c72b4e0, file '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/mod...
+    │    └ <function Pdb.interaction at 0x7f1c08d62680>
+    └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 357, in interaction
+    self._cmdloop()
+    │    └ <function Pdb._cmdloop at 0x7f1c08d62560>
+    └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 322, in _cmdloop
+    self.cmdloop()
+    │    └ <function Cmd.cmdloop at 0x7f1c090236d0>
+    └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py", line 138, in cmdloop
+    stop = self.onecmd(line)
+           │    │      └ 'EOF'
+           │    └ <function Pdb.onecmd at 0x7f1c08d628c0>
+           └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 422, in onecmd
+    return cmd.Cmd.onecmd(self, line)
+           │   │   │      │     └ 'EOF'
+           │   │   │      └ <pdb.Pdb object at 0x7f1b6531b610>
+           │   │   └ <function Cmd.onecmd at 0x7f1c09023a30>
+           │   └ <class 'cmd.Cmd'>
+           └ <module 'cmd' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py", line 217, in onecmd
+    return func(arg)
+           │    └ ''
+           └ <bound method Pdb.do_EOF of <pdb.Pdb object at 0x7f1b6531b610>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 1132, in do_EOF
+    self.message('')
+    │    └ <function Pdb.message at 0x7f1c08d629e0>
+    └ <pdb.Pdb object at 0x7f1b6531b610>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 457, in message
+    print(msg, file=self.stdout)
+          │         │    └ <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+          │         └ <pdb.Pdb object at 0x7f1b6531b610>
+          └ ''
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f1bd0abc040>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7f1cc1f0d150>
+
+BrokenPipeError: [Errno 32] Broken pipe
+ine
+    self.user_line(frame)
+    │    │         └ <frame at 0x559948cdbac0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+    │    └ <function Pdb.user_line at 0x7fbcbd78a320>
+    └ <pdb.Pdb object at 0x7fbc409475e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 262, in user_line
+    self.interaction(frame, None)
+    │    │           └ <frame at 0x559948cdbac0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_bac...
+    │    └ <function Pdb.interaction at 0x7fbcbd78a680>
+    └ <pdb.Pdb object at 0x7fbc409475e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 357, in interaction
+    self._cmdloop()
+    │    └ <function Pdb._cmdloop at 0x7fbcbd78a560>
+    └ <pdb.Pdb object at 0x7fbc409475e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 322, in _cmdloop
+    self.cmdloop()
+    │    └ <function Cmd.cmdloop at 0x7fbcbda4b6d0>
+    └ <pdb.Pdb object at 0x7fbc409475e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py", line 138, in cmdloop
+    stop = self.onecmd(line)
+           │    │      └ 'EOF'
+           │    └ <function Pdb.onecmd at 0x7fbcbd78a8c0>
+           └ <pdb.Pdb object at 0x7fbc409475e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 422, in onecmd
+    return cmd.Cmd.onecmd(self, line)
+           │   │   │      │     └ 'EOF'
+           │   │   │      └ <pdb.Pdb object at 0x7fbc409475e0>
+           │   │   └ <function Cmd.onecmd at 0x7fbcbda4ba30>
+           │   └ <class 'cmd.Cmd'>
+           └ <module 'cmd' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py", line 217, in onecmd
+    return func(arg)
+           │    └ ''
+           └ <bound method Pdb.do_EOF of <pdb.Pdb object at 0x7fbc409475e0>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 1132, in do_EOF
+    self.message('')
+    │    └ <function Pdb.message at 0x7fbcbd78a9e0>
+    └ <pdb.Pdb object at 0x7fbc409475e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 457, in message
+    print(msg, file=self.stdout)
+          │         │    └ <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+          │         └ <pdb.Pdb object at 0x7fbc409475e0>
+          └ ''
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fbc8566c040>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fbd76935150>
+
+BrokenPipeError: [Errno 32] Broken pipe

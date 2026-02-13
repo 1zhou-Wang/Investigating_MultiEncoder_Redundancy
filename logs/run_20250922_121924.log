@@ -1,0 +1,182 @@
+2025-09-22 12:19:30.291 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [1]
+2025-09-22 12:19:30.292 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 12:19:33.465 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 12:19:34.334 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 12:19:37.568 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 12:29:52.758 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 12:37:31.476 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 12:47:26.714 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ TextVQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f836206b400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f836206a320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f836206a290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 156, in infer_data
+    dump(res, out_file)
+    │    │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+    │    └ {34603: 'drupalcon copenhagen', 34611: 'Philippe Molitor', 34619: '0%', 34627: '2016', 34635: '3:00 PM', 34643: 'yes', 34651:...
+    └ <function dump at 0x7f838f8ab640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 159, in dump
+    return handlers[suffix](data, f, **kwargs)
+           │        │       │     │    └ {}
+           │        │       │     └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+           │        │       └ {34603: 'drupalcon copenhagen', 34611: 'Philippe Molitor', 34619: '0%', 34627: '2016', 34635: '3:00 PM', 34643: 'yes', 34651:...
+           │        └ 'pkl'
+           └ {'pkl': <function dump.<locals>.dump_pkl at 0x7f83600e8ca0>, 'json': <function dump.<locals>.dump_json at 0x7f82e99d9c60>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 138, in dump_pkl
+    pickle.dump(data, open(pth, 'wb'))
+    │      │    │          └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+    │      │    └ {34603: 'drupalcon copenhagen', 34611: 'Philippe Molitor', 34619: '0%', 34627: '2016', 34635: '3:00 PM', 34643: 'yes', 34651:...
+    │      └ <built-in function dump>
+    └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/18_TextVQA_VAL.pkl'
+2025-09-22 12:47:39.836 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset MMVP combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/38_MMVP.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1bd3ed7400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1bd3ed6320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f1bd3ed6290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 156, in infer_data
+    dump(res, out_file)
+    │    │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/38_MMVP.pkl'
+    │    └ {4: 'The flame of the match is more round than thin. The shape of the flame is wider at the base, gradually tapering towards ...
+    └ <function dump at 0x7f1bfd6df640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 159, in dump
+    return handlers[suffix](data, f, **kwargs)
+           │        │       │     │    └ {}
+           │        │       │     └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/38_MMVP.pkl'
+           │        │       └ {4: 'The flame of the match is more round than thin. The shape of the flame is wider at the base, gradually tapering towards ...
+           │        └ 'pkl'
+           └ {'pkl': <function dump.<locals>.dump_pkl at 0x7f1b89af5480>, 'json': <function dump.<locals>.dump_json at 0x7f1b89af7250>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 138, in dump_pkl
+    pickle.dump(data, open(pth, 'wb'))
+    │      │    │          └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/38_MMVP.pkl'
+    │      │    └ {4: 'The flame of the match is more round than thin. The shape of the flame is wider at the base, gradually tapering towards ...
+    │      └ <built-in function dump>
+    └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/38_MMVP.pkl'
+.8382352941176471
+Persuasive strategies                0.5555555555555556
+Physical Geography                   0.813953488372093
+Plant reproduction                   0.8
+Plants                               1.0
+Plate tectonics                      1.0
+Read-alone texts                     1.0
+Rocks and minerals                   0.9024390243902439
+Rome and the Byzantine Empire        1.0
+Scientific names                     0.9761904761904762
+Solutions                            0.7611940298507462
+State capitals                       0.9591194968553459
+States                               1.0
+States of matter                     1.0
+The American Revolution              0.6666666666666666
+The Americas: geography              0.5
+The Antebellum period                1.0
+The Civil War and Reconstruction     1.0
+The Silk Road                        1.0
+Thermal energy                       0.4444444444444444
+Velocity, acceleration, and forces   0.3333333333333333
+Visual elements                      0.8888888888888888
+Water cycle                          1.0
+Weather and climate                  0.546875
+World religions                      0.3333333333333333
+-----------------------------------  -------------------
+2025-09-22 12:47:26.655 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset TextVQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_TextVQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa0e4133400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa0e4132320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa0e4132290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 156, in infer_data
+    dump(res, out_file)
+    │    │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_TextVQA_VAL.pkl'
+    │    └ {34602: 'DAKOTA DIGITAL', 34610: '"ALEY MARSHALL"', 34618: 'Jim beam', 34626: '"WARNING"', 34634: 'JEFF VANDERMEEER & MARK RO...
+    └ <function dump at 0x7fa108b27640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 159, in dump
+    return handlers[suffix](data, f, **kwargs)
+           │        │       │     │    └ {}
+           │        │       │     └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_TextVQA_VAL.pkl'
+           │        │       └ {34602: 'DAKOTA DIGITAL', 34610: '"ALEY MARSHALL"', 34618: 'Jim beam', 34626: '"WARNING"', 34634: 'JEFF VANDERMEEER & MARK RO...
+           │        └ 'pkl'
+           └ {'pkl': <function dump.<locals>.dump_pkl at 0x7fa099acf880>, 'json': <function dump.<locals>.dump_json at 0x7fa099acdab0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 138, in dump_pkl
+    pickle.dump(data, open(pth, 'wb'))
+    │      │    │          └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_TextVQA_VAL.pkl'
+    │      │    └ {34602: 'DAKOTA DIGITAL', 34610: '"ALEY MARSHALL"', 34618: 'Jim beam', 34626: '"WARNING"', 34634: 'JEFF VANDERMEEER & MARK RO...
+    │      └ <built-in function dump>
+    └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_TextVQA_VAL.pkl'
+2025-09-22 12:47:35.582 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset MMVP combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_MMVP.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa0e4133400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa0e4132320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa0e4132290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 156, in infer_data
+    dump(res, out_file)
+    │    │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_MMVP.pkl'
+    │    └ {1: "The butterfly's wings are closer to being open, which is option A. This is evident from the visible spread of the wings,...
+    └ <function dump at 0x7fa108b27640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 159, in dump
+    return handlers[suffix](data, f, **kwargs)
+           │        │       │     │    └ {}
+           │        │       │     └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_MMVP.pkl'
+           │        │       └ {1: "The butterfly's wings are closer to being open, which is option A. This is evident from the visible spread of the wings,...
+           │        └ 'pkl'
+           └ {'pkl': <function dump.<locals>.dump_pkl at 0x7fa09925c790>, 'json': <function dump.<locals>.dump_json at 0x7fa107aa0670>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 138, in dump_pkl
+    pickle.dump(data, open(pth, 'wb'))
+    │      │    │          └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_MMVP.pkl'
+    │      │    └ {1: "The butterfly's wings are closer to being open, which is option A. This is evident from the visible spread of the wings,...
+    │      └ <built-in function dump>
+    └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/08_MMVP.pkl'

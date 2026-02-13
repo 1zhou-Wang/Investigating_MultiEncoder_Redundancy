@@ -1,0 +1,45 @@
+2025-09-08 12:18:02.646 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-09-08 12:18:03.763 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-08 12:18:03.763 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-08 12:18:06.869 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 12:18:08.348 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-08 12:18:12.666 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-09-08 12:18:59.237 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MME combination failed: 'NoneType' object is not subscriptable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5ff407cb80>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f5ff40239a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f5ff4023910>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f5ffdcf9090>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f5ff4080f70>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Eagle.generate_inner at 0x7f5ff42613f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f5ff4080f70>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 125, in generate_inner
+    save_vision_attention_scores(
+    └ <function save_vision_attention_scores at 0x7f5ff42611b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/save_attention_features.py", line 29, in save_vision_attention_scores
+    last_token_last_layer_attention = outputs["attentions"][-1][-1].squeeze(0)  # [num_heads, seq_len, seq_len]
+                                      └ CausalLMOutputWithPast(loss=None, logits=tensor([[[ 2.2305,  1.7090,  2.2188,  ..., -0.8276, -0.8276, -0.7002],
+                                                 [ 2....
+
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,14 @@
+2025-09-02 14:52:54.674 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ediction & temporary pickle files
+2025-09-02 14:52:52.814 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle2-9B/T20250901_Gbd4aa605/Eagle2-9B_DocVQA_VAL_acc.csv.
+2025-09-02 14:52:52.825 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle2-9B/T20250901_Gbd4aa605/Eagle2-9B_DocVQA_VAL.xlsx.
+2025-09-02 14:52:52.832 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle2-9B/T20250901_Gbd4aa605/Eagle2-9B_DocVQA_VAL_PREV.pkl.
+2025-09-02 14:52:54.674 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-02 14:52:54.674 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-02 14:52:56.341 | INFO     | __main__:main:469 - The evaluation of model Eagle2-9B x dataset DocVQA_VAL has finished! 
+2025-09-02 14:52:56.341 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-02 14:52:56.343 | INFO     | __main__:main:476 - 
+-------  -------
+val      5.96212
+Overall  5.96212
+-------  -------

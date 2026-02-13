@@ -1,0 +1,58 @@
+2025-08-25 14:37:46.124 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkpoints/cambrian-13b
+2025-08-25 14:37:46.641 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loadin2025-08-25 14:37:46.642 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-25 14:37:46.642 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-25 14:37:46.643 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-25 142025-08-25 14:37:47.142 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-08-25 14:37:47.142 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-25 14:37:47.779 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-08-25 14:37:47.779 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-25 14:37:47.807 | INFO     | vlmeval.vlm.cambrian.model.language_model.cambrian_llama:__init__:69 - masked_index: []
+2025-08-25 14:39:38.319 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-08-25 15:11:44.772 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+nTower image size of 518 with 378
+2025-08-25 15:11:44.772 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-25 15:11:44.773 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 15:11:45.368 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-25 15:12:02.263 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-08-25 15:12:02.264 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-25 15:12:02.264 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-08-25 15:12:24.211 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-08-25 15:12:24.211 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-25 15:12:24.211 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-08-25 15:12:43.594 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-08-25 15:12:43.595 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-25 15:12:43.595 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-08-25 15:12:45.243 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset MME combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc01455fd90>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/cambrian_13b/T20250825_Gbd4aa605/cambrian_13b_MME.xlsx'
+                   │       └ <function ImageYORNDataset.evaluate at 0x7fc037ce3760>
+                   └ <vlmeval.dataset.image_yorn.ImageYORNDataset object at 0x7fc014575f30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_yorn.py", line 62, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7fc03e0412d0>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7fbfa996b5b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7fbfa996b5b0>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable

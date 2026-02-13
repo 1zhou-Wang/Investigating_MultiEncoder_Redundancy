@@ -1,0 +1,2 @@
+2025-08-18 19:07:50.512 | WARNING  | __main__:main:211 - --reuse is not set, will not reuse previous (before one day) temporary files
+2025-08-18 19:07:50.527 | ERROR    | __main__:main:282 - Dataset ChartQA is not valid, will be skipped. 

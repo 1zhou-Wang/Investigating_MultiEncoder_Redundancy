@@ -1,0 +1,119 @@
+2025-09-19 18:17:05.527 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:48 - Masking features from vision tower [0, 1, 2]
+2025-09-19 18:17:05.527 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 0, Loading vision tower: clip-448
+2025-09-19 18:17:05.527 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - Skipping vision tower: clip-448 with index: 0
+2025-09-19 18:17:05.527 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 18:17:05.527 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 18:17:05.528 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 2, Loading vision tower: det-1024
+2025-09-19 18:17:05.528 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 18:17:05.528 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 18:17:09.991 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: local variable 'convnext_vision_tower' referenced before assignment, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb42f393250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb42f3920e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb42f392050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7fb42f3932e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/builder.py", line 115, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb4480140d0>)>
+            └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7fb42c09c9d0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatenationVisionTo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 52, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7fb42c13fd90>
+    └ MultiBackboneChannelConcatenationVisionTower(
+        (vision_towers): ModuleList(
+          (0-2): 3 x None
+          (3): Pix2StructLargeVisi...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 114, in load_vision_towers
+    self.image_processor = convnext_vision_tower.image_processor
+    └ MultiBackboneChannelConcatenationVisionTower(
+        (vision_towers): ModuleList(
+          (0-2): 3 x None
+          (3): Pix2StructLargeVisi...
+
+UnboundLocalError: local variable 'convnext_vision_tower' referenced before assignment
+None
+          (3): Pix2StructLargeVisi...
+
+UnboundLocalError: local variable 'convnext_vision_tower' referenced before assignment

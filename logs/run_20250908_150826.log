@@ -1,0 +1,6 @@
+2025-09-08 15:08:26.291 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-09-08 15:08:27.365 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-08 15:08:27.365 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 0, Loading vision tower: clip-448
+2025-09-08 15:08:31.339 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 15:08:32.403 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-08 15:08:36.135 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - index: 3, Loading vision tower: det-1024

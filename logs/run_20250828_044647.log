@@ -1,0 +1,382 @@
+2025-08-28 04:46:53.762 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1, 3]
+2025-08-28 04:46:53.763 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-08-28 04:46:57.325 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_v2025-08-28 04:46:57.327 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-08-28 04:46:57.328 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-08-28 04:46:57.328 | INFO     | vlmeval.vlm.eagle.model.multi2025-08-28 04:47:01.126 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-08-28 04:47:01.126 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 3
+2025-08-28 04:56:09.548 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 05:50:12.098 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 06:46:35.547 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:07:56.177 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:15:34.388 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:28:21.506 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:34:55.912 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:50:45.419 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:09:09.377 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:12:58.848 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:31:34.282 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:53:05.597 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:54:16.106 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:58:07.535 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 10:05:42.319 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 10:13:44.084 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+_init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 05:53:20.265 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MMBench_DEV_EN has finished! 
+2025-08-28 05:53:20.265 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 05:53:20.266 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.03951890034364261
+AR                                      0.05025125628140704
+CP                                      0.033783783783783786
+FP-C                                    0.03496503496503497
+FP-S                                    0.03754266211604096
+LR                                      0.05084745762711865
+RR                                      0.034782608695652174
+action_recognition                      0.0
+attribute_comparison                    0.11363636363636363
+attribute_recognition                   0.14864864864864866
+celebrity_recognition                   0.0
+function_reasoning                      0.0379746835443038
+future_prediction                       0.025
+identity_reasoning                      0.0
+image_emotion                           0.02
+image_quality                           0.09433962264150944
+image_scene                             0.019230769230769232
+image_style                             0.018867924528301886
+image_topic                             0.027777777777777776
+nature_relation                         0.0
+object_localization                     0.0
+ocr                                     0.0
+physical_property_reasoning             0.09333333333333334
+physical_relation                       0.08333333333333333
+social_relation                         0.046511627906976744
+spatial_relationship                    0.0
+structuralized_imagetext_understanding  0.0641025641025641
+--------------------------------------  --------------------
+2025-08-28 06:46:35.547 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 06:46:35.548 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 06:46:35.567 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 07:21:10.674 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset SEEDBench_IMG has finished! 
+2025-08-28 07:21:10.674 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 07:21:10.675 | INFO     | __main__:main:476 - 
+--------------------  -------------------
+split                 none
+Overall               0.1824761101742552
+Instance Attributes   0.1617552161755216
+Instance Identity     0.18569087930092845
+Instance Interaction  0.28865979381443296
+Instance Location     0.16462167689161555
+Instances Counting    0.21005312627707398
+Scene Understanding   0.18682710576314124
+Spatial Relation      0.1917808219178082
+Text Understanding    0.08333333333333333
+Visual Reasoning      0.23867069486404835
+--------------------  -------------------
+2025-08-28 08:07:56.177 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:07:56.178 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 08:07:59.213 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset GQA_TestDev_Balanced has finished! 
+2025-08-28 08:07:59.214 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 08:07:59.214 | INFO     | __main__:main:476 - 
+-------  -
+Overall  0
+choose   0
+compare  0
+logical  0
+query    0
+verify   0
+-------  -
+2025-08-28 08:15:34.388 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:15:34.388 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 08:15:34.407 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 08:24:21.624 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset ScienceQA_VAL has finished! 
+2025-08-28 08:24:21.625 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 08:24:21.627 | INFO     | __main__:main:476 - 
+-----------------------------------  --------------------
+split                                val
+Overall                              0.3805436337625179
+Adaptations                          0.5208333333333334
+Adaptations and natural selection    0.0
+Age of Exploration                   1.0
+Ancient Egypt and Kush               0.0
+Ancient Mesopotamia                  0.5
+Animals                              1.0
+Astronomy                            0.6304347826086957
+Atoms and molecules                  0.23809523809523808
+Basic economic principles            0.09375
+Chemical reactions                   0.0
+Cities                               0.0
+Classification                       0.75
+Classification and scientific names  0.7021276595744681
+Climate change                       0.0
+Colonial America                     0.09523809523809523
+Context clues                        0.0
+Descriptive details                  0.3333333333333333
+Designing experiments                0.3709677419354839
+Domain-specific vocabulary           0.2
+Early 19th century American history  0.0
+Early Americas                       0.5
+Earth events                         0.25
+Ecological interactions              0.28
+Ecosystems                           0.5074626865671642
+Engineering practices                0.39622641509433965
+English colonies in North America    0.07692307692307693
+Force and motion                     0.44
+Fossils                              0.058823529411764705
+Genes to traits                      0.3404255319148936
+Geography                            0.23943661971830985
+Government                           0.0
+Independent reading comprehension    0.5
+Informational texts: level 1         0.2
+Magnets                              0.21804511278195488
+Maps                                 0.22580645161290322
+Materials                            0.13793103448275862
+Medieval Asia                        0.5
+Natural resources and human impacts  0.5
+Oceania: geography                   0.0851063829787234
+Oceans and continents                0.0
+Oceans and continents                0.0
+Particle motion and energy           0.014705882352941176
+Persuasive strategies                0.0
+Physical Geography                   0.0
+Plant reproduction                   0.5
+Plants                               0.6
+Plate tectonics                      0.0
+Read-alone texts                     1.0
+Rocks and minerals                   0.7073170731707317
+Rome and the Byzantine Empire        0.0
+Scientific names                     0.8333333333333334
+Solutions                            0.14925373134328357
+State capitals                       0.8176100628930818
+States                               0.0
+States of matter                     0.42105263157894735
+The American Revolution              0.0
+The Americas: geography              0.0
+The Antebellum period                0.0
+The Civil War and Reconstruction     0.0
+The Silk Road                        1.0
+Thermal energy                       0.0
+Velocity, acceleration, and forces   0.29411764705882354
+Visual elements                      0.4444444444444444
+Water cycle                          0.0
+Weather and climate                  0.15625
+World religions                      0.3333333333333333
+-----------------------------------  --------------------
+2025-08-28 08:28:21.505 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:28:21.506 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 08:28:21.525 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 08:30:01.672 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828083001322592668FW8EnwQs)', 'type': 'openai_error', 'param': '', 'code': 'data_inspection_failed'}}
+2025-08-28 08:30:01.672 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 08:30:01.672 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828083001322592668FW8EnwQs)', 'type': 'openai_error', 'param': '', 'code': 'data_inspection_failed'}}
+Log: None
+2025-08-28 08:30:02.809 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828083002176073492KUF1nne2)', 'type': 'openai_error', 'param': '', 'code': 'data_inspection_failed'}}
+2025-08-28 08:30:02.809 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 08:30:02.810 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828083002176073492KUF1nne2)', 'type': 'openai_error', 'param': '', 'code': 'data_inspection_failed'}}
+Log: None
+2025-08-28 08:30:03.763 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828083003285664550Q8o6rwDk)', 'type': 'openai_error', 'param': '', 'code': 'data_inspection_failed'}}
+2025-08-28 08:30:03.763 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 08:30:03.763 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828083003285664550Q8o6rwDk)', 'type': 'openai_error', 'param': '', 'code': 'data_inspection_failed'}}
+Log: None
+2025-08-28 08:31:17.276 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MMMU_DEV_VAL combination failed: argument of type 'BadRequestError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f01cd135c60>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X4-8B-Plus/T20250828_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f01ef5ec8b0>
+                   └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f0143722140>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 270, in evaluate
+    data = mcq_vanilla_eval(model, data, meta, nproc, result_file, self.dataset_name)
+           │                │      │     │     │      │            │    └ 'MMMU_DEV_VAL'
+           │                │      │     │     │      │            └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f0143722140>
+           │                │      │     │     │      └ 'outputs/Eagle-X4-8B-Plus/T20250828_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL_qwen-plus_result.pkl'
+           │                │      │     │     └ 4
+           │                │      │     └                            id  ...                                         prediction
+           │                │      │       0            dev_Accounting_1  ...  1.0...
+           │                │      └                            id  ...                                         prediction
+           │                │        0            dev_Accounting_1  ...  1.0...
+           │                └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f01cc1200d0>
+           └ <function mcq_vanilla_eval at 0x7f01ef5b9cf0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/multiple_choice.py", line 450, in mcq_vanilla_eval
+    res = track_progress_rich(eval_vanilla, tups, nproc=nproc, chunksize=nproc, save=result_file, keys=keys)
+          │                   │             │           │                │           │                 └ [1, 2, 3, 4, 5, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407,...
+          │                   │             │           │                │           └ 'outputs/Eagle-X4-8B-Plus/T20250828_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL_qwen-plus_result.pkl'
+          │                   │             │           │                └ 4
+          │                   │             │           └ 4
+          │                   │             └ [{'model': <vlmeval.api.gpt.OpenAIWrapper object at 0x7f01cc1200d0>, 'item': id                                              ...
+          │                   └ <function eval_vanilla at 0x7f01ef5b9bd0>
+          └ <function track_progress_rich at 0x7f01ef776f80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/utils/mp_util.py", line 57, in track_progress_rich
+    results[idx] = futures[idx].result()
+    │       │      │       └ 618
+    │       │      └ [<Future at 0x7f014358bac0 state=finished returned dict>, <Future at 0x7f014358ab00 state=finished returned dict>, <Future at...
+    │       └ 618
+    └ [{'hit': 0, 'log': 'Match Log: Z. '}, {'hit': 0, 'log': 'Match Log: Z. '}, {'hit': 0, 'log': 'Match Log: Z. '}, {'hit': 0, 'l...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/concurrent/futures/_base.py", line 438, in result
+    return self.__get_result()
+           └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+          └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/concurrent/futures/thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │        │            └ None
+             │        └ None
+             └ None
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/multiple_choice.py", line 384, in eval_vanilla
+    res = extract_answer_from_item(model, item, dataset_name=dataset_name)
+          │                        │      │                  └ 'MMMU_DEV_VAL'
+          │                        │      └ id                                              validation_History_19
+          │                        │        index                                                  ...
+          │                        └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f01cc1200d0>
+          └ <function extract_answer_from_item at 0x7f01ef5b9ab0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/multiple_choice.py", line 342, in extract_answer_from_item
+    if 'Failed to obtain answer via API' in ans:
+                                            └ BadRequestError("Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content. (request id: 20250828...
+
+TypeError: argument of type 'BadRequestError' is not iterable
+2025-08-28 08:34:55.912 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:34:55.913 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 08:34:56.033 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 08:39:09.843 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MathVista_MINI has finished! 
+2025-08-28 08:39:09.843 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 08:39:09.845 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  ---  ---  --------  --------
+ 0  Overall                      1000  113  271  11.3      27.1
+ 1  scientific reasoning          122   28   52  22.9508   42.623
+ 2  textbook question answering   158   32   53  20.2532   33.5443
+ 3  numeric commonsense           144    3   24   2.08333  16.6667
+ 4  arithmetic reasoning          353    9   63   2.54958  17.847
+ 5  visual question answering     179    7   49   3.91061  27.3743
+ 6  geometry reasoning            239   60   92  25.1046   38.4937
+ 7  algebraic reasoning           281   67  105  23.8434   37.3665
+ 8  geometry problem solving      208   57   89  27.4038   42.7885
+ 9  math word problem             186    3   27   1.6129   14.5161
+10  logical reasoning              37    1    3   2.7027    8.10811
+11  figure question answering     269   14   53   5.20446  19.7026
+12  statistical reasoning         301   16   56   5.31561  18.6047
+--  ---------------------------  ----  ---  ---  --------  --------
+2025-08-28 08:50:45.419 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 08:50:45.419 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 08:50:45.438 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 08:59:41.915 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset AI2D_TEST has finished! 
+2025-08-28 08:59:41.915 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 08:59:41.916 | INFO     | __main__:main:476 - 
+-------------------------  -------------------
+split                      none
+Overall                    0.17778497409326424
+atomStructure              0.125
+eclipses                   0.5161290322580645
+faultsEarthquakes          0.25
+foodChainsWebs             0.11876075731497418
+lifeCycles                 0.18705035971223022
+moonPhaseEquinox           0.17689530685920576
+partsOfA                   0.2751540041067762
+partsOfTheEarth            0.3076923076923077
+photosynthesisRespiration  0.1518987341772152
+rockCycle                  0.1044776119402985
+rockStrata                 0.0975609756097561
+solarSystem                0.3055555555555556
+typesOf                    0.1924198250728863
+volcano                    0.375
+waterCNPCycle              0.09090909090909091
+-------------------------  -------------------
+2025-08-28 09:09:09.376 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:09:09.377 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 09:09:10.703 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset ChartQA_TEST has finished! 
+2025-08-28 09:09:10.703 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 09:09:10.704 | INFO     | __main__:main:476 - 
+--------------  -
+test_augmented  0
+test_human      0
+Overall         0
+--------------  -
+2025-08-28 09:12:58.848 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:12:58.848 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 09:12:58.956 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset OCRBench has finished! 
+2025-08-28 09:12:58.956 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 09:12:58.957 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 22,
+    "Scene Text-centric VQA": 21,
+    "Doc-oriented VQA": 4,
+    "Key Information Extraction": 0,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 47,
+    "Final Score Norm": 4.7
+}
+2025-08-28 09:31:34.282 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:31:34.282 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 09:31:35.999 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset TextVQA_VAL has finished! 
+2025-08-28 09:31:36.000 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 09:31:36.000 | INFO     | __main__:main:476 - 
+-  ----
+0  0.02
+-  ----
+2025-08-28 09:53:05.597 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:53:05.598 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 09:53:07.942 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset DocVQA_VAL has finished! 
+2025-08-28 09:53:07.942 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 09:53:07.943 | INFO     | __main__:main:476 - 
+-------  -
+val      0
+Overall  0
+-------  -
+2025-08-28 09:54:16.105 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:54:16.106 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 09:54:16.126 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 09:55:11.632 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MMVP has finished! 
+2025-08-28 09:55:11.632 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 09:55:11.633 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    none
+Overall  0.37666666666666665
+-------  -------------------
+2025-08-28 09:58:07.535 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 09:58:07.536 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 09:58:07.555 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 10:00:15.535 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset RealWorldQA has finished! 
+2025-08-28 10:00:15.535 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 10:00:15.536 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    none
+Overall  0.3137254901960784
+-------  ------------------
+2025-08-28 10:05:42.319 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 10:05:42.320 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 10:05:42.339 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 10:09:09.725 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset CV-Bench-2D has finished! 
+2025-08-28 10:09:09.726 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 10:09:09.727 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    2D
+COCO     0.2248447204968944
+ADE20K   0.1943127962085308
+Overall  0.2095787583527126
+-------  ------------------
+2025-08-28 10:13:44.083 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 10:13:44.084 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 10:13:44.103 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 10:15:19.132 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset CV-Bench-3D has finished! 
+2025-08-28 10:15:19.132 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 10:15:19.133 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.4141666666666667
+Depth     0.495
+Distance  0.3333333333333333
+--------  ------------------

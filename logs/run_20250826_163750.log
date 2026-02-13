@@ -1,0 +1,143 @@
+2025-08-26 16:39:58.600 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MME combination failed: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 1.81 MiB is free. Including non-PyTorch memory, this process has 79.31 GiB memory in use. Of the allocated memory 70.15 GiB is allocated by PyTorch, and 7.52 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f8b0e442b00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f8b0e441990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f8b0e441900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/1.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f8b2f88ee60>
+               └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f8b0e42f610>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/1.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function LLaVA.generate_inner at 0x7f8b0e636d40>
+           └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f8b0e42f610>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 210, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function GenerationMixin.generate at 0x7f8b0f08b5b0>
+                 │    └ LlavaLlamaForCausalLM(
+                 │        (model): LlavaLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f8b0e42f610>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[1.8573, 1.8573, 1.8573,  ..., 1.7260, 1.7114, 1.6968],
+           │     │                   [1.8573, 1.8573, 1.8427,  ..., 1.7552,...
+           │     └ (LlavaLlamaForCausalLM(
+           │         (model): LlavaLlamaModel(
+           │           (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+           │           (layers): M...
+           └ <function GenerationMixin.generate at 0x7f8b0f08b520>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 1474, in generate
+    return self.greedy_search(
+           │    └ <function GenerationMixin.greedy_search at 0x7f8b0f08b760>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 2335, in greedy_search
+    outputs = self(
+              └ LlavaLlamaForCausalLM(
+                  (model): LlavaLlamaModel(
+                    (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                    (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │    │           │                  21082, 20255, 29889,   ...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7f8b5da3b880>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │             │                  21082, 20255, 29889,   ...
+           │             └ ()
+           └ <bound method LlavaLlamaForCausalLM.forward of LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embeddi...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/llava_llama.py", line 76, in forward
+    input_ids, attention_mask, past_key_values, inputs_embeds, labels = self.prepare_inputs_labels_for_multimodal_withdino(input_ids, attention_mask, past_key_values, labels, images)
+    │          │               │                │                       │    │                                             │          │               │                │       └ tensor([[[[1.8573, 1.8573, 1.8573,  ..., 1.7260, 1.7114, 1.6968],
+    │          │               │                │                       │    │                                             │          │               │                │                   [1.8573, 1.8573, 1.8427,  ..., 1.7552, 1.7552, 1....
+    │          │               │                │                       │    │                                             │          │               │                └ None
+    │          │               │                │                       │    │                                             │          │               └ None
+    │          │               │                │                       │    │                                             │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │          │               │                │                       │    │                                             │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    │          │               │                │                       │    │                                             └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+    │          │               │                │                       │    │                                                        21082, 20255, 29889,   450, 20255,  4...
+    │          │               │                │                       │    └ <function LlavaMetaForCausalLM.prepare_inputs_labels_for_multimodal_withdino at 0x7f8b0c0bde10>
+    │          │               │                │                       └ LlavaLlamaForCausalLM(
+    │          │               │                │                           (model): LlavaLlamaModel(
+    │          │               │                │                             (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          │               │                │                             (layers): Mo...
+    │          │               │                └ None
+    │          │               └ None
+    │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+               21082, 20255, 29889,   450, 20255,  4...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/llava_arch.py", line 242, in prepare_inputs_labels_for_multimodal_withdino
+    cur_new_input_embeds.append(self.get_model().embed_tokens(cur_input_ids[:image_token_start]))
+    │                    │      │    │                        │              └ tensor(35, device='cuda:0')
+    │                    │      │    │                        └ tensor([    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+    │                    │      │    │                                  21082, 20255, 29889,   450, 20255,  407...
+    │                    │      │    └ <function LlavaLlamaForCausalLM.get_model at 0x7f8b0c0be050>
+    │                    │      └ LlavaLlamaForCausalLM(
+    │                    │          (model): LlavaLlamaModel(
+    │                    │            (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │                    │            (layers): Mo...
+    │                    └ <method 'append' of 'list' objects>
+    └ <unprintable list object>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │    │                     21082, 20255, 29889,   450, 20255,  40...
+           │    └ <function Module._call_impl at 0x7f8b5da3b880>
+           └ Embedding(32000, 5120, padding_idx=0)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │                       21082, 20255, 29889,   450, 20255,  40...
+           └ <bound method Embedding.forward of Embedding(32000, 5120, padding_idx=0)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/sparse.py", line 163, in forward
+    return F.embedding(
+           │ └ <function embedding at 0x7f8b5d77acb0>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/func...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/functional.py", line 2237, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           │     │         │       │      │            │                   └ False
+           │     │         │       │      │            └ False
+           │     │         │       │      └ 0
+           │     │         │       └ tensor([    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │     │         │                 21082, 20255, 29889,   450, 20255,  407...
+           │     │         └ <unprintable Parameter object>
+           │     └ <built-in method embedding of type object at 0x7f8c106c1840>
+           └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 1.81 MiB is free. Including non-PyTorch memory, this process has 79.31 GiB memory in use. Of the allocated memory 70.15 GiB is allocated by PyTorch, and 7.52 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

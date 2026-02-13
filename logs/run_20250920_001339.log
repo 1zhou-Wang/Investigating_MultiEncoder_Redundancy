@@ -1,0 +1,567 @@
+2025-09-20 00:13:47.422 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:47.422 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:47.422 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:13:55.953 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:13:55.995 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:18:45.038 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 00:27:52.473 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 00:55:09.397 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:12:47.702 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:14:10.010 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:15:51.637 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:17:41.030 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:20:55.847 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:23:39.409 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:24:28.952 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:27:36.022 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:32:30.093 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:32:43.355 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:34:24.240 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:36:29.086 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:38:24.995 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+FO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:19:52.907 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MME combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MME.xlsx'
+                   │       └ <function ImageYORNDataset.evaluate at 0x7f5cf7b4a7a0>
+                   └ <vlmeval.dataset.image_yorn.ImageYORNDataset object at 0x7f5cd48a39d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_yorn.py", line 62, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88edabc0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88edabc0>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 00:27:52.466 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 00:27:52.466 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 00:27:53.772 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 00:28:10.544 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 00:28:10.544 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 00:28:10.544 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:28:28.860 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 00:28:28.861 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 00:28:28.861 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:28:49.358 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 00:28:49.358 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 00:28:49.358 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:28:58.875 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MMBench_DEV_EN combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MMBench_DEV_EN.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f5c908d4d60>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c888ecc10>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c888ecc10>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 00:55:09.383 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 00:55:09.384 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 00:55:09.410 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 00:55:25.841 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 00:55:25.842 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 00:55:25.842 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:55:44.640 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 00:55:44.641 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 00:55:44.641 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:56:08.590 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 00:56:08.590 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 00:56:08.590 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 00:56:11.533 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset SEEDBench_IMG combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_SEEDBench_IMG.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f5c881dffd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c89717b50>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c89717b50>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:12:47.702 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:12:47.703 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:12:50.411 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset GQA_TestDev_Balanced has finished! 
+2025-09-20 01:12:50.411 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 01:12:50.413 | INFO     | __main__:main:476 - 
+-------  -------
+Overall  60.1844
+choose   74.0478
+compare  64.3463
+logical  81.4753
+query    43.8207
+verify   84.5471
+-------  -------
+2025-09-20 01:14:10.010 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:14:10.010 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:14:10.019 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:14:26.492 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:14:26.492 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:14:26.492 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:14:43.914 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:14:43.914 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:14:43.914 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:15:03.521 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:15:03.521 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:15:03.522 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:15:04.925 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset ScienceQA_VAL combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_ScienceQA_VAL.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f5c88d6c220>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88d6c250>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88d6c250>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:15:51.637 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:15:51.637 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:15:51.646 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:16:08.027 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:16:08.027 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:16:08.027 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:16:31.862 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:16:31.863 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:16:31.863 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:16:52.807 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:16:52.807 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:16:52.807 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:16:58.858 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MMMU_DEV_VAL combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MMMU_DEV_VAL.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f5c69f1ef50>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88d6c430>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88d6c430>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:17:41.030 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:17:41.030 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:17:41.130 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:17:57.856 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:17:57.856 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:17:57.856 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:18:22.602 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:18:22.602 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:18:22.602 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:18:45.948 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:18:45.949 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:18:45.949 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:18:48.726 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MathVista_MINI combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MathVista_MINI.xlsx'
+                   │       └ <classmethod(<function MathVista.evaluate at 0x7f5cf7b7f7f0>)>
+                   └ <vlmeval.dataset.image_vqa.MathVista object at 0x7f5c69f1ded0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_vqa.py", line 229, in evaluate
+    assert model.working(), ('MathVista evaluation requires a working OPENAI API\n' + DEBUG_MESSAGE)
+           │     │                                                                    └ "\nTo debug the OpenAI API, you can try the following scripts in python:\n```python\nfrom vlmeval.api import OpenAIWrapper\nm...
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c908d7f10>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c908d7f10>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:20:55.847 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:20:55.847 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:20:55.860 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:21:12.338 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:21:12.339 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:21:12.339 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:21:34.884 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:21:34.884 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:21:34.884 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:21:55.104 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:21:55.105 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:21:55.105 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:21:58.093 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset AI2D_TEST combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_AI2D_TEST.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f5c908d5a50>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88d6c070>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88d6c070>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:23:39.409 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:23:39.409 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:23:40.636 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset ChartQA_TEST has finished! 
+2025-09-20 01:23:40.636 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 01:23:40.637 | INFO     | __main__:main:476 - 
+--------------  -----
+test_augmented   7.76
+test_human      17.28
+Overall         12.52
+--------------  -----
+2025-09-20 01:24:28.952 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:24:28.953 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:24:29.090 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset OCRBench has finished! 
+2025-09-20 01:24:29.090 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 01:24:29.090 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 39,
+    "Scene Text-centric VQA": 40,
+    "Doc-oriented VQA": 23,
+    "Key Information Extraction": 5,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 107,
+    "Final Score Norm": 10.7
+}
+2025-09-20 01:27:36.022 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:27:36.023 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:27:37.560 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset TextVQA_VAL has finished! 
+2025-09-20 01:27:37.560 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 01:27:37.560 | INFO     | __main__:main:476 - 
+-  ------
+0  37.414
+-  ------
+2025-09-20 01:32:30.093 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:32:30.094 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:32:32.118 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset DocVQA_VAL has finished! 
+2025-09-20 01:32:32.118 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 01:32:32.119 | INFO     | __main__:main:476 - 
+-------  -------
+val      19.0622
+Overall  19.0622
+-------  -------
+2025-09-20 01:32:43.355 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:32:43.355 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:32:43.364 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:32:59.829 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:32:59.829 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:32:59.829 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:33:26.000 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:33:26.000 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:33:26.000 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:33:42.902 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:33:42.903 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:33:42.903 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:33:49.616 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MMVP combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MMVP.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f5c69780bb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5cd496d210>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5cd496d210>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:34:24.240 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:34:24.241 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:34:24.251 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:34:40.954 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:34:40.955 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:34:40.955 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:34:59.969 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:34:59.969 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:34:59.969 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:35:26.175 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:35:26.175 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:35:26.175 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:35:31.384 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset RealWorldQA combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_RealWorldQA.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f5cf7b7caf0>
+                   └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f5c69780250>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 242, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c69781210>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c69781210>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:36:29.086 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:36:29.087 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:36:29.096 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:36:45.546 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:36:45.546 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:36:45.546 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:37:03.218 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:37:03.219 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:37:03.219 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:37:28.828 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:37:28.828 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:37:28.829 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:37:31.554 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset CV-Bench-2D combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_CV-Bench-2D.xlsx'
+                   │       └ <function CVBench.evaluate at 0x7f5cf7b7d5a0>
+                   └ <vlmeval.dataset.image_mcq.CVBench object at 0x7f5c69783370>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 941, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88e69c30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c88e69c30>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable
+2025-09-20 01:38:24.995 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 01:38:24.995 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 01:38:25.006 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 01:38:41.580 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:38:41.580 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:38:41.580 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:39:00.954 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:39:00.955 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:39:00.955 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:39:24.180 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-20 01:39:24.180 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-20 01:39:24.180 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
+2025-09-20 01:39:28.165 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset CV-Bench-3D combination failed: argument of type 'APITimeoutError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5cd48af370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_CV-Bench-3D.xlsx'
+                   │       └ <function CVBench.evaluate at 0x7f5cf7b7d5a0>
+                   └ <vlmeval.dataset.image_mcq.CVBench object at 0x7f5c69780fd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 941, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7f5cf92f3d00>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c69781570>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ APITimeoutError('Request timed out.')
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f5c69781570>
+       │                   └ APITimeoutError('Request timed out.')
+       └ APITimeoutError('Request timed out.')
+
+TypeError: argument of type 'APITimeoutError' is not iterable

@@ -1,0 +1,343 @@
+2025-08-28 11:29:24.457 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 11:39:46.288 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 11:54:38.714 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 12:57:15.925 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 12:58:01.044 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:05:06.076 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMMU_DEV_VAL combination failed: index 1 is out of bounds for dimension 0 with size 1, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f0c9e3f2b00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f0c9e3f1990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f0c9e3f1900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MMMU_DEV_VAL'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/6964_1.jpg'}, {'type': 'image', 'value': '/mnt/pet...
+               │     └ <function BaseModel.generate at 0x7f0cbf5cae60>
+               └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f0c9e3df6a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MMMU_DEV_VAL'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/6964_1.jpg'}, {'type': 'image', 'value': '/mnt/pet...
+           │    └ <function LLaVA.generate_inner at 0x7f0c9e5e6d40>
+           └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f0c9e3df6a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 210, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function GenerationMixin.generate at 0x7f0c9ee3f5b0>
+                 │    └ LlavaLlamaForCausalLM(
+                 │        (model): LlavaLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f0c9e3df6a0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[ 1.9303e+00,  1.9303e+00,  1.9303e+00,  ..., -4.9300e-01,
+           │     │                    -6.0979e-01, -3.1782e-01],
+           │     │                ...
+           │     └ (LlavaLlamaForCausalLM(
+           │         (model): LlavaLlamaModel(
+           │           (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+           │           (layers): M...
+           └ <function GenerationMixin.generate at 0x7f0c9ee3f520>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 1474, in generate
+    return self.greedy_search(
+           │    └ <function GenerationMixin.greedy_search at 0x7f0c9ee3f760>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 2335, in greedy_search
+    outputs = self(
+              └ LlavaLlamaForCausalLM(
+                  (model): LlavaLlamaModel(
+                    (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                    (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │    │           │                  21082, 20255, 29889,   ...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7f0ced8cf880>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │             │                  21082, 20255, 29889,   ...
+           │             └ ()
+           └ <bound method LlavaLlamaForCausalLM.forward of LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embeddi...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/llava_llama.py", line 76, in forward
+    input_ids, attention_mask, past_key_values, inputs_embeds, labels = self.prepare_inputs_labels_for_multimodal_withdino(input_ids, attention_mask, past_key_values, labels, images)
+    │          │               │                │                       │    │                                             │          │               │                │       └ tensor([[[[ 1.9303e+00,  1.9303e+00,  1.9303e+00,  ..., -4.9300e-01,
+    │          │               │                │                       │    │                                             │          │               │                │                    -6.0979e-01, -3.1782e-01],
+    │          │               │                │                       │    │                                             │          │               │                │                   [ 1.9303...
+    │          │               │                │                       │    │                                             │          │               │                └ None
+    │          │               │                │                       │    │                                             │          │               └ None
+    │          │               │                │                       │    │                                             │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │          │               │                │                       │    │                                             │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    │          │               │                │                       │    │                                             └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+    │          │               │                │                       │    │                                                        21082, 20255, 29889,   450, 20255,  4...
+    │          │               │                │                       │    └ <function LlavaMetaForCausalLM.prepare_inputs_labels_for_multimodal_withdino at 0x7f0c9e2d5e10>
+    │          │               │                │                       └ LlavaLlamaForCausalLM(
+    │          │               │                │                           (model): LlavaLlamaModel(
+    │          │               │                │                             (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          │               │                │                             (layers): Mo...
+    │          │               │                └ None
+    │          │               └ None
+    │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+               21082, 20255, 29889,   450, 20255,  4...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/llava_arch.py", line 240, in prepare_inputs_labels_for_multimodal_withdino
+    cur_image_features_clip = image_features_clip[cur_image_idx] if image_features_clip is not None else None
+                              │                   │                 └ tensor([[[0., 0., 0.,  ..., 0., 0., 0.]]], device='cuda:0',
+                              │                   │                          dtype=torch.float16)
+                              │                 2025-08-28 13:05:29.270 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:10:35.300 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:23:36.106 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:40:22.858 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:03:47.184 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:59:53.431 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:00:05.055 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:01:36.217 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:04:48.112 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:10:21.432 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+etry: None, args.judge: qwen-plus
+2025-08-28 15:04:48.112 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:10:21.432 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ge, dataset)
+           │    │              │        └ 'MMMU_DEV_VAL'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/2039_1.jpg'}, {'type': 'image', 'value': '/mnt/pet...
+           │    └ <function LLaVA.generate_inner at 0x7fa410a9ed40>
+           └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fa410893730>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 210, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function GenerationMixin.generate at 0x7fa4114ef5b0>
+                 │    └ LlavaLlamaForCausalLM(
+                 │        (model): LlavaLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fa410893730>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[1.9303, 1.9303, 1.9303,  ..., 1.9303, 1.9303, 1.9303],
+           │     │                   [1.9303, 1.9303, 1.9303,  ..., 1.9303,...
+           │     └ (LlavaLlamaForCausalLM(
+           │         (model): LlavaLlamaModel(
+           │           (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+           │           (layers): M...
+           └ <function GenerationMixin.generate at 0x7fa4114ef520>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 1474, in generate
+    return self.greedy_search(
+           │    └ <function GenerationMixin.greedy_search at 0x7fa4114ef760>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 2335, in greedy_search
+    outputs = self(
+              └ LlavaLlamaForCausalLM(
+                  (model): LlavaLlamaModel(
+                    (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                    (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │    │           │                  21082, 20255, 29889,   ...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7fa44ae4f880>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │             │                  21082, 20255, 29889,   ...
+           │             └ ()
+           └ <bound method LlavaLlamaForCausalLM.forward of LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embeddi...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/llava_llama.py", line 76, in forward
+    input_ids, attention_mask, past_key_values, inputs_embeds, labels = self.prepare_inputs_labels_for_multimodal_withdino(input_ids, attention_mask, past_key_values, labels, images)
+    │          │               │                │                       │    │                                             │          │               │                │       └ tensor([[[[1.9303, 1.9303, 1.9303,  ..., 1.9303, 1.9303, 1.9303],
+    │          │               │                │                       │    │                                             │          │               │                │                   [1.9303, 1.9303, 1.9303,  ..., 1.9303, 1.9303, 1....
+    │          │               │                │                       │    │                                             │          │               │                └ None
+    │          │               │                │                       │    │                                             │          │               └ None
+    │          │               │                │                       │    │                                             │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │          │               │                │                       │    │                                             │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    │          │               │                │                       │    │                                             └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+    │          │               │                │                       │    │                                                        21082, 20255, 29889,   450, 20255,  4...
+    │          │               │                │                       │    └ <function LlavaMetaForCausalLM.prepare_inputs_labels_for_multimodal_withdino at 0x7fa3cc02d480>
+    │          │               │                │                       └ LlavaLlamaForCausalLM(
+    │          │               │                │                           (model): LlavaLlamaModel(
+    │          │               │                │                             (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          │               │                │                             (layers): Mo...
+    │          │               │                └ None
+    │          │               └ None
+    │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+               21082, 20255, 29889,   450, 20255,  4...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/llava_arch.py", line 240, in prepare_inputs_labels_for_multimodal_withdino
+    cur_image_features_clip = image_features_clip[cur_image_idx] if image_features_clip is not None else None
+                              │                   │                 └ tensor([[[0., 0., 0.,  ..., 0., 0., 0.]]], device='cuda:0',
+                              │                   │                          dtype=torch.float16)
+                              │                   └ 1
+                              └ tensor([[[0., 0., 0.,  ..., 0., 0., 0.]]], device='cuda:0',
+                                       dtype=torch.float16)
+
+IndexError: index 1 is out of bounds for dimension 0 with size 1
+2025-08-28 13:05:29.270 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:05:29.270 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:05:29.462 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 13:09:15.255 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset MathVista_MINI has finished! 
+2025-08-28 13:09:15.255 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 13:09:15.257 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  -  ---  -  -------
+ 0  Overall                      1000  0  287  0  28.7
+ 1  scientific reasoning          122  0   57  0  46.7213
+ 2  textbook question answering   158  0   70  0  44.3038
+ 3  numeric commonsense           144  0   25  0  17.3611
+ 4  arithmetic reasoning          353  0   75  0  21.2465
+ 5  visual question answering     179  0   59  0  32.9609
+ 6  geometry reasoning            239  0   73  0  30.5439
+ 7  algebraic reasoning           281  0   93  0  33.0961
+ 8  geometry problem solving      208  0   68  0  32.6923
+ 9  math word problem             186  0   21  0  11.2903
+10  logical reasoning              37  0    9  0  24.3243
+11  figure question answering     269  0   69  0  25.6506
+12  statistical reasoning         301  0   69  0  22.9236
+--  ---------------------------  ----  -  ---  -  -------
+2025-08-28 13:10:35.300 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:10:35.300 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:10:35.329 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 13:20:42.195 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset AI2D_TEST has finished! 
+2025-08-28 13:20:42.195 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 13:20:42.197 | INFO     | __main__:main:476 - 
+-------------------------  -------------------
+split                      none
+Overall                    0.5482512953367875
+atomStructure              0.75
+eclipses                   0.6451612903225806
+faultsEarthquakes          0.5357142857142857
+foodChainsWebs             0.6299483648881239
+lifeCycles                 0.460431654676259
+moonPhaseEquinox           0.44765342960288806
+partsOfA                   0.5770020533880903
+partsOfTheEarth            0.5769230769230769
+photosynthesisRespiration  0.45569620253164556
+rockCycle                  0.40298507462686567
+rockStrata                 0.5365853658536586
+solarSystem                0.6666666666666666
+typesOf                    0.4577259475218659
+volcano                    0.4375
+waterCNPCycle              0.45454545454545453
+-------------------------  -------------------
+2025-08-28 13:23:36.106 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:23:36.106 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:23:37.128 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset ChartQA_TEST has finished! 
+2025-08-28 13:23:37.128 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 13:23:37.129 | INFO     | __main__:main:476 - 
+--------------  -
+test_human      0
+test_augmented  0
+Overall         0
+--------------  -
+2025-08-28 13:40:22.858 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:40:22.859 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:40:23.224 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset OCRBench has finished! 
+2025-08-28 13:40:23.225 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 13:40:23.225 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 0,
+    "Scene Text-centric VQA": 11,
+    "Doc-oriented VQA": 17,
+    "Key Information Extraction": 1,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 29,
+    "Final Score Norm": 2.9
+}
+2025-08-28 14:03:47.184 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:03:47.185 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 14:03:48.611 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset TextVQA_VAL has finished! 
+2025-08-28 14:03:48.611 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:03:48.612 | INFO     | __main__:main:476 - 
+-  -
+0  0
+-  -
+2025-08-28 14:59:53.431 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:59:53.432 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 14:59:56.567 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset DocVQA_VAL has finished! 
+2025-08-28 14:59:56.568 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:59:56.569 | INFO     | __main__:main:476 - 
+-------  -
+val      0
+Overall  0
+-------  -
+2025-08-28 15:00:05.055 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:00:05.056 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:00:05.074 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:01:12.966 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset MMVP has finished! 
+2025-08-28 15:01:12.966 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:01:12.967 | INFO     | __main__:main:476 - 
+-------  ----
+split    none
+Overall  0.5
+-------  ----
+2025-08-28 15:01:36.217 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:01:36.217 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:01:36.246 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:04:14.137 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset RealWorldQA has finished! 
+2025-08-28 15:04:14.137 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:04:14.138 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    none
+Overall  0.46143790849673205
+-------  -------------------
+2025-08-28 15:04:48.112 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:04:48.113 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:04:48.143 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:09:52.087 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset CV-Bench-2D has finished! 
+2025-08-28 15:09:52.087 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:09:52.088 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    2D
+COCO     0.5031055900621118
+ADE20K   0.49447077409162715
+Overall  0.4987881820768695
+-------  -------------------
+2025-08-28 15:10:21.432 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:10:21.433 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:10:21.452 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:14:40.152 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset CV-Bench-3D has finished! 
+2025-08-28 15:14:40.152 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:14:40.153 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.51
+Depth     0.5116666666666667
+Distance  0.5083333333333333
+--------  ------------------

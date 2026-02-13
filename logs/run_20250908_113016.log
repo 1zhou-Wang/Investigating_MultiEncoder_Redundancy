@@ -1,0 +1,57 @@
+2025-09-08 11:30:16.528 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-09-08 11:30:17.707 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-08 11:30:17.708 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-08 11:30:19.971 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 11:30:20.943 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-08 11:30:23.662 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-09-08 11:32:36.520 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MME combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f3ea86acaf0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f3ea8653910>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f3ea8653880>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f3eb193d090>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f3ea86b0f40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Eagle.generate_inner at 0x7f3ea88913f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f3ea86b0f40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 113, in generate_inner
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/save_attention_features.py", line 30, in save_vision_attention_scores
+    last_token_last_layer_attention = outputs["attentions"][-1][-1].squeeze(0)  # [num_heads, seq_len, seq_len]
+                                      └ ''
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/save_attention_features.py", line 30, in save_vision_attention_scores
+    last_token_last_layer_attention = outputs["attentions"][-1][-1].squeeze(0)  # [num_heads, seq_len, seq_len]
+                                      └ ''
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x557ca6fec5a0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/save_attention_features.py', line ...
+           │    └ <function Bdb.dispatch_line at 0x7f3f85718040>
+           └ <pdb.Pdb object at 0x7f3e46a92050>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/bdb.py", line 115, in dispatch_line
+    if self.quitting: raise BdbQuit
+       │    │               └ <class 'bdb.BdbQuit'>
+       │    └ True
+       └ <pdb.Pdb object at 0x7f3e46a92050>
+
+bdb.BdbQuit

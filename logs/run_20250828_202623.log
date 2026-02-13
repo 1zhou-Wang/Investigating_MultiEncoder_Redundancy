@@ -1,0 +1,100 @@
+2025-08-28 20:26:23.305 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 20:26:25.100 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:66 - Skipping vision tower: palisiglip with index: 0
+2025-08-28 20:26:25.100 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset MME combination failed: 'MultiBackboneChannelConcatenationVisionTower' object has no attribute 'index2shape', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f4e81bc81f0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f4e81d8b010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f4e81d8af80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle2-9B'
+            │             │             │                     └ 'Eagle2-9B'
+            │             │             └ {}
+            │             └ 'Eagle2-9B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 59, in __init__
+    self.model = AutoModel.from_pretrained(model_path, torch_dtype=torch.bfloat16,
+    │            │         │               │                       │     └ torch.bfloat16
+    │            │         │               │                       └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/__init__.py'>
+    │            │         │               └ '../../checkpoints/Eagle2-9B'
+    │            │         └ <classmethod(<function _BaseAutoModelClass.from_pretrained at 0x7f4e8aef5000>)>
+    │            └ <class 'transformers.models.auto.modeling_auto.AutoModel'>
+    └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f4e81bc0910>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 561, in from_pretrained
+    return model_class.from_pretrained(
+           │           └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f4e89908160>)>
+           └ <class 'transformers_modules.Eagle2-9B.modeling_eagle_chat.Eagle2ChatModel'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3594, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ Eagle2ChatConfig {
+            │       "_commit_hash": null,
+            │       "_name_or_path": "../../checkpoints/Eagle2-9B",
+            │       "architectures": [
+            │         "Eagle2...
+            └ <class 'transformers_modules.Eagle2-9B.modeling_eagle_chat.Eagle2ChatModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 75, in __init__
+    self.vision_model = MultiBackboneChannelConcatenationVisionModel(config.vision_config, config)
+    │                   │                                            │      │              └ Eagle2ChatConfig {
+    │                   │                                            │      │                  "_commit_hash": null,
+    │                   │                                            │      │                  "_name_or_path": "../../checkpoints/Eagle2-9B",
+    │                   │                                            │      │                  "architectures": [
+    │                   │                                            │      │                    "Eagle2...
+    │                   │                                            │      └ <unprintable MultiBackboneChannelConcatenationVisionModelConfig object>
+    │                   │                                            └ Eagle2ChatConfig {
+    │                   │                                                "_commit_hash": null,
+    │                   │                                                "_name_or_path": "../../checkpoints/Eagle2-9B",
+    │                   │                                                "architectures": [
+    │                   │                                                  "Eagle2...
+    │                   └ <class 'transformers_modules.Eagle2-9B.multi_backbone_channel_concatentation_model.MultiBackboneChannelConcatenationVisionMod...
+    └ Eagle2ChatModel()
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/multi_backbone_channel_concatentation_model.py", line 38, in __init__
+    self.vision_model = MultiBackboneChannelConcatenationVisionTower(
+    │                   └ <class 'transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatenationVisionTo...
+    └ MultiBackboneChannelConcatenationVisionModel()
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/multi_backbone_channel_concatenation_encoder.py", line 47, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ <unprintable MultiBackboneChannelConcatenationVisionModelConfig object>
+    │    │                  └ ['palisiglip', 'convnext-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f4e390dc280>
+    └ MultiBackboneChannelConcatenationVisionTower(
+        (vision_towers): ModuleList(
+          (0): None
+        )
+      )
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/multi_backbone_channel_concatenation_encoder.py", line 72, in load_vision_towers
+    self.index2shape[index] = [1, self.num_tokens, 3072]  # Adjust hidden_size as needed
+    │                │            │    └ 1024
+    │                │            └ MultiBackboneChannelConcatenationVisionTower(
+    │                │                (vision_towers): ModuleList(
+    │                │                  (0): None
+    │                │                )
+    │                │              )
+    │                └ 1
+    └ MultiBackboneChannelConcatenationVisionTower(
+        (vision_towers): ModuleList(
+          (0): None
+        )
+      )
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1688, in __getattr__
+    raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
+
+AttributeError: 'MultiBackboneChannelConcatenationVisionTower' object has no attribute 'index2shape'

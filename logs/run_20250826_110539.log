@@ -1,0 +1,239 @@
+2025-08-26 11:09:04.056 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 11:20:46.640 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 11:39:24.391 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:38:26.211 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:40:14.051 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:52:24.607 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:56:43.906 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 13:03:12.503 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+   633.252
+reasoning              250.714
+OCR                    105
+artwork                 59.75
+celebrity               50
+code_reasoning          62.5
+color                   50
+commonsense_reasoning   60.7143
+count                   48.3333
+existence               50
+landmark                67
+numerical_calculation   47.5
+position                83.3333
+posters                 62.585
+scene                   57.25
+text_translation        80
+---------------------  --------
+2025-08-26 11:20:46.641 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 11:20:46.641 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 11:20:47.911 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 11:27:49.759 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset MMBench_DEV_EN has finished! 
+2025-08-26 11:27:49.760 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 11:27:49.761 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.2190721649484536
+AR                                      0.3768844221105528
+CP                                      0.11486486486486487
+FP-C                                    0.32867132867132864
+FP-S                                    0.16382252559726962
+LR                                      0.23728813559322035
+RR                                      0.2
+action_recognition                      0.24074074074074073
+attribute_comparison                    0.5681818181818182
+attribute_recognition                   0.24324324324324326
+celebrity_recognition                   0.13131313131313133
+function_reasoning                      0.4177215189873418
+future_prediction                       0.2
+identity_reasoning                      0.15555555555555556
+image_emotion                           0.12
+image_quality                           0.18867924528301888
+image_scene                             0.0673076923076923
+image_style                             0.09433962264150944
+image_topic                             0.16666666666666666
+nature_relation                         0.3125
+object_localization                     0.14814814814814814
+ocr                                     0.1282051282051282
+physical_property_reasoning             0.4666666666666667
+physical_relation                       0.25
+social_relation                         0.046511627906976744
+spatial_relationship                    0.2
+structuralized_imagetext_understanding  0.2564102564102564
+--------------------------------------  --------------------
+2025-08-26 11:39:24.392 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 11:39:24.392 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 11:39:24.412 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 12:27:26.420 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset SEEDBench_IMG has finished! 
+2025-08-26 12:27:26.420 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 12:27:26.421 | INFO     | __main__:main:476 - 
+--------------------  -------------------
+split                 none
+Overall               0.318929173693086
+Instance Attributes   0.31318563131856314
+Instance Identity     0.3047515019115238
+Instance Interaction  0.4536082474226804
+Instance Location     0.37627811860940696
+Instances Counting    0.279934613812832
+Scene Understanding   0.3125395820139329
+Spatial Relation      0.4124809741248097
+Text Understanding    0.19047619047619047
+Visual Reasoning      0.4652567975830816
+--------------------  -------------------
+2025-08-26 12:38:26.212 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:38:26.212 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 12:38:29.438 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset GQA_TestDev_Balanced has finished! 
+2025-08-26 12:38:29.438 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 12:38:29.440 | INFO     | __main__:main:476 - 
+-------  -
+Overall  0
+choose   0
+compare  0
+logical  0
+query    0
+verify   0
+-------  -
+2025-08-26 12:40:14.052 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:40:14.052 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 12:40:14.073 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 12:47:22.980 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset ScienceQA_VAL has finished! 
+2025-08-26 12:47:22.980 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 12:47:22.983 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.642346208869814
+Adaptations                          0.9270833333333334
+Adaptations and natural selection    1.0
+Age of Exploration                   1.0
+Ancient Egypt and Kush               1.0
+Ancient Mesopotamia                  1.0
+Animals                              0.6666666666666666
+Astronomy                            0.5434782608695652
+Atoms and molecules                  0.8095238095238095
+Basic economic principles            0.578125
+Chemical reactions                   1.0
+Cities                               0.125
+Classification                       0.9761904761904762
+Classification and scientific names  1.0
+Climate change                       1.0
+Colonial America                     0.40476190476190477
+Context clues                        0.6
+Descriptive details                  1.0
+Designing experiments                1.0
+Domain-specific vocabulary           0.4
+Early 19th century American history  1.0
+Early Americas                       0.5
+Earth events                         1.0
+Ecological interactions              0.68
+Ecosystems                           0.8208955223880597
+Engineering practices                1.0
+English colonies in North America    0.3333333333333333
+Force and motion                     0.68
+Fossils                              0.29411764705882354
+Genes to traits                      0.14893617021276595
+Geography                            0.38028169014084506
+Government                           1.0
+Independent reading comprehension    1.0
+Informational texts: level 1         1.0
+Magnets                              0.24060150375939848
+Maps                                 0.6129032258064516
+Materials                            0.46551724137931033
+Medieval Asia                        1.0
+Natural resources and human impacts  0.5
+Oceania: geography                   0.2127659574468085
+Oceans and continents                0.2
+Oceans and continents                0.0
+Particle motion and energy           0.2647058823529412
+Persuasive strategies                0.3333333333333333
+Physical Geography                   0.27906976744186046
+Plant reproduction                   0.9
+Plants                               0.8
+Plate tectonics                      1.0
+Read-alone texts                     1.0
+Rocks and minerals                   1.0
+Rome and the Byzantine Empire        1.0
+Scientific names                     1.0
+Solutions                            0.3880597014925373
+State capitals                       0.9905660377358491
+States                               0.6666666666666666
+States of matter                     0.9473684210526315
+The American Revolution              0.6666666666666666
+The Americas: geography              0.23333333333333334
+The Antebellum period                1.0
+The Civil War and Reconstruction     0.0
+The Silk Road                        1.0
+Thermal energy                       0.6666666666666666
+Velocity, acceleration, and forces   0.11764705882352941
+Visual elements                      0.6666666666666666
+Water cycle                          1.0
+Weather and climate                  0.40625
+World religions                      0.6666666666666666
+-----------------------------------  -------------------
+2025-08-26 12:52:24.607 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:52:24.608 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 12:52:24.627 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 12:55:54.672 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset MMMU_DEV_VAL has finished! 
+2025-08-26 12:55:54.672 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 12:55:54.674 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  -------------------
+split                                validation           dev
+Overall                              0.39444444444444443  0.4066666666666667
+Accounting                           0.26666666666666666  0.4
+Agriculture                          0.4                  0.4
+Architecture_and_Engineering         0.3333333333333333   0.4
+Art                                  0.43333333333333335  0.6
+Art_Theory                           0.36666666666666664  1.0
+Basic_Medical_Science                0.5666666666666667   0.4
+Biology                              0.2                  0.2
+Chemistry                            0.4                  0.2
+Clinical_Medicine                    0.43333333333333335  0.2
+Computer_Science                     0.4                  0.4
+Design                               0.4666666666666667   0.2
+Diagnostics_and_Laboratory_Medicine  0.26666666666666666  0.4
+Economics                            0.3333333333333333   0.0
+Electronics                          0.7333333333333333   0.8
+Energy_and_Power                     0.4                  0.2
+Finance                              0.43333333333333335  0.6
+Geography                            0.43333333333333335  0.2
+History                              0.36666666666666664  0.8
+Literature                           0.7                  0.2
+Manage                               0.43333333333333335  0.8
+Marketing                            0.3333333333333333   0.4
+Materials                            0.4                  0.2
+Math                                 0.3                  0.4
+Mechanical_Engineering               0.2                  0.2
+Music                                0.2                  0.2
+Pharmacy                             0.4                  0.2
+Physics                              0.26666666666666666  0.4
+Psychology                           0.4                  1.0
+Public_Health                        0.43333333333333335  0.0
+Sociology                            0.5333333333333333   0.8
+Art & Design                         0.36666666666666664  0.5
+Business                             0.36                 0.44
+Health & Medicine                    0.42                 0.24
+Humanities & Social Science          0.5                  0.7
+Science                              0.32                 0.28
+Tech & Engineering                   0.4095238095238095   0.37142857142857144
+-----------------------------------  -------------------  -------------------
+2025-08-26 12:56:43.906 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 12:56:43.906 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 12:56:44.032 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 13:00:56.473 | INFO     | __main__:main:469 - The evaluation of model llava_v1.5_13b x dataset MathVista_MINI has finished! 
+2025-08-26 13:00:56.473 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 13:00:56.474 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  -  ---  -  -------
+ 0  Overall                      1000  0  281  0  28.1
+ 1  scientific reasoning          122  0   52  0  42.623
+ 2  textbook question answering   158  0   71  0  44.9367
+ 3  numeric commonsense           144  0   28  0  19.4444
+ 4  arithmetic reasoning          353  0   77  0  21.813
+ 5  visual question answering     179  0   60  0  33.5196
+ 6  geometry reasoning            239  0   68  0  28.4519
+ 7  algebraic reasoning           281  0   90  0  32.0285
+ 8  geometry problem solving      208  0   62  0  29.8077
+ 9  math word problem             186  0   21  0  11.2903
+10  logical reasoning              37  0    9  0  24.3243
+11  figure question answering     269  0   67  0  24.9071
+12  statistical reasoning         301  0   66  0  21.9269
+--  ---------------------------  ----  -  ---  -  -------
+2025-08-26 13:03:12.503 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 13:03:12.503 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 13:03:12.524 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/

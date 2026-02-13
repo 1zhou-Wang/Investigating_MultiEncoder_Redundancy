@@ -1,0 +1,65 @@
+2025-08-22 13:24:25.441 | WARNING  | __main__:main:219 - --reuse is not set, will not reuse previous (before one day) temporary files
+2025-08-22 13:40:06.039 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset TextVQA_VAL combination failed: Failed to download https://opencompass.openxlab.space/utils/VLMEval/TextVQA_VAL.tsv, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 216, in download_file
+    urllib.request.urlretrieve(url, filename=filename, reporthook=t.update_to)
+    │      │       │           │             │                    │ └ <function download_file.<locals>.DownloadProgressBar.update_to at 0x7fb903bec310>
+    │      │       │           │             │                    └ <vlmeval.smp.file.download_file.<locals>.DownloadProgressBar object at 0x7fb903bde170>
+    │      │       │           │             └ '/mnt/petrelfs/wangyizhou1/LMUData/TextVQA_VAL.tsv'
+    │      │       │           └ 'https://opencompass.openxlab.space/utils/VLMEval/TextVQA_VAL.tsv'
+    │      │       └ <function urlretrieve at 0x7fb940548430>
+    │      └ <module 'urllib.request' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py'>
+    └ <module 'urllib' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/__init__.py'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 280, in urlretrieve
+    raise ContentTooShortError(
+          └ <class 'urllib.error.ContentTooShortError'>
+
+urllib.error.ContentTooShortError: <urlopen error retrieval incomplete: got only 216626 out of 1222773494 bytes>
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb903bec0d0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 285, in main
+    dataset = build_dataset(dataset_name, **dataset_kwargs)
+              │             │               └ {}
+              │             └ 'TextVQA_VAL'
+              └ <function build_dataset at 0x7fb91260c5e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/__init__.py", line 239, in build_dataset
+    return cls(dataset=dataset_name, **kwargs)
+           │           │               └ {}
+           │           └ 'TextVQA_VAL'
+           └ <class 'vlmeval.dataset.image_vqa.ImageVQADataset'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 45, in __init__
+    data = self.load_data(dataset)
+           │    │         └ 'TextVQA_VAL'
+           │    └ <function ImageBaseDataset.load_data at 0x7fb92b11b7f0>
+           └ <vlmeval.dataset.image_vqa.ImageVQADataset object at 0x7fb903bdde70>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 146, in load_data
+    return self.prepare_tsv(url, file_md5)
+           │    │           │    └ 'b233b31f551bbf4056f2f955da3a92cd'
+           │    │           └ 'https://opencompass.openxlab.space/utils/VLMEval/TextVQA_VAL.tsv'
+           │    └ <function ImageBaseDataset.prepare_tsv at 0x7fb92b11b5b0>
+           └ <vlmeval.dataset.image_vqa.ImageVQADataset object at 0x7fb903bdde70>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 95, in prepare_tsv
+    download_file(url, data_path)
+    │             │    └ '/mnt/petrelfs/wangyizhou1/LMUData/TextVQA_VAL.tsv'
+    │             └ 'https://opencompass.openxlab.space/utils/VLMEval/TextVQA_VAL.tsv'
+    └ <function download_file at 0x7fb92c8ad240>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 230, in download_file
+    raise Exception(f'Failed to download {url}')
+
+Exception: Failed to download https://opencompass.openxlab.space/utils/VLMEval/TextVQA_VAL.tsv

@@ -1,0 +1,30 @@
+2025-09-19 10:54:25.243 | INFO     | __main__:main:384 - args.retry: None, args.judge: gpt-4.1-nano-2025-04-14
+2025-09-19 10:54:27.247 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1, 2]
+2025-09-19 10:54:27.248 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-19 10:54:53.015 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 10:54:53.017 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 10:54:53.018 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-19 10:54:53.020 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 10:54:53.022 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+outputs/Eagle-X4-7B/T20250919_Gbd4aa605/Eagle-X4-7B_MME.xlsx'
+                   │       └ <function ImageYORNDataset.evaluate at 0x7f5daacfe9e0>
+                   └ <vlmeval.dataset.image_yorn.ImageYORNDataset object at 0x7f5d839778e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_yorn.py", line 61, in evaluate
+    model = build_judge(**judge_kwargs)
+            │             └ {'verbose': True, 'retry': 3, 'model': 'gpt-4.1-nano-2025-04-14'}
+            └ <function build_judge at 0x7f5daacb35b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/judge_util.py", line 35, in build_judge
+    model_version = model_map[model]
+                    │         └ 'gpt-4.1-nano-2025-04-14'
+                    └ {'gpt-4-turbo': 'gpt-4-1106-preview', 'gpt-4-0613': 'gpt-4-0613', 'gpt-4-0125': 'gpt-4-0125-preview', 'gpt-4-0409': 'gpt-4-tu...
+
+KeyError: 'gpt-4.1-nano-2025-04-14'
+2025-09-19 10:54:27.236 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1, 2]
+2025-09-19 10:54:27.237 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-19 10:54:55.617 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 10:54:55.618 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 10:54:55.618 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-19 10:54:55.619 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 10:54:55.619 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024

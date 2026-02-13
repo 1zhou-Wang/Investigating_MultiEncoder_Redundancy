@@ -1,0 +1,31 @@
+2025-08-25 17:04:36.551 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-25 17:04:37.181 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MME combination failed: No module named 'llava', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fe1b5c240d0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fe1b5c1aef0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fe1b5c1ae60>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 25, in __init__
+    raise err
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 19, in __init__
+    from llava.model.builder import load_pretrained_model
+
+ModuleNotFoundError: No module named 'llava'

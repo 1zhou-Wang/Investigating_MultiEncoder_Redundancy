@@ -1,0 +1,125 @@
+2025-08-28 10:49:19.226 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MME combination failed: Trying to create tensor with negative dimension -1: [1, -1], skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f518f296b00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f518f295990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f518f295900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/1.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f51ab5c6e60>
+               └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f518f287670>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/1.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function LLaVA.generate_inner at 0x7f518f492d40>
+           └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f518f287670>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 210, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function GenerationMixin.generate at 0x7f518fd0f5b0>
+                 │    └ LlavaLlamaForCausalLM(
+                 │        (model): LlavaLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f518f287670>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[1.8573, 1.8573, 1.8573,  ..., 1.7260, 1.7114, 1.6968],
+           │     │                   [1.8573, 1.8573, 1.8427,  ..., 1.7552,...
+           │     └ (LlavaLlamaForCausalLM(
+           │         (model): LlavaLlamaModel(
+           │           (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+           │           (layers): M...
+           └ <function GenerationMixin.generate at 0x7f518fd0f520>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 1474, in generate
+    return self.greedy_search(
+           │    └ <function GenerationMixin.greedy_search at 0x7f518fd0f760>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 2335, in greedy_search
+    outputs = self(
+              └ LlavaLlamaForCausalLM(
+                  (model): LlavaLlamaModel(
+                    (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                    (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │    │           │                  21082, 20255, 29889,   ...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7f51d98cf880>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │             │                  21082, 20255, 29889,   ...
+           │             └ ()
+           └ <bound method LlavaLlamaForCausalLM.forward of LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embeddi...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/llava_llama.py", line 76, in forward
+    input_ids, attention_mask, past_key_values, inputs_embeds, labels = self.prepare_inputs_labels_for_multimodal_withdino(input_ids, attention_mask, past_key_values, labels, images)
+    │          │               │                │                       │    │                                             │          │               │                │       └ tensor([[[[1.8573, 1.8573, 1.8573,  ..., 1.7260, 1.7114, 1.6968],
+    │          │               │                │                       │    │                                             │          │               │                │                   [1.8573, 1.8573, 1.8427,  ..., 1.7552, 1.7552, 1....
+    │          │               │                │                       │    │                                             │          │               │                └ None
+    │          │               │                │                       │    │                                             │          │               └ None
+    │          │               │                │                       │    │                                             │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │          │               │                │                       │    │                                             │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    │          │               │                │                       │    │                                             └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+    │          │               │                │                       │    │                                                        21082, 20255, 29889,   450, 20255,  4...
+    │          │               │                │                       │    └ <function LlavaMetaForCausalLM.prepare_inputs_labels_for_multimodal_withdino at 0x7f515c279ea0>
+    │          │               │                │                       └ LlavaLlamaForCausalLM(
+    │          │               │                │                           (model): LlavaLlamaModel(
+    │          │               │                │                             (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          │               │                │                             (layers): Mo...
+    │          │               │                └ None
+    │          │               └ None
+    │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+               21082, 20255, 29889,   450, 20255,  4...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/llava_arch.py", line 349, in prepare_inputs_labels_for_multimodal_withdino
+    new_attn_mask_pad_left = torch.full((attention_mask.shape[0], new_input_embeds.shape[1] - input_ids.shape[1]), True, dtype=attention_mask.dtype, device=attention_mask.device)
+                             │     │     │              │         │                │          │         │                      │              │             │              └ <attribute 'device' of 'torch._C.TensorBase' objects>
+                             │     │     │              │         │                │          │         │                      │              │             └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                             │     │     │              │         │                │          │         │                      │              │                        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+                             │     │     │              │         │                │          │         │                      │              └ <attribute 'dtype' of 'torch._C.TensorBase' objects>
+                             │     │     │              │         │                │          │         │                      └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                             │     │     │              │         │                │          │         │                                 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+                             │     │     │              │         │                │          │         └ <attribute 'shape' of 'torch._C.TensorBase' objects>
+                             │     │     │              │         │                │          └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+                             │     │     │              │         │                │                     21082, 20255, 29889,   450, 20255,  4...
+                             │     │     │              │         │                └ <attribute 'shape' of 'torch._C.TensorBase' objects>
+                             │     │     │              │         └ tensor([[[ 0.0050,  0.0046, -0.0013,  ...,  0.0044,  0.0110,  0.0004],
+                             │     │     │              │                    [-0.0132, -0.0125,  0.0070,  ...,  0.0110,  0...
+                             │     │     │              └ <attribute 'shape' of 'torch._C.TensorBase' objects>
+                             │     │     └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                             │     │                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+                             │     └ <built-in method full of type object at 0x7f528c54f840>
+                             └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+
+RuntimeError: Trying to create tensor with negative dimension -1: [1, -1]
+s/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+
+RuntimeError: Trying to create tensor with negative dimension -1: [1, -1]

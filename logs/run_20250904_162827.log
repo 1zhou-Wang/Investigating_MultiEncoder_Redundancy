@@ -1,0 +1,92 @@
+2025-09-04 16:28:35.654 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ediction & temporary pickle files
+2025-09-04 16:28:34.640 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-8B-Plus/T20250904_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL.xlsx
+2025-09-04 16:28:34.640 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-8B-Plus/T20250904_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL_PREV.pkl
+2025-09-04 16:28:34.641 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-8B-Plus/T20250904_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL_qwen-plus_result.pkl
+2025-09-04 16:28:35.654 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-04 16:28:35.654 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-04 16:28:35.672 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-04 16:28:39.057 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspection_failed', 'param': '', 'code': 'data_inspection_failed'}}
+2025-09-04 16:28:39.057 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-04 16:28:39.057 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspection_failed', 'param': '', 'code': 'data_inspection_failed'}}
+Log: None
+2025-09-04 16:28:43.549 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspection_failed', 'param': '', 'code': 'data_inspection_failed'}}
+2025-09-04 16:28:43.549 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-04 16:28:43.550 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspection_failed', 'param': '', 'code': 'data_inspection_failed'}}
+Log: None
+2025-09-04 16:28:51.410 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspection_failed', 'param': '', 'code': 'data_inspection_failed'}}
+2025-09-04 16:28:51.410 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-04 16:28:51.410 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspection_failed', 'param': '', 'code': 'data_inspection_failed'}}
+Log: None
+2025-09-04 16:28:56.178 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MMMU_DEV_VAL combination failed: argument of type 'BadRequestError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f10cda6e9e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/Eagle-X4-8B-Plus/T20250904_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL.xlsx'
+                   │       └ <function ImageMCQDataset.evaluate at 0x7f1100c0cd30>
+                   └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f10cda63f10>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_mcq.py", line 270, in evaluate
+    data = mcq_vanilla_eval(model, data, meta, nproc, result_file, self.dataset_name)
+           │                │      │     │     │      │            │    └ 'MMMU_DEV_VAL'
+           │                │      │     │     │      │            └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f10cda63f10>
+           │                │      │     │     │      └ 'outputs/Eagle-X4-8B-Plus/T20250904_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL_qwen-plus_result.pkl'
+           │                │      │     │     └ 4
+           │                │      │     └                            id  ...                                         prediction
+           │                │      │       0            dev_Accounting_1  ...     ...
+           │                │      └                            id  ...                                         prediction
+           │                │        0            dev_Accounting_1  ...     ...
+           │                └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f10618b2c20>
+           └ <function mcq_vanilla_eval at 0x7f1100bda170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/multiple_choice.py", line 450, in mcq_vanilla_eval
+    res = track_progress_rich(eval_vanilla, tups, nproc=nproc, chunksize=nproc, save=result_file, keys=keys)
+          │                   │             │           │                │           │                 └ [6955]
+          │                   │             │           │                │           └ 'outputs/Eagle-X4-8B-Plus/T20250904_Gbd4aa605/Eagle-X4-8B-Plus_MMMU_DEV_VAL_qwen-plus_result.pkl'
+          │                   │             │           │                └ 4
+          │                   │             │           └ 4
+          │                   │             └ [{'model': <vlmeval.api.gpt.OpenAIWrapper object at 0x7f10618b2c20>, 'item': id                                              ...
+          │                   └ <function eval_vanilla at 0x7f1100bda050>
+          └ <function track_progress_rich at 0x7f1100b8b400>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/utils/mp_util.py", line 57, in track_progress_rich
+    results[idx] = futures[idx].result()
+    │       │      │       └ 0
+    │       │      └ [<Future at 0x7f106128e260 state=finished raised TypeError>]
+    │       └ 0
+    └ [None]
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/concurrent/futures/_base.py", line 438, in result
+    return self.__get_result()
+           └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+          └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/concurrent/futures/thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+             │        │            └ None
+             │        └ None
+             └ None
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/multiple_choice.py", line 384, in eval_vanilla
+    res = extract_answer_from_item(model, item, dataset_name=dataset_name)
+          │                        │      │                  └ 'MMMU_DEV_VAL'
+          │                        │      └ id                                              validation_History_23
+          │                        │        index                                                  ...
+          │                        └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7f10618b2c20>
+          └ <function extract_answer_from_item at 0x7f1100bd9f30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/utils/multiple_choice.py", line 342, in extract_answer_from_item
+    if 'Failed to obtain answer via API' in ans:
+                                            └ BadRequestError("Error code: 400 - {'error': {'message': 'Input data may contain inappropriate content.', 'type': 'data_inspe...
+
+TypeError: argument of type 'BadRequestError' is not iterable

@@ -1,0 +1,2 @@
+2025-08-28 12:59:03.520 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 12:59:08.357 | INFO     | vlmeval.vlm.deepsek_vl.models.clip_encoder:__init__:168 - mask_index: ['low']

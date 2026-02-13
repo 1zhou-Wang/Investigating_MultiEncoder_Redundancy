@@ -1,0 +1,66 @@
+2025-09-22 15:43:23.232 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init2025-09-22 15:43:23.283 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [3]
+2025-09-22 15:43:23.284 | INFO     | vlmeval.vlm.eagle.mode2025-09-22 15:43:26.497 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 15:43:27.519 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 15:43:31.802 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 17:07:38.978 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 18:00:46.940 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+Eagle-X4-8B-Plus-Average x Dataset MMBench_DEV_EN combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1a0f323400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1a0f322320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 198, in infer_data_job
+    assert x in data_all
+           │    └ {241: "A. Does Madelyn's snowboard slide down a hill in less time when it has a thin layer of wax or a thick layer of wax?\nB...
+           └ 1000454
+
+AssertionError: assert x in data_all
+2025-09-22 17:27:14.130 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [3]
+2025-09-22 17:27:14.132 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 17:27:16.919 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 17:27:18.118 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 17:27:21.412 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 17:41:14.841 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset ScienceQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/28_ScienceQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1a0f323400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1a0f322320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 2
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/{}8_ScienceQA_VAL.pkl'
+    │        │      └ <function load at 0x7f1a48c17760>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: 'B. armored catfish', 9: 'B. Idaho', 17: 'B. axial skeleton', 25: 'A. chemical change B. physical change', 33: 'C. the Pa...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/28_ScienceQA_VAL.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7f19e013dd80>, 'json': <function load.<locals>.load_json at 0x7f1a4ac34700>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/28_ScienceQA_VAL.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/28_ScienceQA_VAL.pkl'
+2025-09-22 18:00:47.573 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [3]
+2025-09-22 18:00:47.574 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 18:00:50.496 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 18:00:51.417 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 18:00:55.088 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024

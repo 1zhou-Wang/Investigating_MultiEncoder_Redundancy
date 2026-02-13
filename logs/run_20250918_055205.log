@@ -1,0 +1,150 @@
+2025-09-18 05:52:10.805 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [2, 3]
+2025-09-18 05:52:10.806 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:52:13.727 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:52:14.665 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:52:14.666 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-18 05:52:14.667 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:52:14.667 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 06:21:40.372 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-18 08:11:28.563 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+etry: None, args.judge: qwen-plus
+2025-09-18 06:21:40.373 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-18 06:21:41.170 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-18 06:34:14.768 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>ERROR: Cache Access Denied</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CACHE_ACCESS_DENIED>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>Cache Access Denied.</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Cache Access Denied.</b></p>
+</blockquote>
+
+<p>Sorry, you are not currently allowed to request http://35.220.164.252:3888/v1/chat/completions from this cache until you have authenticated yourself.</p>
+
+<p>Please contact the <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CACHE_ACCESS_DENIED&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CACHE_ACCESS_DENIED%0D%0AErr%3A%20%5Bnone%5D%0D%0ATimeStamp%3A%20Wed,%2017%20Sep%202025%2022%3A34%3A14%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.59%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%200%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D0fba5732-9c60-4454-87d3-de2d3729e3c03e9b59606792920a7d9114aef7d8fb7c%0D%0AContent-Length%3A%20959%0D%0A%0D%0A%0D%0A">cache administrator</a> if you have difficulties authenticating yourself.</p>
+
+<br>
+</div>
+
+<hr> 
+<div id="footer">
+<p>Generated Wed, 17 Sep 2025 22:34:14 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CACHE_ACCESS_DENIED -->
+</div>
+</body></html>
+2025-09-18 06:34:14.769 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-18 06:34:14.770 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>ERROR: Cache Access Denied</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CACHE_ACCESS_DENIED>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>Cache Access Denied.</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Cache Access Denied.</b></p>
+</blockquote>
+
+<p>Sorry, you are not currently allowed to request http://35.220.164.252:3888/v1/chat/completions from this cache until you have authenticated yourself.</p>
+
+<p>Please contact the <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CACHE_ACCESS_DENIED&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CACHE_ACCESS_DENIED%0D%0AErr%3A%20%5Bnone%5D%0D%0ATimeStamp%3A%20Wed,%2017%20Sep%202025%2022%3A34%3A14%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.59%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%200%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D0fba5732-9c60-4454-87d3-de2d3729e3c03e9b59606792920a7d9114aef7d8fb7c%0D%0AContent-Length%3A%20959%0D%0A%0D%0A%0D%0A">cache administrator</a> if you have difficulties authenticating yourself.</p>
+
+<br>
+</div>
+
+<hr> 
+<div id="footer">
+<p>Generated Wed, 17 Sep 2025 22:34:14 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CACHE_ACCESS_DENIED -->
+</div>
+</body></html>
+Log: None
+2025-09-18 07:00:33.955 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-7B x dataset MME has finished! 
+2025-09-18 07:00:33.956 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-18 07:00:33.958 | INFO     | __main__:main:476 - 
+---------------------  --------
+perception              3.66667
+reasoning              10
+OCR                     0
+artwork                 1.25
+celebrity               0
+code_reasoning          0
+color                   0
+commonsense_reasoning   0
+count                   0
+existence               1.66667
+landmark                0.25
+numerical_calculation  10
+position                0
+posters                 0
+scene                   0.5
+text_translation        0
+---------------------  --------
+2025-09-18 08:11:28.563 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-18 08:11:28.566 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-18 08:11:29.741 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-18 08:14:52.681 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-7B x dataset MMBench_DEV_EN has finished! 
+2025-09-18 08:14:52.683 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-18 08:14:52.685 | INFO     | __main__:main:476 - 
+--------------------------------------  ---------------------
+split                                   dev
+Overall                                 0.01632302405498282
+AR                                      0.05527638190954774
+CP                                      0.0033783783783783786
+FP-C                                    0.006993006993006993
+FP-S                                    0.017064846416382253
+LR                                      0.00847457627118644
+RR                                      0.0
+action_recognition                      0.0
+attribute_comparison                    0.0
+attribute_recognition                   0.04054054054054054
+celebrity_recognition                   0.010101010101010102
+function_reasoning                      0.012658227848101266
+future_prediction                       0.0
+identity_reasoning                      0.022222222222222223
+image_emotion                           0.0
+image_quality                           0.018867924528301886
+image_scene                             0.0
+image_style                             0.0
+image_topic                             0.0
+nature_relation                         0.0
+object_localization                     0.0
+ocr                                     0.02564102564102564
+physical_property_reasoning             0.12
+physical_relation                       0.0
+social_relation                         0.0
+spatial_relationship                    0.022222222222222223
+structuralized_imagetext_understanding  0.01282051282051282
+--------------------------------------  ---------------------

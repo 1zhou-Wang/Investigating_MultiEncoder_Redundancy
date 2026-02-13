@@ -1,0 +1,76 @@
+2025-08-25 18:51:46.316 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-25 18:52:20.347 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MME combination failed: piece id is out of range., skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f5df18ced40>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f5df18cdbd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f5df18cdb40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f5e01b32f80>
+               └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f5df18bb790>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function LLaVA.generate_inner at 0x7f5df1ac6f80>
+           └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f5df18bb790>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 217, in generate_inner
+    output = self.tokenizer.batch_decode(output_ids, skip_special_tokens=True)[
+             │    │         │            └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+             │    │         │                       21082, 20255, 29889,   450, 20255,  4...
+             │    │         └ <function PreTrainedTokenizerBase.batch_decode at 0x7f5e01a84160>
+             │    └ LlamaTokenizer(name_or_path='../../checkpoints/llava-mof', vocab_size=32000, model_max_length=2048, is_fast=False, padding_si...
+             └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f5df18bb790>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3716, in batch_decode
+    return [
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3717, in <listcomp>
+    self.decode(
+    │    └ <function PreTrainedTokenizerBase.decode at 0x7f5e01a841f0>
+    └ LlamaTokenizer(name_or_path='../../checkpoints/llava-mof', vocab_size=32000, model_max_length=2048, is_fast=False, padding_si...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3756, in decode
+    return self._decode(
+           │    └ <function PreTrainedTokenizer._decode at 0x7f5e01a85bd0>
+           └ LlamaTokenizer(name_or_path='../../checkpoints/llava-mof', vocab_size=32000, model_max_length=2048, is_fast=False, padding_si...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/tokenization_utils.py", line 1001, in _decode
+    filtered_tokens = self.convert_ids_to_tokens(token_ids, skip_special_tokens=skip_special_tokens)
+                      │    │                     │                              └ True
+                      │    │                     └ [1, 319, 13563, 1546, 263, 12758, 5199, 322, 385, 23116, 21082, 20255, 29889, 450, 20255, 4076, 8444, 29892, 13173, 29892, 32...
+                      │    └ <function PreTrainedTokenizer.convert_ids_to_tokens at 0x7f5e01a85a20>
+                      └ LlamaTokenizer(name_or_path='../../checkpoints/llava-mof', vocab_size=32000, model_max_length=2048, is_fast=False, padding_si...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/tokenization_utils.py", line 982, in convert_ids_to_tokens
+    tokens.append(self._convert_id_to_token(index))
+    │      │      │    │                    └ -200
+    │      │      │    └ <function LlamaTokenizer._convert_id_to_token at 0x7f5df0e84d30>
+    │      │      └ LlamaTokenizer(name_or_path='../../checkpoints/llava-mof', vocab_size=32000, model_max_length=2048, is_fast=False, padding_si...
+    │      └ <method 'append' of 'list' objects>
+    └ ['▁A', '▁chat', '▁between', '▁a', '▁curious', '▁human', '▁and', '▁an', '▁artificial', '▁intelligence', '▁assistant', '.', '▁T...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/models/llama/tokenization_llama.py", line 280, in _convert_id_to_token
+    token = self.sp_model.IdToPiece(index)
+            │    │        │         └ -200
+            │    │        └ <function _batchnize.<locals>._batched_func at 0x7f5e019e7250>
+            │    └ <sentencepiece.SentencePieceProcessor; proxy of <Swig Object of type 'sentencepiece::SentencePieceProcessor *' at 0x7f5df0e79...
+            └ LlamaTokenizer(name_or_path='../../checkpoints/llava-mof', vocab_size=32000, model_max_length=2048, is_fast=False, padding_si...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/sentencepiece/__init__.py", line 1045, in _batched_func
+    return _func(self, arg)
+           │     │     └ -200
+           │     └ <sentencepiece.SentencePieceProcessor; proxy of <Swig Object of type 'sentencepiece::SentencePieceProcessor *' at 0x7f5df0e79...
+           └ <function _batchnize.<locals>._func at 0x7f5e019e71c0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/sentencepiece/__init__.py", line 1038, in _func
+    raise IndexError('piece id is out of range.')
+
+IndexError: piece id is out of range.

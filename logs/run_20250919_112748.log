@@ -1,0 +1,118 @@
+2025-09-19 11:27:57.540 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ediction & temporary pickle files
+2025-09-19 11:27:56.642 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250919_Gbd4aa605/Eagle-X4-7B_MME_tmp.pkl
+2025-09-19 11:27:56.644 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250919_Gbd4aa605/Eagle-X4-7B_MME_PREV.pkl
+2025-09-19 11:27:56.644 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250919_Gbd4aa605/Eagle-X4-7B_MME.xlsx
+2025-09-19 11:27:57.524 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-19 11:27:57.525 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-19 11:27:58.266 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-19 11:28:08.751 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:08.752 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:08.753 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:08.764 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:08.765 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:08.765 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:08.791 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:08.792 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:08.792 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:08.837 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:08.837 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:08.838 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.017 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current requests list.', 'type': 'limit_requests', 'param': '', 'code': 'limit_requests'}}
+2025-09-19 11:28:09.018 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.018 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current requests list.', 'type': 'limit_requests', 'param': '', 'code': 'limit_requests'}}
+Log: None
+2025-09-19 11:28:09.069 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.070 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.070 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.140 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.140 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.141 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.200 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.201 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.202 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.300 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.300 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.301 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.381 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.382 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.382 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.440 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.440 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.441 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.733 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.734 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.734 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.737 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.738 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.738 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:09.768 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:09.769 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:09.769 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.624 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.625 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.625 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.671 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.672 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.672 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.688 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.688 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.689 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.779 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.780 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.780 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.801 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.802 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.802 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.809 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.810 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.810 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:19.857 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:19.858 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:19.859 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None
+2025-09-19 11:28:20.024 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+2025-09-19 11:28:20.025 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-19 11:28:20.025 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://***.com/***/***/***/***', 'type': 'insufficient_quota', 'param': '', 'code': 'insufficient_quota'}}
+Log: None

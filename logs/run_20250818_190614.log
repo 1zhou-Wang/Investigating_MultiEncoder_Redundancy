@@ -1,0 +1,47 @@
+2025-08-18 19:06:14.693 | WARNING  | __main__:main:211 - --reuse is not set, will not reuse previous (before one day) temporary files
+2025-08-18 19:06:14.716 | ERROR    | __main__:main:282 - Dataset ChartQA is not valid, will be skipped. 
+2025-08-18 19:06:21.994 | ERROR    | __main__:main:485 - Model Eagle-X4-8B-Plus x Dataset OCRBench combination failed: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 495, in <module>
+    main()
+    └ <function main at 0x7f7567b0e830>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 357, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f7567b0dbd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f7567b0db40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 117, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-8B-Plus'
+            │             │             │                     └ 'Eagle-X4-8B-Plus'
+            │             │             └ {}
+            │             └ 'Eagle-X4-8B-Plus'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 33, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'Eagle-X4-8B-Plus'
+    │                     └ 'NVEagle/Eagle-X4-8B-Plus'
+    └ <function load_pretrained_model at 0x7f7567b35000>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 116, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f756d145c60>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 317, in _wrapper
+    return func(*args, **kwargs)
+           │     │       └ {'low_cpu_mem_usage': True, 'device_map': 'auto', 'torch_dtype': torch.float16}
+           │     └ (<class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>, 'NVEagle/Eagle-X4-8B-Plus')
+           └ <function PreTrainedModel.from_pretrained at 0x7f756d145bd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4792, in from_pretrained
+    raise ValueError(
+
+ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+2025-08-18 19:06:22.006 | ERROR    | __main__:main:282 - Dataset TextVQA is not valid, will be skipped. 
+2025-08-18 19:06:22.007 | ERROR    | __main__:main:282 - Dataset DocVQA is not valid, will be skipped. 

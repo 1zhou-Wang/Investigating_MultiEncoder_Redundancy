@@ -1,0 +1,11 @@
+2025-09-01 10:28:26.423 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: palisiglip with index: 0
+2025-09-01 10:28:26.423 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: convnext-1024 with index: 1
+d4aa605/58_DocVQA_VAL.pkl
+2025-09-01 10:28:24.735 | WARNING  | __main__:main:335 - File already exists: outputs/Eagle2-9B/T20250901_Gbd4aa605/68_DocVQA_VAL.pkl
+2025-09-01 10:28:24.735 | WARNING  | __main__:main:335 - File already exists: outputs/Eagle2-9B/T20250901_Gbd4aa605/78_DocVQA_VAL.pkl
+2025-09-01 10:28:24.736 | WARNING  | __main__:main:335 - File already exists: outputs/Eagle2-9B/T20250901_Gbd4aa605/18_DocVQA_VAL.pkl
+2025-09-01 10:28:24.736 | WARNING  | __main__:main:335 - File already exists: outputs/Eagle2-9B/T20250901_Gbd4aa605/28_DocVQA_VAL.pkl
+2025-09-01 10:28:24.736 | WARNING  | __main__:main:335 - File already exists: outputs/Eagle2-9B/T20250901_Gbd4aa605/48_DocVQA_VAL.pkl
+2025-09-01 10:28:24.736 | WARNING  | __main__:main:335 - File already exists: outputs/Eagle2-9B/T20250901_Gbd4aa605/08_DocVQA_VAL.pkl
+2025-09-01 10:28:26.422 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: palisiglip with index: 0
+2025-09-01 10:28:26.423 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: convnext-1024 with index: 1

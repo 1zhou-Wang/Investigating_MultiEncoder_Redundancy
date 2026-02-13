@@ -1,0 +1,46 @@
+2025-08-25 18:25:10.154 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-25 18:25:10.827 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MME combination failed: cannot import name '_make_causal_mask' from 'transformers.models.bloom.modeling_bloom' (/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/models/bloom/modeling_bloom.py), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f2a11096b00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f2a11095990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f2a11095900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 25, in __init__
+    raise err
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 19, in __init__
+    from llava.model.builder import load_pretrained_model
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/__init__.py", line 1, in <module>
+    from .model import LlavaLlamaForCausalLM
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/__init__.py", line 2, in <module>
+    from .language_model.llava_mpt import LlavaMPTForCausalLM, LlavaMPTConfig
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/llava_mpt.py", line 26, in <module>
+    from .mpt.modeling_mpt import MPTConfig, MPTForCausalLM, MPTModel
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/mpt/modeling_mpt.py", line 19, in <module>
+    from .hf_prefixlm_converter import add_bidirectional_mask_if_missing, convert_hf_causal_lm_to_prefix_lm
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/mpt/hf_prefixlm_converter.py", line 16, in <module>
+    from transformers.models.bloom.modeling_bloom import _make_causal_mask as _make_causal_mask_bloom
+
+ImportError: cannot import name '_make_causal_mask' from 'transformers.models.bloom.modeling_bloom' (/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/models/bloom/modeling_bloom.py)

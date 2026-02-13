@@ -1,0 +1,1568 @@
+2025-09-20 00:11:51.649 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:11:51.649 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:11:51.650 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:11:59.915 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:11:59.940 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:12:32.129 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f7ab993b2e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f7ab993a170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f7ab993a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 152, in infer_data
+    print(response, flush=True)
+          └ 'No'
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('No',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f7aba540040>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ 'No'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7f7bab901150>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:12:33.470 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:12:33.470 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:12:33.471 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:12:44.386 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2022025-09-20 00:12:44.405 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-102022025-09-20 00:12:45.412 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MMBench_DEV_EN combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f351d5ff370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f351d5fe200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f351d5fe170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7f351d5ff640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f35361ec0d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7f35361ec160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7f354e8ac130>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7f34b172cc70>
+    │    └ <function tqdm.refresh at 0x7f3565f856c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f34b172cc70>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7f3565f85bd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f34b172cc70>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7f3565f852d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7f34b172cc70>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7f34b08ea7a0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f34b172cc70>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7f34b08ea710>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7f34b08ea560>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7f34b172cb80>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f351e2041f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f351e204160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7f361f655220>
+
+BrokenPipeError: [Errno 32] Broken pi2025-09-20 00:12:58.205 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:12:58.206 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:12:58.206 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:12:59.081 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:12:59.099 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:13:00.105 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset SEEDBench_IMG combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f7ab993b2e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f7ab993a170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f7ab993a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7f7ab993b5b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f7ac24d00d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7f7ac24d0160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7f7adab78130>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7f7a3cc13f10>
+    │    └ <function tqdm.refresh at 0x7f7af22456c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f7a3cc13f10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7f7af2245bd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f7a3cc13f10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7f7af2245ab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f7a3cc13f10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7f7af221bac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7f7a3c87f2e0>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7f7a7814fa90>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f7a3cc13f10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f7aba5401f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f7aba540160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7f7bab901220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:13:13.592 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:13.592 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:13.592 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:13:14.449 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visi2025-09-20 00:13:14.540 | INFO     | vlmeval.vlm.eagle.m2025-09-20 00:13:14.667 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:13:15.663 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset GQA_TestDev_Balanced combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a4af0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a4af0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a4af0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fb3a171d2d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a4af0>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fb3285aab00>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a4af0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fb3285ab010>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb3285aad40>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fb3284a4ac0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2022025-09-20 00:13:17.194 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init2025-09-20 00:13:17.267 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:17.267 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:17.268 | INFO     | vlmeval.vlm.eagle.model.2025-09-20 00:13:18.043 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visi2025-09-20 00:13:18.043 | INFO     | vlmeval.vlm.eagle.m2025-09-20 00:13:18.060 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visi2025-09-20 00:13:18.060 | INFO     | vlmeval.vlm.eagle.model.mu2025-09-20 00:13:19.054 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset ScienceQA_VAL combination failed: [Errno 32] Brok2025-09-20 00:13:19.066 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset ScienceQA_VAL combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f274ffc3370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f274ffc2200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f274ffc2170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7f274c284310>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f2768c280d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7f2768c28160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7f27812ec130>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7f26ea878cd0>
+    │    └ <function tqdm.refresh at 0x7f27989ad6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f26ea878cd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7f27989adbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f26ea878cd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7f27989adab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f26ea878cd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7f2798983ac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7f26ea1b0e50>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7f26ea879f90>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f26ea878cd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f2760c981f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f2760c98160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │        2025-09-20 00:13:22.451 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:22.451 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:22.451 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:13:23.462 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:13:23.480 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:13:24.528 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MMMU_DEV_VAL combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fd6504e32e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fd6504e2170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fd6504e20e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fd6504e35b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fd6590bc0d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fd6590bc160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fd67176c130>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fd650501b10>
+    │    └ <function tqdm.refresh at 0x7fd688e096c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fd650501b10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fd688e09bd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fd650501b10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fd688e092d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fd650501b10>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fd5e50009d0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fd650501b10>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fd5e5000940>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fd5e5000790>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fd650501a20>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fd6511181f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fd651118160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fd7424cd220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2022025-09-20 00:13:26.373 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower 2022025-09-20 00:13:26.374 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:26.374 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-102025-09-20 00:13:27.265 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:13:27.283 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:13:28.292 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MathVista_MINI combination failed: [Errno 32] Bro2025-09-20 00:13:28.361 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MathVista_MINI combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f274ffc3370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f274ffc2200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f274ffc2170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7f274c284310>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f2768c280d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7f2768c28160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7f27812ec130>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7f274c05c8e0>
+    │    └ <function tqdm.refresh at 0x7f27989ad6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f274c05c8e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7f27989adbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f274c05c8e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7f27989adab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f274c05c8e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7f2798983ac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7f26e5f195a0>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7f274c05cbe0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7f274c05c8e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f2760c981f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f2760c98160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │        2022025-09-20 00:13:31.730 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:31.731 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:31.731 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-102025-09-20 00:13:38.151 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:13:38.168 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:13:39.221 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset AI2D_TEST combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79e740>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79e740>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79e740>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fb3a171d2d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79e740>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fb3283ac790>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79e740>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fb3283ac700>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb3283ac550>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fb2fc79e800>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:13:42.574 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:42.574 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:42.574 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:13:49.077 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:13:49.095 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:13:50.095 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset ChartQA_TEST combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284c2bc0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284c2bc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284c2bc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7fb3a171dab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284c2bc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7fb3a16f7ac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb2fc866710>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7fb3284c29b0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284c2bc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2022025-09-20 00:13:53.503 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:13:53.504 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:13:53.505 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-102025-09-20 00:14:00.367 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:00.386 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:14:01.406 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset OCRBench combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb32822ece0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb32822ece0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb32822ece0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fb3a171d2d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb32822ece0>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fb368e4ab00>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb32822ece0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fb368e4aa70>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb368e4bf40>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fb32822ffd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:14:08.336 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:14:08.336 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:14:08.337 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:14:15.521 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:15.539 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:14:16.540 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset TextVQA_VAL combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79f730>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79f730>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79f730>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7fb3a171dab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79f730>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7fb3a16f7ac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb329049750>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7fb2fc79f910>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79f730>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2022025-09-20 00:14:31.801 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:14:31.802 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:14:31.802 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-102025-09-20 00:14:36.986 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:37.003 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:14:38.017 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset DocVQA_VAL combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79df00>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79df00>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79df00>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fb3a171d2d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79df00>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fb3282f1900>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb2fc79df00>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fb3282f1870>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb3282f16c0>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fb2fc79dfc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:14:38.514 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:14:38.515 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:14:38.515 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:14:40.081 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:40.100 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:14:41.107 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MMVP combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3286a30d0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3286a30d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3286a30d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7fb3a171dab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3286a30d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7fb3a16f7ac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb328da4d30>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7fb3286a2740>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3286a30d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:14:45.428 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:14:45.429 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:14:45.429 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:14:46.711 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:46.728 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:14:47.732 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset RealWorldQA combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb368ddbbb0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb368ddbbb0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb368ddbbb0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fb3a171d2d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb368ddbbb0>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fb2fca5ef80>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb368ddbbb0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fb2fca5f010>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb2fca5f1c0>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fb368ddbe20>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2022025-09-20 00:14:51.377 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init2025-09-20 00:14:51.558 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:14:51.559 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:14:51.559 | INFO     | vlmeval.vlm.eagle.model.2025-09-20 00:14:52.816 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:52.833 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:14:53.899 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset CV-Bench-2D combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284babc0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284babc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284babc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1494, in display
+    self.moveto(pos)
+    │    │      └ 1
+    │    └ <function tqdm.moveto at 0x7fb3a171dab0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284babc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1443, in moveto
+    self.fp.write('\n' * n + _term_move_up() * -n)
+    │    │  │            │   │                  └ 1
+    │    │  │            │   └ <function _term_move_up at 0x7fb3a16f7ac0>
+    │    │  │            └ 1
+    │    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb329031990>
+    │    └ <tqdm.utils.DisableOnWriteError object at 0x7fb3284b80a0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284babc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+2025-09-20 00:14:58.234 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:14:58.234 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:14:58.234 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:14:59.103 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:14:59.121 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-20 00:15:00.132 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset CV-Bench-3D combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb368db72e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb368db6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb368db60e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X2-7B'
+            │             │             │                     └ 'Eagle-X2-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X2-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'finetune_eagle_x2_vicuna_7b_conv_det'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det'
+    └ <function load_pretrained_model at 0x7fb368db75b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb3719680d0>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3852, in from_pretrained
+    ) = cls._load_pretrained_model(
+        │   └ <classmethod(<function PreTrainedModel._load_pretrained_model at 0x7fb371968160>)>
+        └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4256, in _load_pretrained_model
+    resolved_archive_file = logging.tqdm(resolved_archive_file, desc="Loading checkpoint shards")
+                            │       │    └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+                            │       └ <transformers.utils.logging._tqdm_cls object at 0x7fb38a010160>
+                            └ <module 'transformers.utils.logging' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/trans...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/logging.py", line 362, in __call__
+    return tqdm_lib.tqdm(*args, **kwargs)
+           │        │     │       └ {'desc': 'Loading checkpoint shards'}
+           │        │     └ (['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpo...
+           │        └ <class 'tqdm.asyncio.tqdm_asyncio'>
+           └ <module 'tqdm.auto' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/auto.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/asyncio.py", line 24, in __init__
+    super().__init__(iterable, *args, **kwargs)
+                     │          │       └ {'desc': 'Loading checkpoint shards'}
+                     │          └ ()
+                     └ ['../EAGLE/Eagle/checkpoints/finetune_eagle_x2_vicuna_7b_conv_det/model-00001-of-00004.safetensors', '../EAGLE/Eagle/checkpoi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1098, in __init__
+    self.refresh(lock_args=self.lock_args)
+    │    │                 │    └ None
+    │    │                 └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a63e0>
+    │    └ <function tqdm.refresh at 0x7fb3a171d6c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a63e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1347, in refresh
+    self.display()
+    │    └ <function tqdm.display at 0x7fb3a171dbd0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a63e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+    │    │  │    │            │                └ None
+    │    │  │    │            └ None
+    │    │  │    └ <function tqdm.__str__ at 0x7fb3a171d2d0>
+    │    │  └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a63e0>
+    │    └ <function tqdm.status_printer.<locals>.print_status at 0x7fb32825b1c0>
+    └ <tqdm.asyncio.tqdm_asyncio object at 0x7fb3284a63e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 459, in print_status
+    fp_write('\r' + s + (' ' * max(last_len[0] - len_s, 0)))
+    │               │              │             └ 64
+    │               │              └ [0]
+    │               └ 'Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    └ <function tqdm.status_printer.<locals>.fp_write at 0x7fb32825b130>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/std.py", line 452, in fp_write
+    fp.write(str(s))
+    │  │         └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+    │  └ <function DisableOnWriteError.disable_on_exception.<locals>.inner at 0x7fb32825af80>
+    └ <tqdm.utils.DisableOnWriteError object at 0x7fb3284a66e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/tqdm/utils.py", line 196, in inner
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7fb3699b8160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\rLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fb45ae05220>
+
+BrokenPipeError: [Errno 32] Broken pipe
+pe
+?it/s]'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7f2852071220>
+
+BrokenPipeError: [Errno 32] Broken pipe

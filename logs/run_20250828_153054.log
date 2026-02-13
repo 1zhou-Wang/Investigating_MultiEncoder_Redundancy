@@ -1,0 +1,110 @@
+2025-08-28 15:32:28.493 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMMU_DEV_VAL combination failed: index 1 is2025-08-28 15:32:33.052 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMMU_DEV_VAL combination failed: index 1 is out of bounds for dimension 0 with size 1, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1ea319eb00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1ea319d990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f1ea319d900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MMMU_DEV_VAL'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/2027_1.jpg'}, {'type': 'image', 'value': '/mnt/pet...
+               │     └ <function BaseModel.generate at 0x7f1eb348ee60>
+               └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f1ea318b190>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MMMU_DEV_VAL'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/2027_1.jpg'}, {'type': 'image', 'value': '/mnt/pet...
+           │    └ <function LLaVA.generate_inner at 0x7f1ea339ad40>
+           └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f1ea318b190>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 210, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function GenerationMixin.generate at 0x7f1ea3c175b0>
+                 │    └ LlavaLlamaForCausalLM(
+                 │        (model): LlavaLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7f1ea318b190>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[ 1.9303, -0.2302, -0.7266,  ..., -0.8726,  0.5289,  1.9157],
+           │     │                   [ 1.9303, -0.1718, -0.7120,  ......
+           │     └ (LlavaLlamaForCausalLM(
+           │         (model): LlavaLlamaModel(
+           │           (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+           │           (layers): M...
+           └ <function GenerationMixin.generate at 0x7f1ea3c17520>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 1474, in generate
+    return self.greedy_search(
+           │    └ <function GenerationMixin.greedy_search at 0x7f1ea3c17760>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/generation/utils.py", line 2335, in greedy_search
+    outputs = self(
+              └ LlavaLlamaForCausalLM(
+                  (model): LlavaLlamaModel(
+                    (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                    (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │    │           │                  21082, 20255, 29889,   ...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7f1ee17b3880>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'input_ids': tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+           │             │                  21082, 20255, 29889,   ...
+           │             └ ()
+           └ <bound method LlavaLlamaForCausalLM.forward of LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embeddi...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/language_model/llava_llama.py", line 76, in forward
+    input_ids, attention_mask, past_key_values, inputs_embeds, labels = self.prepare_inputs_labels_for_multimodal_withdino(input_ids, attention_mask, past_key_values, labels, images)
+    │          │               │                │                       │    │                                             │          │               │                │       └ tensor([[[[ 1.9303, -0.2302, -0.7266,  ..., -0.8726,  0.5289,  1.9157],
+    │          │               │                │                       │    │                                             │          │               │                │                   [ 1.9303, -0.1718, -0.7120,  ..., -0.7704, ...
+    │          │               │                │                       │    │                                             │          │               │                └ None
+    │          │               │                │                       │    │                                             │          │               └ None
+    │          │               │                │                       │    │                                             │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │          │               │                │                       │    │                                             │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    │          │               │                │                       │    │                                             └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+    │          │               │                │                       │    │                                                        21082, 20255, 29889,   450, 20255,  4...
+    │          │               │                │                       │    └ <function LlavaMetaForCausalLM.prepare_inputs_labels_for_multimodal_withdino at 0x7f1e6404b490>
+    │          │               │                │                       └ LlavaLlamaForCausalLM(
+    │          │               │                │                           (model): LlavaLlamaModel(
+    │          │               │                │                             (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          │               │                │                             (layers): Mo...
+    │          │               │                └ None
+    │          │               └ None
+    │          └ tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    │                     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+    └ tensor([[    1,   319, 13563,  1546,   263, 12758,  5199,   322,   385, 23116,
+               21082, 20255, 29889,   450, 20255,  4...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/llava_arch.py", line 240, in prepare_inputs_labels_for_multimodal_withdino
+    cur_image_features_clip = image_features_clip[cur_image_idx] if image_features_clip is not None else None
+                              │                   │                 └ tensor([[[0., 0., 0.,  ..., 0., 0., 0.]]], device='cuda:0',
+                              │                   │                          dtype=torch.float16)
+                              │                   └ 1
+                              └ tensor([[[0., 0., 0.,  ..., 0., 0., 0.]]], device='cuda:0',
+                                       dtype=torch.float16)
+
+IndexError: index 1 is out of bounds for dimension 0 with size 1

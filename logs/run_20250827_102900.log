@@ -1,0 +1,335 @@
+2025-08-27 10:31:30.363 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:35:31.008 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:47:51.448 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:59:01.651 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:00:54.377 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:03:16.548 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:09:27.460 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:14:01.585 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:16:47.049 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:21:13.859 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:26:24.895 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:34:05.470 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:34:26.165 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:35:12.190 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:36:30.303 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:37:46.703 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:35:36.983 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMBench_DEV_EN has finished! 
+2025-08-27 10:35:36.983 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:35:36.985 | INFO     | __main__:main:476 - 
+--------------------------------------  -------------------
+split                                   dev
+Overall                                 0.5910652920962199
+AR                                      0.678391959798995
+CP                                      0.7466216216216216
+FP-C                                    0.5454545454545454
+FP-S                                    0.621160409556314
+LR                                      0.3135593220338983
+RR                                      0.30434782608695654
+action_recognition                      0.8518518518518519
+attribute_comparison                    0.5227272727272727
+attribute_recognition                   0.7162162162162162
+celebrity_recognition                   0.7676767676767676
+function_reasoning                      0.7341772151898734
+future_prediction                       0.425
+identity_reasoning                      0.9111111111111111
+image_emotion                           0.78
+image_quality                           0.3018867924528302
+image_scene                             0.9230769230769231
+image_style                             0.8113207547169812
+image_topic                             0.75
+nature_relation                         0.22916666666666666
+object_localization                     0.345679012345679
+ocr                                     0.6410256410256411
+physical_property_reasoning             0.48
+physical_relation                       0.16666666666666666
+social_relation                         0.46511627906976744
+spatial_relationship                    0.2
+structuralized_imagetext_understanding  0.2564102564102564
+--------------------------------------  -------------------
+2025-08-27 10:47:51.448 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:47:51.449 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:47:51.466 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 10:48:00.725 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset SEEDBench_IMG has finished! 
+2025-08-27 10:48:00.726 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:48:00.727 | INFO     | __main__:main:476 - 
+--------------------  -------------------
+split                 none
+Overall               0.5793282743114109
+Instance Attributes   0.6341148634114864
+Instance Identity     0.622610595303113
+Instance Interaction  0.5979381443298969
+Instance Location     0.5030674846625767
+Instances Counting    0.37760523089497344
+Scene Understanding   0.6861937935402154
+Spatial Relation      0.3972602739726027
+Text Understanding    0.34523809523809523
+Visual Reasoning      0.6827794561933535
+--------------------  -------------------
+2025-08-27 10:59:01.651 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:59:01.651 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 10:59:04.885 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset GQA_TestDev_Balanced has finished! 
+2025-08-27 10:59:04.886 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 10:59:04.887 | INFO     | __main__:main:476 - 
+-------  -------
+Overall  51.9717
+choose   71.9221
+compare  57.725
+logical  69.0516
+query    37.061
+verify   71.8472
+-------  -------
+2025-08-27 11:00:54.377 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:00:54.378 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:00:54.396 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:00:57.686 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset ScienceQA_VAL has finished! 
+2025-08-27 11:00:57.686 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:00:57.689 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.614210777300906
+Adaptations                          0.8541666666666666
+Adaptations and natural selection    0.5
+Age of Exploration                   1.0
+Ancient Egypt and Kush               1.0
+Ancient Mesopotamia                  1.0
+Animals                              1.0
+Astronomy                            0.5652173913043478
+Atoms and molecules                  0.6190476190476191
+Basic economic principles            0.328125
+Chemical reactions                   1.0
+Cities                               0.125
+Classification                       0.7738095238095238
+Classification and scientific names  0.7872340425531915
+Climate change                       1.0
+Colonial America                     0.47619047619047616
+Context clues                        0.4
+Descriptive details                  1.0
+Designing experiments                0.5806451612903226
+Domain-specific vocabulary           0.4
+Early 19th century American history  1.0
+Early Americas                       0.0
+Earth events                         0.75
+Ecological interactions              0.48
+Ecosystems                           0.7164179104477612
+Engineering practices                0.7924528301886793
+English colonies in North America    0.2564102564102564
+Force and motion                     0.36
+Fossils                              0.4117647058823529
+Genes to traits                      0.14893617021276595
+Geography                            0.4507042253521127
+Government                           1.0
+Independent reading comprehension    1.0
+Informational texts: level 1         0.6
+Magnets                              0.40601503759398494
+Maps                                 0.3709677419354839
+Materials                            0.8189655172413793
+Medieval Asia                        0.5
+Natural resources and human impacts  0.5
+Oceania: geography                   0.2765957446808511
+Oceans and continents                0.1
+Oceans and continents                0.5
+Particle motion and energy           0.5147058823529411
+Persuasive strategies                0.4444444444444444
+Physical Geography                   0.18604651162790697
+Plant reproduction                   0.6
+Plants                               0.7
+Plate tectonics                      0.5
+Read-alone texts                     1.0
+Rocks and minerals                   0.8292682926829268
+Rome and the Byzantine Empire        0.5
+Scientific names                     0.7619047619047619
+Solutions                            0.5373134328358209
+State capitals                       0.9748427672955975
+States                               0.3333333333333333
+States of matter                     0.7631578947368421
+The American Revolution              0.6666666666666666
+The Americas: geography              0.43333333333333335
+The Antebellum period                1.0
+The Civil War and Reconstruction     0.0
+The Silk Road                        1.0
+Thermal energy                       0.5
+Velocity, acceleration, and forces   0.43137254901960786
+Visual elements                      0.4444444444444444
+Water cycle                          1.0
+Weather and climate                  0.359375
+World religions                      1.0
+-----------------------------------  -------------------
+2025-08-27 11:03:16.548 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:03:16.548 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:03:16.566 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:03:34.608 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMMU_DEV_VAL has finished! 
+2025-08-27 11:03:34.608 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:03:34.610 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  ------------------
+split                                validation           dev
+Overall                              0.30777777777777776  0.28
+Accounting                           0.3333333333333333   0.2
+Agriculture                          0.3333333333333333   0.0
+Architecture_and_Engineering         0.2                  0.4
+Art                                  0.4                  0.2
+Art_Theory                           0.4                  0.2
+Basic_Medical_Science                0.43333333333333335  0.2
+Biology                              0.1                  0.4
+Chemistry                            0.2                  0.4
+Clinical_Medicine                    0.26666666666666666  0.2
+Computer_Science                     0.26666666666666666  0.2
+Design                               0.36666666666666664  0.4
+Diagnostics_and_Laboratory_Medicine  0.36666666666666664  0.2
+Economics                            0.3333333333333333   0.4
+Electronics                          0.23333333333333334  0.4
+Energy_and_Power                     0.2                  0.4
+Finance                              0.3333333333333333   0.0
+Geography                            0.23333333333333334  0.2
+History                              0.3                  0.4
+Literature                           0.7666666666666667   0.2
+Manage                               0.16666666666666666  0.0
+Marketing                            0.3                  0.4
+Materials                            0.13333333333333333  0.2
+Math                                 0.36666666666666664  0.4
+Mechanical_Engineering               0.3333333333333333   0.6
+Music                                0.3                  0.0
+Pharmacy                             0.26666666666666666  0.2
+Physics                              0.16666666666666666  0.2
+Psychology                           0.3                  0.4
+Public_Health                        0.4                  0.2
+Sociology                            0.43333333333333335  0.8
+Art & Design                         0.36666666666666664  0.2
+Business                             0.29333333333333333  0.2
+Health & Medicine                    0.3466666666666667   0.2
+Humanities & Social Science          0.45                 0.45
+Science                              0.21333333333333335  0.32
+Tech & Engineering                   0.24285714285714285  0.3142857142857143
+-----------------------------------  -------------------  ------------------
+2025-08-27 11:09:27.460 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:09:27.461 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:09:27.577 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:11:23.738 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MathVista_MINI has finished! 
+2025-08-27 11:11:23.738 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:11:23.740 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  ---  ---  -------  -------
+ 0  Overall                      1000  550  242  55       24.2
+ 1  scientific reasoning          122   94   33  77.0492  27.0492
+ 2  textbook question answering   158  106   48  67.0886  30.3797
+ 3  numeric commonsense           144   49   23  34.0278  15.9722
+ 4  arithmetic reasoning          353  132   81  37.3938  22.9462
+ 5  visual question answering     179   95   46  53.0726  25.6983
+ 6  geometry reasoning            239  183   50  76.569   20.9205
+ 7  algebraic reasoning           281  204   59  72.5979  20.9964
+ 8  geometry problem solving      208  169   38  81.25    18.2692
+ 9  math word problem             186   60   49  32.2581  26.3441
+10  logical reasoning              37   24    5  64.8649  13.5135
+11  figure question answering     269  120   61  44.6097  22.6766
+12  statistical reasoning         301  112   70  37.2093  23.2558
+--  ---------------------------  ----  ---  ---  -------  -------
+2025-08-27 11:14:01.585 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:14:01.586 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:14:01.604 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:14:04.950 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset AI2D_TEST has finished! 
+2025-08-27 11:14:04.950 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:14:04.951 | INFO     | __main__:main:476 - 
+-------------------------  -------------------
+split                      none
+Overall                    0.420660621761658
+atomStructure              0.5
+eclipses                   0.5483870967741935
+faultsEarthquakes          0.42857142857142855
+foodChainsWebs             0.41566265060240964
+lifeCycles                 0.4052757793764988
+moonPhaseEquinox           0.37906137184115524
+partsOfA                   0.44763860369609854
+partsOfTheEarth            0.40384615384615385
+photosynthesisRespiration  0.4050632911392405
+rockCycle                  0.44776119402985076
+rockStrata                 0.43902439024390244
+solarSystem                0.3611111111111111
+typesOf                    0.43440233236151604
+volcano                    0.5625
+waterCNPCycle              0.4318181818181818
+-------------------------  -------------------
+2025-08-27 11:16:47.049 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:16:47.049 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:16:48.780 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset ChartQA_TEST has finished! 
+2025-08-27 11:16:48.781 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:16:48.782 | INFO     | __main__:main:476 - 
+--------------  -----
+test_augmented  29.92
+test_human      24.88
+Overall         27.4
+--------------  -----
+2025-08-27 11:21:13.859 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:21:13.860 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:21:14.008 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset OCRBench has finished! 
+2025-08-27 11:21:14.009 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:21:14.009 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 2,
+    "Scene Text-centric VQA": 52,
+    "Doc-oriented VQA": 29,
+    "Key Information Extraction": 11,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 94,
+    "Final Score Norm": 9.4
+}
+2025-08-27 11:26:24.895 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:26:24.896 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:26:26.871 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset TextVQA_VAL has finished! 
+2025-08-27 11:26:26.872 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:26:26.872 | INFO     | __main__:main:476 - 
+-  ------
+0  33.302
+-  ------
+2025-08-27 11:34:05.470 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:34:05.470 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:34:07.618 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset DocVQA_VAL has finished! 
+2025-08-27 11:34:07.618 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:34:07.619 | INFO     | __main__:main:476 - 
+-------  -------
+val      21.3271
+Overall  21.3271
+-------  -------
+2025-08-27 11:34:26.165 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:34:26.165 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:34:26.183 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:34:28.517 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MMVP has finished! 
+2025-08-27 11:34:28.518 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:34:28.518 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    none
+Overall  0.5766666666666667
+-------  ------------------
+2025-08-27 11:35:12.191 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:35:12.191 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:35:12.209 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:35:14.086 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset RealWorldQA has finished! 
+2025-08-27 11:35:14.086 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:35:14.087 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    none
+Overall  0.4326797385620915
+-------  ------------------
+2025-08-27 11:36:30.303 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:36:30.303 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:36:30.321 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:36:33.378 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset CV-Bench-2D has finished! 
+2025-08-27 11:36:33.379 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:36:33.379 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    2D
+COCO     0.6037267080745342
+ADE20K   0.5308056872037915
+Overall  0.5672661976391629
+-------  ------------------
+2025-08-27 11:37:46.703 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:37:46.703 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 11:37:46.722 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 11:37:49.125 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset CV-Bench-3D has finished! 
+2025-08-27 11:37:49.126 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 11:37:49.126 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.565
+Depth     0.5783333333333334
+Distance  0.5516666666666666
+--------  ------------------

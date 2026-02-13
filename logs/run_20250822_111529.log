@@ -1,0 +1,273 @@
+2025-08-22 11:15:32.344 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkp2025-08-22 11:15:322025-08-22 11:15:32.826 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 11:15:32.826 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 11:15:32.826 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-22 11:15:32.826 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 11:15:33.227 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading *2025-08-22 11:15:33.288 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-08-222025-08-22 11:15:33.535 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading *2025-08-22 11:15:33.659 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-08-22 11:15:33.659 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Towe2025-08-22 11:16:25.702 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionT2025-08-22 11:16:27.643 | WARNIN2025-08-22 11:16:49.625 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset OCRBench combination failed: Expected all tensor2025-08-22 11:16:54.980 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset OCRBench combination failed: Expected all tensors to be on the same device, but found at least two devices, cuda:1 and cuda:0! (when checking argument for argument weight in method wrapper_CUDA__native_layer_norm), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc2b37315a0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc2b37303a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fc2b3730310>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'OCRBench'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/OCRBench/0.jpg'}, {'type': 'text', 'value': 'what is wr...
+               │     └ <function BaseModel.generate at 0x7fc2c26548b0>
+               └ <vlmeval.vlm.cambrian.cambrian.Cambrian object at 0x7fc2b38efac0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'OCRBench'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/OCRBench/0.jpg'}, {'type': 'text', 'value': 'what is wr...
+           │    └ <function Cambrian.generate_inner at 0x7fc2b38035b0>
+           └ <vlmeval.vlm.cambrian.cambrian.Cambrian object at 0x7fc2b38efac0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/cambrian.py", line 72, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function CambrianLlamaForCausalLM.generate at 0x7fc2b3800ca0>
+                 │    └ CambrianLlamaForCausalLM(
+                 │        (model): CambrianLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 │          (layer...
+                 └ <vlmeval.vlm.cambrian.cambrian.Cambrian object at 0x7fc2b38efac0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': [tensor([[[[-0.0432, -0.0432, -0.0432,  ..., -0.0432, -0.0432, -0.0432],
+           │     │                   [-0.0432, -0.0432, -0.0432,  .....
+           │     └ (CambrianLlamaForCausalLM(
+           │         (model): CambrianLlamaModel(
+           │           (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+           │           (laye...
+           └ <function CambrianLlamaForCausalLM.generate at 0x7fc2b3800c10>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/language_model/cambrian_llama.py", line 587, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function CambrianMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fc2b38008b0>
+        └ CambrianLlamaForCausalLM(
+            (model): CambrianLlamaModel(
+              (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+              (layer...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py", line 372, in prepare_inputs_labels_for_multimodal
+    image_aux_features_list = self.encode_images(image_aux_list)
+                              │    │             └ [tensor([[[[-0.0432, -0.0432, -0.0432,  ..., -0.0432, -0.0432, -0.0432],
+                              │    │                         [-0.0432, -0.0432, -0.0432,  ..., -0.0432,...
+                              │    └ <function CambrianMetaForCausalLM.encode_images at 0x7fc2b3800820>
+                              └ CambrianLlamaForCausalLM(
+                                  (model): CambrianLlamaModel(
+                                    (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                                    (layer...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py", line 342, in encode_images
+    image_aux_features = vision_tower_aux(image_aux)
+                         │                └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                         │                            [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                         └ ClipVisionTower(
+                             (vision_tower): CLIPVisionModel(
+                               (vision_model): CLIPVisionTransformer(
+                                 (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │    │                       [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           │    └ <function Module._call_impl at 0x7fc2f0c13d00>
+           └ ClipVisionTower(
+               (vision_tower): CLIPVisionModel(
+                 (vision_model): CLIPVisionTransformer(
+                   (embeddings): CLIPVision...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           └ <bound method BaseVisionTower.forward of ClipVisionTower(
+               (vision_tower): CLIPVisionModel(
+                 (vision_model): CLIPVisionTr...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/multimodal_encoder/base_encoder.py", line 62, in forward
+    image_features = self._forward(images)
+                     │    │        └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                    [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function ClipVisionTower._forward at 0x7fc23d2ebac0>
+                     └ ClipVisionTower(
+                         (vision_tower): CLIPVisionModel(
+                           (vision_model): CLIPVisionTransformer(
+                             (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/multimodal_encoder/clip_encoder.py", line 116, in _forward
+    image_forward_outs = self.vision_tower(
+                         └ ClipVisionTower(
+                             (vision_tower): CLIPVisionModel(
+                               (vision_model): CLIPVisionTransformer(
+                                 (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'output_hidden_states': True}
+           │    │           └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │    │                       [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           │    └ <function Module._call_impl at 0x7fc2f0c13d00>
+           └ CLIPVisionModel(
+               (vision_model): CLIPVisionTransformer(
+                 (embeddings): CLIPVisionEmbeddings(
+                   (patch_embedding): Co...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'output_hidden_states': True}
+           │             └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           └ <function CLIPVisionModel.forward at 0x7fc23d10da20>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/accelerate/hooks.py", line 165, in new_forward
+    output = old_forward(*args, **kwargs)
+             │            │       └ {'output_hidden_states': True}
+             │            └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+             │                        [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+             └ <bound method CLIPVisionModel.forward of CLIPVisionModel(
+                 (vision_model): CLIPVisionTransformer(
+                   (embeddings): CLIPVisi...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/transformers/models/clip/modeling_clip.py", line 923, in forward
+    return self.vision_model(
+           └ CLIPVisionModel(
+               (vision_model): CLIPVisionTransformer(
+                 (embeddings): CLIPVisionEmbeddings(
+                   (patch_embedding): Co...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'pixel_values': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │    │           │                   [-0.0113, -0.0113, -0.0113...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7fc2f0c13d00>
+           └ CLIPVisionTransformer(
+               (embeddings): CLIPVisionEmbeddings(
+                 (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), str...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'pixel_values': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │             │                   [-0.0113, -0.0113, -0.0113...
+           │             └ ()
+           └ <bound method CLIPVisionTransformer.forward of CLIPVisionTransformer(
+               (embeddings): CLIPVisionEmbeddings(
+                 (patch_embedd...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/transformers/models/clip/modeling_clip.py", line 850, in forward
+    encoder_outputs = self.encoder(
+                      └ CLIPVisionTransformer(
+                          (embeddings): CLIPVisionEmbeddings(
+                            (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), str...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'inputs_embeds': tensor([[[ 0.0343, -0.0408, -0.1675,  ...,  0.3220, -0.1477, -0.0202],
+           │    │           │                  [ 0.3694, -0.0489,  0.3115,...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7fc2f0c13d00>
+           └ CLIPEncoder(
+               (layers): ModuleList(
+                 (0-23): 24 x CLIPEncoderLayer(
+                   (self_attn): CLIPAttention(
+                     (k_proj): L...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'inputs_embeds': tensor([[[ 0.0343, -0.0408, -0.1675,  ...,  0.3220, -0.1477, -0.0202],
+           │             │                  [ 0.3694, -0.0489,  0.3115,...
+           │             └ ()
+           └ <bound method CLIPEncoder.forward of CLIPEncoder(
+               (layers): ModuleList(
+                 (0-23): 24 x CLIPEncoderLayer(
+                   (self_attn...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/transformers/models/clip/modeling_clip.py", line 636, in forward
+    layer_outputs = encoder_layer(
+                    └ CLIPEncoderLayer(
+                        (self_attn): CLIPAttention(
+                          (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+                          (v_p...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'output_attentions': False}
+           │    │           └ (tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+           │    │                      [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  ...
+           │    └ <function Module._call_impl at 0x7fc2f0c13d00>
+           └ CLIPEncoderLayer(
+               (self_attn): CLIPAttention(
+                 (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+                 (v_p...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'output_attentions': False}
+           │             └ (tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+           │                        [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  ...
+           └ <function CLIPEncoderLayer.forward at 0x7fc23c3a81f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/accelerate/hooks.py", line 165, in new_forward
+    output = old_forward(*args, **kwargs)
+             │            │       └ {'output_attentions': False}
+             │            └ (tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+             │                       [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  ...
+             └ <bound method CLIPEncoderLayer.forward of CLIPEncoderLayer(
+                 (self_attn): CLIPAttention(
+                   (k_proj): Linear(in_features=10...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/transformers/models/clip/modeling_clip.py", line 377, in forward
+    hidden_states = self.layer_norm1(hidden_states)
+                    │                └ tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+                    │                           [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  0...
+                    └ CLIPEncoderLayer(
+                        (self_attn): CLIPAttention(
+                          (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+                          (v_p...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+           │    │                      [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  ...
+           │    └ <function Module._call_impl at 0x7fc2f0c13d00>
+           └ LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+           │                        [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  ...
+           └ <function LayerNorm.forward at 0x7fc23c3a8550>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/accelerate/hooks.py", line 165, in new_forward
+    output = old_forward(*args, **kwargs)
+             │            │       └ {}
+             │            └ (tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+             │                       [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  ...
+             └ <bound method LayerNorm.forward of LayerNorm((1024,), eps=1e-05, elementwise_affine=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/modules/normalization.py", line 201, in forward
+    return F.layer_norm(
+           │ └ <function layer_norm at 0x7fc2f0a9f0a0>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/nn/functional.py", line 2546, in layer_norm
+    return torch.layer_norm(input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled)
+           │     │          │      │                 │       │     │    │     │        │     └ <torch.backends.ContextProp object at 0x7fc2f078d3f0>
+           │     │          │      │                 │       │     │    │     │        └ <module 'torch.backends.cudnn' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/ba...
+           │     │          │      │                 │       │     │    │     └ <module 'torch.backends' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/backends...
+           │     │          │      │                 │       │     │    └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/__init__.py'>
+           │     │          │      │                 │       │     └ 1e-05
+           │     │          │      │                 │       └ Parameter containing:
+           │     │          │      │                 │         tensor([ 0.1250, -0.0352,  0.1172,  ..., -0.1227, -0.0328,  0.1005],
+           │     │          │      │                 │                device='cuda:0', dtype=torc...
+           │     │          │      │                 └ Parameter containing:
+           │     │          │      │                   tensor([1.2383, 1.2549, 1.2197,  ..., 1.8193, 1.1484, 1.3037], device='cuda:0',
+           │     │          │      │                          dtype=torch.floa...
+           │     │          │      └ (1024,)
+           │     │          └ tensor([[[-0.1628, -0.0283, -0.3042,  ..., -0.0106,  0.2368, -0.0101],
+           │     │                     [ 0.0881,  0.4058,  0.2710,  ...,  0.9316,  0...
+           │     └ <built-in method layer_norm of type object at 0x7fc3a1418840>
+           └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/__init__.py'>
+
+RuntimeError: Expected all tensors to be on the same device, but 2025-08-22 11:16:55.324 | ERROR    | __main__:main:290 - Dataset TextVQA is not valid, will be skipped. 
+2025-08-22 11:16:55.325 | ERROR    | __main__:main:290 - Dataset DocVQA is not valid, will be skipped. 
+ not valid, will be skipped. 
+2025-08-22 11:16:55.325 | ERROR    | __main__:main:290 - Dataset DocVQA is not valid, will be skipped. 

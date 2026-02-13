@@ -1,0 +1,33 @@
+2025-09-18 17:37:37.658 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [0, 2]
+2025-09-18 17:37:37.659 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 17:37:37.659 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: clip-448 with index: 0
+2025-09-18 17:37:37.660 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 17:37:38.994 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 17:37:38.995 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-18 17:37:38.995 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 18:16:53.361 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ing vision tower: pix2struct-1024
+2025-09-18 18:16:53.361 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-18 18:16:53.363 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-18 18:16:54.248 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-18 18:55:47.135 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-7B x dataset MME has finished! 
+2025-09-18 18:55:47.136 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-18 18:55:47.138 | INFO     | __main__:main:476 - 
+---------------------  --------
+perception             1.54412
+reasoning              0.714286
+OCR                    0
+artwork                1.25
+celebrity              0.294118
+code_reasoning         0
+color                  0
+commonsense_reasoning  0.714286
+count                  0
+existence              0
+landmark               0
+numerical_calculation  0
+position               0
+posters                0
+scene                  0
+text_translation       0
+---------------------  --------

@@ -1,0 +1,22 @@
+2025-08-26 19:13:50.976 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1]
+2025-08-26 19:13:50.976 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-08-26 19:13:54.231 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-08-26 19:13:54.231 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-08-26 19:13:54.231 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-08-26 19:13:58.322 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-08-26 19:18:24.688 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 19:28:38.048 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 19:59:28.367 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:13:50.121 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:20:25.326 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:27:52.035 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:34:19.972 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:45:29.492 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:49:03.109 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 20:53:34.022 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 21:02:17.938 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 21:10:42.912 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 21:11:24.505 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 21:13:00.764 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 21:15:51.270 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 21:17:47.732 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus

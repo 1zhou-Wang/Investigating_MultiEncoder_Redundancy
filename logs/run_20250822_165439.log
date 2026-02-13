@@ -1,0 +1,53 @@
+2025-08-22 16:54:45.031 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 16:55:03.467 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkpoints/cambrian-13b
+2025-08-22 16:55:04.004 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 16:55:04.005 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 16:55:04.005 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-22 16:55:04.005 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+25 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-22 16:54:46.425 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}, 'request_id': '393d5215-e307-9124-b80f-50ae2c796bc1'}
+Log: None
+2025-08-22 16:54:49.564 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}, 'request_id': '7b291711-f99e-9975-9871-e96fe3787c26'}
+2025-08-22 16:54:49.564 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-22 16:54:49.564 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}, 'request_id': '7b291711-f99e-9975-9871-e96fe3787c26'}
+Log: None
+2025-08-22 16:54:52.813 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}, 'request_id': '663691f8-cc95-9dc8-b3f8-1cd45c7e2af5'}
+2025-08-22 16:54:52.814 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-22 16:54:52.814 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}, 'request_id': '663691f8-cc95-9dc8-b3f8-1cd45c7e2af5'}
+Log: None
+2025-08-22 16:55:02.389 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset MME combination failed: argument of type 'AuthenticationError' is not iterable, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fd3e6e540d0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 465, in main
+    eval_results = dataset.evaluate(result_file, **judge_kwargs)
+                   │       │        │              └ {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+                   │       │        └ 'outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_MME.xlsx'
+                   │       └ <function ImageYORNDataset.evaluate at 0x7fd40e6a39a0>
+                   └ <vlmeval.dataset.image_yorn.ImageYORNDataset object at 0x7fd3e6e41f60>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_yorn.py", line 62, in evaluate
+    if not model.working():
+           │     └ <function BaseAPI.working at 0x7fd40fc59510>
+           └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7fd3a8bafc10>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/api/base.py", line 83, in working
+    if ret is not None and ret != "" and self.fail_msg not in ret:
+       │                   │             │    │               └ AuthenticationError("Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error',...
+       │                   │             │    └ 'Failed to obtain answer via API.'
+       │                   │             └ <vlmeval.api.gpt.OpenAIWrapper object at 0x7fd3a8bafc10>
+       │                   └ AuthenticationError("Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error',...
+       └ AuthenticationError("Error code: 401 - {'error': {'message': 'Incorrect API key provided. ', 'type': 'invalid_request_error',...
+
+TypeError: argument of type 'AuthenticationError' is not iterable
+2025-08-22 16:55:03.466 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkpoints/cambrian-13b
+2025-08-22 16:55:03.959 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 16:55:03.961 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 16:55:03.962 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-22 16:55:03.962 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False

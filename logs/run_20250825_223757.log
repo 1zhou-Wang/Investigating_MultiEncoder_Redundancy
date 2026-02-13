@@ -1,0 +1,82 @@
+2025-08-25 22:38:04.390 | INFO     | vlmeval.vlm.deepsek_vl.models.clip_encoder:__init__:168 - mask_index: ['low']
+2025-08-25 23:30:53.636 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 01:50:25.969 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 07:12:07.443 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+c': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-25 23:30:55.146 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 00:15:05.791 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_7b x dataset MME has finished! 
+2025-08-26 00:15:05.792 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 00:15:05.793 | INFO     | __main__:main:476 - 
+---------------------  -
+perception             0
+reasoning              0
+OCR                    0
+artwork                0
+celebrity              0
+code_reasoning         0
+color                  0
+commonsense_reasoning  0
+count                  0
+existence              0
+landmark               0
+numerical_calculation  0
+position               0
+posters                0
+scene                  0
+text_translation       0
+---------------------  -
+2025-08-26 01:50:25.969 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 01:50:25.969 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 01:50:27.215 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 01:57:07.272 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_7b x dataset MMBench_DEV_EN has finished! 
+2025-08-26 01:57:07.273 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 01:57:07.274 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.11082474226804123
+AR                                      0.23115577889447236
+CP                                      0.06756756756756757
+FP-C                                    0.08391608391608392
+FP-S                                    0.07508532423208192
+LR                                      0.1864406779661017
+RR                                      0.06086956521739131
+action_recognition                      0.018518518518518517
+attribute_comparison                    0.09090909090909091
+attribute_recognition                   0.1891891891891892
+celebrity_recognition                   0.0
+function_reasoning                      0.27848101265822783
+future_prediction                       0.125
+identity_reasoning                      0.06666666666666667
+image_emotion                           0.32
+image_quality                           0.018867924528301886
+image_scene                             0.019230769230769232
+image_style                             0.0
+image_topic                             0.027777777777777776
+nature_relation                         0.08333333333333333
+object_localization                     0.08641975308641975
+ocr                                     0.02564102564102564
+physical_property_reasoning             0.28
+physical_relation                       0.125
+social_relation                         0.0
+spatial_relationship                    0.15555555555555556
+structuralized_imagetext_understanding  0.21794871794871795
+--------------------------------------  --------------------
+2025-08-26 07:12:07.444 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 07:12:07.444 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 07:12:07.463 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 08:09:27.349 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_7b x dataset SEEDBench_IMG has finished! 
+2025-08-26 08:09:27.350 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 08:09:27.351 | INFO     | __main__:main:476 - 
+--------------------  -------------------
+split                 none
+Overall               0.3230044969083755
+Instance Attributes   0.3667455366745537
+Instance Identity     0.2943746586564719
+Instance Interaction  0.31958762886597936
+Instance Location     0.3374233128834356
+Instances Counting    0.30159378831221906
+Scene Understanding   0.2716909436352122
+Spatial Relation      0.3485540334855403
+Text Understanding    0.39285714285714285
+Visual Reasoning      0.40483383685800606
+--------------------  -------------------

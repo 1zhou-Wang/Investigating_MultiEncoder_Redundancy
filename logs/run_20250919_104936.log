@@ -1,0 +1,7 @@
+2025-09-19 10:49:42.911 | INFO     | __main__:main:384 - args.retry: None, args.judge: gpt-4o
+ prediction & temporary pickle files
+2025-09-19 10:49:42.101 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250919_Gbd4aa605/Eagle-X4-7B_MME_tmp.pkl
+2025-09-19 10:49:42.103 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250919_Gbd4aa605/Eagle-X4-7B_MME.xlsx
+2025-09-19 10:49:42.911 | INFO     | __main__:main:384 - args.retry: None, args.judge: gpt-4o
+2025-09-19 10:49:42.911 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'gpt-4o'}
+2025-09-19 10:49:43.619 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/

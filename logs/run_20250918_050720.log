@@ -1,0 +1,2022 @@
+2025-09-18 05:07:25.749 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:07:25.750 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:07:29.321 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:07:30.290 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:07:30.326 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:07:30.326 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:08:06.343 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: mat1 and mat2 shapes c2025-09-18 05:08:06.342 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fddd04d3370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fddd04d2200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fddd04d2170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7fdddafc6c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fddd04c7e50>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Eagle.generate_inner at 0x7fddd06b7880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fddd04c7e50>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fddd06b7130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fddd04c7e50>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[1.8574, 1.8574, 1.8574,  ..., 1.6963, 1.6963, 1.6963],
+           │     │                   [1.8574, 1.8574, 1.8574,  ..., 1.6963,...
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fddd06b70a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fddd06b6dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[1.8574, 1.8574, 1.8574,  ..., 1.6963, 1.6963, 1.6963],
+                     │    │                         [1.8574, 1.8574, 1.8574,  ..., 1.6963, 1.6963, 1....
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fddd06b6d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+                     │    │                                   [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  0...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fddd06b6f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7fde095db130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  ...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+            │                 [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  0...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7fde095db130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  ...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[-0.0181,  0.0273,  0.3289,  ...,  0.0000,  0.0000,  0.0000],
+           │ │                 [-0.0227,  0.0324,  0.3247,  ...,  0.0000,  0...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eag2025-09-18 05:08:07.796 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:08:07.797 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:08:10.959 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:08:11.881 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:08:11.914 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:08:11.915 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:08:49.751 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMBench_DEV_EN combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fbe924ab370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fbe924aa200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fbe924aa170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MMBench_DEV_EN'
+               │     │                └ [{'type': 'text', 'value': "Hint: People can use the engineering-design process to develop solutions to problems. One step in...
+               │     └ <function BaseModel.generate at 0x7fbea0f82c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fbe24c1b460>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MMBench_DEV_EN'
+           │    │              └ [{'type': 'text', 'value': "Hint: People can use the engineering-design process to develop solutions to problems. One step in...
+           │    └ <function Eagle.generate_inner at 0x7fbe92687880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fbe24c1b460>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fbe92687130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fbe24c1b460>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fbe926870a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fbe92686dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fbe92686d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fbe92686f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fbecf5b3130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fbecf5b3130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7383, 0.4468, 1.0449,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3779, 0.2472, 0.5850,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:09:01.618 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:09:01.619 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:09:05.019 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:09:06.015 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:09:06.048 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:09:06.049 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:09:40.595 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset SEEDBench_IMG combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f21ecdb7370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f21ecdb6200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f21ecdb6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'SEEDBench_IMG'
+               │     │                └ [{'type': 'text', 'value': 'What is the color of the chair seen on the right side of the image?\nA. White\nB. Black\nC. Gray\...
+               │     └ <function BaseModel.generate at 0x7f21f7876c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8b5ba30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'SEEDBench_IMG'
+           │    │              └ [{'type': 'text', 'value': 'What is the color of the chair seen on the right side of the image?\nA. White\nB. Black\nC. Gray\...
+           │    └ <function Eagle.generate_inner at 0x7f21ecf97880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8b5ba30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f21ecf97130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8b5ba30>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f21ecf970a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f21ecf96dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f21ecf96d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f21ecf96f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f2225e9f130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f2225e9f130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7471, 0.4053, 0.9609,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3892, 0.2277, 0.5259,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:09:53.707 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:09:53.708 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:09:57.256 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:09:58.210 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:09:58.243 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:09:58.243 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:10:35.093 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset GQA_TestDev_Balanced combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa925c37370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa925c36200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa925c36170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'GQA_TestDev_Balanced'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/GQA_TestDev_Balanced/n435808_1.jpg'}, {'type': 'text', ...
+               │     └ <function BaseModel.generate at 0x7fa930926c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa925faf5e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'GQA_TestDev_Balanced'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/GQA_TestDev_Balanced/n435808_1.jpg'}, {'type': 'text', ...
+           │    └ <function Eagle.generate_inner at 0x7fa925e1b880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa925faf5e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa925faf5e0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b0a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fa925e1add0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fa925e1ad40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fa925e1af80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7495, 0.3992, 0.9731,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3782, 0.2334, 0.5381,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:10:36.719 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:42025-09-18 05:10:36.719 | INFO     | vlmeva2025-09-18 05:10:36.720 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visio2025-09-18 05:10:36.720 | INFO     | vlmeval.vlm.eagle.2025-09-18 05:10:39.833 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:10:40.708 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:10:40.742 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:10:40.742 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:11:14.561 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset ScienceQA_VAL combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc562cf7370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc562cf6200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fc562cf6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'ScienceQA_VAL'
+               │     │                └ [{'type': 'text', 'value': 'Hint: This organism is Lithops bromfieldii. It is a member of the plant kingdom.\nLithops bromfie...
+               │     └ <function BaseModel.generate at 0x7fc56d9bac20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc51890f970>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'ScienceQA_VAL'
+           │    │              └ [{'type': 'text', 'value': 'Hint: This organism is Lithops bromfieldii. It is a member of the plant kingdom.\nLithops bromfie...
+           │    └ <function Eagle.generate_inner at 0x7fc562ed3880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc51890f970>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fc562ed3130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc51890f970>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.2156, -0.2302, -0.2302,  ..., -0.2302, -0.2302, -0.2302],
+           │     │                   [-0.2156, -0.2302, -0.2302,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fc562ed30a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fc562ed2dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.2156, -0.2302, -0.2302,  ..., -0.2302, -0.2302, -0.2302],
+                     │    │                         [-0.2156, -0.2302, -0.2302,  ..., -0.2302, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fc562ed2d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+                     │    │                                   [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  0...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fc562ed2f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7fc59be5b130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  ...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+            │                 [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  0...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7fc59be5b130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  ...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[-0.0144,  0.0463,  0.3123,  ...,  0.0000,  0.0000,  0.0000],
+           │ │                 [-0.0189,  0.0147,  0.2991,  ...,  0.0000,  0...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:11:17.949 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:11:17.950 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:11:21.233 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:11:22.487 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:11:22.521 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:11:22.521 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:11:56.443 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMMU_DEV_VAL combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa925c37370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa925c36200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa925c36170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MMMU_DEV_VAL'
+               │     │                └ [{'type': 'text', 'value': 'Question: '}, {'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/386.jpg'}...
+               │     └ <function BaseModel.generate at 0x7fa930926c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa89bd70550>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MMMU_DEV_VAL'
+           │    │              └ [{'type': 'text', 'value': 'Question: '}, {'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MMMU/386.jpg'}...
+           │    └ <function Eagle.generate_inner at 0x7fa925e1b880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa89bd70550>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa89bd70550>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b0a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fa925e1add0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fa925e1ad40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fa925e1af80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.6187, 0.2373, 0.5981,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3784, 0.1609, 0.3745,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:11:58.242 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:11:58.245 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:12:01.542 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:12:02.483 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:12:02.516 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:12:02.516 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:12:36.997 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MathVista_MINI combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f21ecdb7370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f21ecdb6200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f21ecdb6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MathVista_MINI'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MathVista_MINI/4.jpg'}, {'type': 'text', 'value': 'Hint...
+               │     └ <function BaseModel.generate at 0x7f21f7876c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8ef3d30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MathVista_MINI'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MathVista_MINI/4.jpg'}, {'type': 'text', 'value': 'Hint...
+           │    └ <function Eagle.generate_inner at 0x7f21ecf97880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8ef3d30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f21ecf97130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8ef3d30>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f21ecf970a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f21ecf96dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f21ecf96d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f21ecf96f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f2225e9f130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f2225e9f130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7246, 0.3621, 0.9575,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3838, 0.2196, 0.5386,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:12:40.358 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:12:40.358 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:12:43.470 | INFO     | vlmeval.vlm.eagle.model.multimodal_encod2025-09-18 05:12:43.474 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_e2025-09-18 05:12:44.374 | INFO     | vlmeval.vlm.eagle.model.multimodal_encod2025-09-18 05:12:44.377 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenat2025-09-18 05:12:44.408 | INFO     | vlmeval.vlm.eagle.model.multimodal_encod2025-09-18 05:12:44.411 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:12:44.411 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:2025-09-18 05:13:19.178 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset AI2D_TEST combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa925c37370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa925c36200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa925c36170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'AI2D_TEST'
+               │     │                └ [{'type': 'text', 'value': "What is the moons' perigee distance from the earth?\nA. none of the above\nB. 289,829 km\nC. 362,...
+               │     └ <function BaseModel.generate at 0x7fa930926c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa9202a7eb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'AI2D_TEST'
+           │    │              └ [{'type': 'text', 'value': "What is the moons' perigee distance from the earth?\nA. none of the above\nB. 289,829 km\nC. 362,...
+           │    └ <function Eagle.generate_inner at 0x7fa925e1b880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa9202a7eb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa9202a7eb0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b0a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fa925e1add0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fa925e1ad40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fa925e1af80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.6211, 0.2344, 0.6187,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3833, 0.1699, 0.4014,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+20252025-09-18 05:13:22.586 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower 20252025-09-18 05:13:22.586 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-2025-09-18 05:13:25.652 | INFO     | vlmeval.vlm.eagle.model.multimodal_encod2025-09-18 05:13:25.769 | INFO     | vlmeval.vlm.eagle.mod2025-09-18 05:13:25.777 | INFO     | vlmeval.vlm.eagle.model20252025-09-18 05:13:26.539 | INFO     | vlmeval.vlm.eagle.model.multimodal_e2025-09-18 05:13:26.682 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:13:26.716 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:13:26.717 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:2025-09-18 05:14:00.381 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset ChartQA_TEST combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f7b8d62f2e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f7b8d62e170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f7b8d62e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'ChartQA_TEST'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/ChartQA_TEST/5.jpg'}, {'type': 'text', 'value': "What's...
+               │     └ <function BaseModel.generate at 0x7f7ba8102c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f7b22be7520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'ChartQA_TEST'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/ChartQA_TEST/5.jpg'}, {'type': 'text', 'value': "What's...
+           │    └ <function Eagle.generate_inner at 0x7f7b8d80b7f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f7b22be7520>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f7b8d80b0a0>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f7b22be7520>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f7b8d80b010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f7b8d80ad40>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f7b8d80acb0>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+                     │    │                                   [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  0...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f7b8d80aef0>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7f7bd6723130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  ...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+            │                 [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  0...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7f7bd6723130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  ...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[ 0.3770,  0.2078,  0.5029,  ...,  0.0000,  0.0000,  0.0000],
+           │ │                 [ 0.0982,  0.0184,  0.2590,  ...,  0.0000,  0...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-18 05:14:03.450 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:14:03.450 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:14:06.841 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:14:07.818 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:14:07.852 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:14:07.852 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+20252025-09-18 05:14:40.997 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset OCRBench combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f21ecdb7370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f21ecdb6200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f21ecdb6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'OCRBench'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/OCRBench/3.jpg'}, {'type': 'text', 'value': 'what is wr...
+               │     └ <function BaseModel.generate at 0x7f21f7876c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8c42050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'OCRBench'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/OCRBench/3.jpg'}, {'type': 'text', 'value': 'what is wr...
+           │    └ <function Eagle.generate_inner at 0x7f21ecf97880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8c42050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f21ecf97130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f21a8c42050>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f21ecf970a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f21ecf96dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f21ecf96d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f21ecf96f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f2225e9f130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f2225e9f130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.6343, 0.2241, 0.6367,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3784, 0.1567, 0.4104,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x402025-09-18 05:14:47.483 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:14:47.484 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+20252025-09-18 05:14:50.752 | INFO     | vlmeval.vlm.eagle.model.multimodal_e2025-09-18 05:14:50.846 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_e20252025-09-18 05:14:52.106 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:14:52.140 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:14:52.140 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index20252025-09-18 05:15:27.709 | ERROR    | __main__:main:494 - Model Eagle-X4-72025-09-18 05:15:27.720 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset TextVQA_VAL combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc562cf7370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc562cf6200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fc562cf6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'TextVQA_VAL'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/TextVQA_VAL/34608.jpg'}, {'type': 'text', 'value': 'wha...
+               │     └ <function BaseModel.generate at 0x7fc56d9bac20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc562d1e290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'TextVQA_VAL'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/TextVQA_VAL/34608.jpg'}, {'type': 'text', 'value': 'wha...
+           │    └ <function Eagle.generate_inner at 0x7fc562ed3880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc562d1e290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fc562ed3130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc562d1e290>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fc562ed30a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fc562ed2dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fc562ed2d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fc562ed2f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fc59be5b130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fc59be5b130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7461, 0.3911, 0.9702,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3831, 0.2402, 0.5435,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+Runti2025-09-18 05:15:40.774 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:15:40.775 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:15:44.244 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:15:45.490 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:15:45.524 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:15:45.525 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+20252025-09-18 05:16:21.725 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset DocVQA_VAL combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7faa77f3f370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7faa77f3e200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7faa77f3e170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'DocVQA_VAL'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/DocVQA_VAL/57349.jpg'}, {'type': 'text', 'value': 'What...
+               │     └ <function BaseModel.generate at 0x7faa86c26c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7faa113a8130>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'DocVQA_VAL'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/DocVQA_VAL/57349.jpg'}, {'type': 'text', 'value': 'What...
+           │    └ <function Eagle.generate_inner at 0x7faa7c13f880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7faa113a8130>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7faa7c13f130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7faa113a8130>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7faa7c13f0a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7faa7c13edd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7faa7c13ed40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7faa7c13ef80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7faab50c7130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7faab50c7130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.5615, 0.3357, 0.6748,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3154, 0.2330, 0.4646,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x402025-09-18 05:16:22.256 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:42025-09-18 05:16:22.262 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:16:22.262 | INFO     | vlmeval.vlm.eagle.2025-09-18 05:16:25.570 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visio2025-09-18 05:16:25.573 | INFO     | vlmeval.vlm.eagle.model2025-09-18 05:16:26.464 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:16:26.498 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visio2025-09-18 05:16:26.500 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:16:26.500 | INFO     | vlmeval.vlm.eagle.model.multim2025-09-18 05:17:00.210 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x 2025-09-18 05:17:00.247 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMVP combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc562cf7370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc562cf6200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fc562cf6170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MMVP'
+               │     │                └ [{'type': 'text', 'value': 'Is the school bus driving towards or away from the camera?\nA. Towards the camera\nB. Away from t...
+               │     └ <function BaseModel.generate at 0x7fc56d9bac20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc5184e8490>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MMVP'
+           │    │              └ [{'type': 'text', 'value': 'Is the school bus driving towards or away from the camera?\nA. Towards the camera\nB. Away from t...
+           │    └ <function Eagle.generate_inner at 0x7fc562ed3880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc5184e8490>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fc562ed3130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc5184e8490>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.2302, -0.2302, -0.2156,  ..., -0.4492, -0.4346, -0.4199],
+           │     │                   [-0.2302, -0.2302, -0.2156,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fc562ed30a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fc562ed2dd0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.2302, -0.2302, -0.2156,  ..., -0.4492, -0.4346, -0.4199],
+                     │    │                         [-0.2302, -0.2302, -0.2156,  ..., -0.4492, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fc562ed2d40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+                     │    │                                   [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  0...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fc562ed2f80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7fc59be5b130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  ...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+            │                 [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  0...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+           │    │                      [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  ...
+           │    └ <function Module._call_impl at 0x7fc59be5b130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+           │                        [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  ...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[ 0.0028,  0.0775,  0.4199,  ...,  0.0000,  0.0000,  0.0000],
+           │ │                 [-0.0165,  0.0565,  0.3647,  ...,  0.0000,  0...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+Runti2025-09-18 05:17:04.172 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:17:04.172 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 05:17:07.534 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 05:17:08.505 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visio2025-09-18 05:17:08.505 | INFO     | vlmeval.vlm.eagle.2025-09-18 05:17:08.539 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:17:08.540 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:17:43.245 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset RealWorldQA combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa925c37370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa925c36200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa925c36170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'RealWorldQA'
+               │     │                └ [{'type': 'text', 'value': 'Which of the 3 objects on the plate is the biggest?\nA. The pile of scrambled eggs is the biggest...
+               │     └ <function BaseModel.generate at 0x7fa930926c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa9202517b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'RealWorldQA'
+           │    │              └ [{'type': 'text', 'value': 'Which of the 3 objects on the plate is the biggest?\nA. The pile of scrambled eggs is the biggest...
+           │    └ <function Eagle.generate_inner at 0x7fa925e1b880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa9202517b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa9202517b0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b0a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fa925e1add0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fa925e1ad40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fa925e1af80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.5479, 0.3186, 0.6382,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3242, 0.2351, 0.4578,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+2025-09-2025-09-18 05:17:47.004 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:17:47.005 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: c20252025-09-2025-09-18 05:17:50.237 | INFO     | vlmeval.vlm.eagle.model.multimod2025-09-18 05:17:50.239 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenati2025-09-18 05:17:51.268 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 05:17:51.302 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:17:51.302 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-18 05:18:26.033 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset CV-Bench-2D combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fa925c37370>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fa925c36200>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fa925c36170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'CV-Bench-2D'
+               │     │                └ [{'type': 'text', 'value': 'How many beds are in the image?\nA. 2\nB. 1\nC. 0.0\nD. 3.0\n\nAnswer with the option’s letter fr...
+               │     └ <function BaseModel.generate at 0x7fa930926c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa925c5d1e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'CV-Bench-2D'
+           │    │              └ [{'type': 'text', 'value': 'How many beds are in the image?\nA. 2\nB. 1\nC. 0.0\nD. 3.0\n\nAnswer with the option’s letter fr...
+           │    └ <function Eagle.generate_inner at 0x7fa925e1b880>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa925c5d1e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b130>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fa925c5d1e0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7fa925e1b0a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7fa925e1add0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7fa925e1ad40>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7fa925e1af80>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7fa95edbf130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7207, 0.3818, 0.9170,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3848, 0.2198, 0.5015,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x402025-09-18 05:182025-09-18 05:18:30.049 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-09-18 05:18:30.050 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision 20252025-09-18 05:18:33.201 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-120252025-09-2025-09-18 05:18:34.134 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: d2025-09-2025-09-18 05:18:34.168 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-18 05:18:34.169 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: pix2struct-1024 wi202520252025-09-18 05:19:08.963 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset CV-Bench-3D combination failed: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f7b8d62f2e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f7b8d62e170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f7b8d62e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'CV-Bench-3D'
+               │     │                └ [{'type': 'text', 'value': 'Which object is closer to the camera taking this photo, the door (highlighted by a red box) or th...
+               │     └ <function BaseModel.generate at 0x7f7ba8102c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f7b23a887f0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'CV-Bench-3D'
+           │    │              └ [{'type': 'text', 'value': 'Which object is closer to the camera taking this photo, the door (highlighted by a red box) or th...
+           │    └ <function Eagle.generate_inner at 0x7f7b8d80b7f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f7b23a887f0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f7b8d80b0a0>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f7b23a887f0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f7b8d80b010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f7b8d80ad40>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f7b8d80acb0>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 163, in encode_images
+    image_features = self.get_model().mm_projector(image_features)
+                     │    │                        └ tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+                     │    │                                   [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.00...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f7b8d80aef0>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f7bd6723130>
+           └ Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(approximate='none')
+               (2): Linear(in_fe...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Linear(in_features=6656, out_features=4096, bias=True)
+               (1): GELU(app...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/container.py", line 217, in forward
+    input = module(input)
+            │      └ tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+            │                 [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.00...
+            └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+           │    │                      [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.0...
+           │    └ <function Module._call_impl at 0x7f7bd6723130>
+           └ Linear(in_features=6656, out_features=4096, bias=True)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+           │                        [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.0...
+           └ <bound method Linear.forward of Linear(in_features=6656, out_features=4096, bias=True)>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 116, in forward
+    return F.linear(input, self.weight, self.bias)
+           │ │      │      │            └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      │      └ Linear(in_features=6656, out_features=4096, bias=True)
+           │ │      └ tensor([[[0.7529, 0.4150, 0.9780,  ..., 0.0000, 0.0000, 0.0000],
+           │ │                 [0.3794, 0.2408, 0.5400,  ..., 0.0000, 0.0000, 0.00...
+           │ └ <built-in function linear>
+           └ <module 'torch.nn.functional' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/fun...
+
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+96)
+ror: mat1 and mat2 shapes cannot be multiplied (1024x6144 and 6656x4096)
+shapes cannot be multiplied (1024x6144 and 6656x4096)

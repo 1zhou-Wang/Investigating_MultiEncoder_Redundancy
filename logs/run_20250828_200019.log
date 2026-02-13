@@ -1,0 +1,131 @@
+2025-08-28 20:00:19.122 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 20:00:20.896 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:__init__:45 - Masking features from vision tower [0]
+2025-08-28 20:00:20.896 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: palisiglip with index: 0
+2025-08-28 20:00:49.823 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset MME combination failed: 'dict' object has no attribute 'append', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f8f707341f0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f8f706ff010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f8f706fef80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+               │     └ <function BaseModel.generate at 0x7f8f7a3b0c10>
+               └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f8f7072c940>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+           │    └ <function Eagle2Chat.generate_inner at 0x7f8f7067c3a0>
+           └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f8f7072c940>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 204, in generate_inner
+    return self.generate_v2(message, dataset)
+           │    │           │        └ 'MME'
+           │    │           └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+           │    └ <function Eagle2Chat.generate_v2 at 0x7f8f7067c310>
+           └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f8f7072c940>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 189, in generate_v2
+    response = self.model.chat(
+               │    │     └ <function Eagle2ChatModel.chat at 0x7f8f5c160160>
+               │    └ Eagle2ChatModel(
+               │        (vision_model): MultiBackboneChannelConcatenationVisionModel(
+               │          (vision_model): MultiBackboneChannelConc...
+               └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7f8f7072c940>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 390, in chat
+    generation_output = self.generate(
+                        │    └ <function Eagle2ChatModel.generate at 0x7f8f5c160280>
+                        └ Eagle2ChatModel(
+                            (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                              (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'pixel_values': tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │     │                   [-0.6797, -0.7578, -0.8750...
+           │     └ (Eagle2ChatModel(
+           │         (vision_model): MultiBackboneChannelConcatenationVisionModel(
+           │           (vision_model): MultiBackboneChannelCon...
+           └ <function Eagle2ChatModel.generate at 0x7f8f5c1601f0>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 426, in generate
+    vit_embeds = self.extract_feature(pixel_values)
+                 │    │               └ tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+                 │    │                           [-0.6797, -0.7578, -0.8750,  ...,  0.4746, ...
+                 │    └ <function Eagle2ChatModel.extract_feature at 0x7f8f5c160040>
+                 └ Eagle2ChatModel(
+                     (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                       (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 256, in extract_feature
+    vit_embeds = self.vision_model(
+                 └ Eagle2ChatModel(
+                     (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                       (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'pixel_values': tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │    │           │                   [-0.6797, -0.7578, -0.8750...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7f904e106170>
+           └ MultiBackboneChannelConcatenationVisionModel(
+               (vision_model): MultiBackboneChannelConcatenationVisionTower(
+                 (vision_tow...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'pixel_values': tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │             │                   [-0.6797, -0.7578, -0.8750...
+           │             └ ()
+           └ <bound method MultiBackboneChannelConcatenationVisionModel.forward of MultiBackboneChannelConcatenationVisionModel(
+               (vision...
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/multi_backbone_channel_concatentation_model.py", line 63, in forward
+    features = self.vision_model(pixel_values)
+               │                 └ tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+               │                             [-0.6797, -0.7578, -0.8750,  ...,  0.4746, ...
+               └ MultiBackboneChannelConcatenationVisionModel(
+                   (vision_model): MultiBackboneChannelConcatenationVisionTower(
+                     (vision_tow...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │    │                       [-0.6797, -0.7578, -0.8750,  ...,  0.4746,...
+           │    └ <function Module._call_impl at 0x7f904e106170>
+           └ MultiBackboneChannelConcatenationVisionTower(
+               (vision_towers): ModuleList(
+                 (0): None
+                 (1): ConvNextVisionTower(
+                 ...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │                         [-0.6797, -0.7578, -0.8750,  ...,  0.4746,...
+           └ <bound method MultiBackboneChannelConcatenationVisionTower.forward of MultiBackboneChannelConcatenationVisionTower(
+               (vision...
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/multi_backbone_channel_concatenation_encoder.py", line 169, in forward
+    features.append(dummy_feature)
+    │               └ tensor([[[0., 0., 0.,  ..., 0., 0., 0.],
+    │                          [0., 0., 0.,  ..., 0., 0., 0.],
+    │                          [0., 0., 0.,  ..., 0., 0., 0.],
+    │                   ...
+    └ {}
+
+AttributeError: 'dict' object has no attribute 'append'

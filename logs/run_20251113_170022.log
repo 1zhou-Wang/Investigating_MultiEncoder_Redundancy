@@ -1,0 +1,32 @@
+2025-11-13 17:00:27.696 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1]
+2025-11-13 17:00:27.697 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-11-13 17:00:27.697 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:96 - Skipping vision tower: clip-448 with index: 0
+2025-11-13 17:00:27.697 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-11-13 17:00:27.697 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:96 - Skipping vision tower: convnext-1024 with index: 1
+2025-11-13 17:00:27.697 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-11-13 17:00:31.470 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_visi2025-11-13 17:00:31.896 | INFO     | vlmeval.vlm.eagle.m2025-11-13 17:04:34.970 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+x: 3, Loading vision tower: det-1024
+2025-11-13 17:04:34.970 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-11-13 17:04:34.970 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-11-13 17:04:35.488 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-11-13 17:04:39.258 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MME has finished! 
+2025-11-13 17:04:39.258 | INFO     | __main__:main:470 - Evaluation Results:
+2025-11-13 17:04:39.260 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1429.2
+reasoning               276.429
+OCR                     110
+artwork                 116.75
+celebrity               118.235
+code_reasoning           57.5
+color                   195
+commonsense_reasoning    96.4286
+count                   143.333
+existence               200
+landmark                122.5
+numerical_calculation    65
+position                133.333
+posters                 119.048
+scene                   171
+text_translation         57.5
+---------------------  ---------

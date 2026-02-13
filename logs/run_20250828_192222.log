@@ -1,0 +1,2 @@
+2025-08-28 19:22:22.797 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 19:22:24.912 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:__init__:45 - Masking features from vision tower []

@@ -1,0 +1,256 @@
+2025-09-19 11:40:02.405 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-19 11:50:48.633 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1, 2]
+2025-09-19 11:50:48.633 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-19 11:51:39.519 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 11:51:39.520 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 11:51:39.520 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-19 11:51:39.521 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 11:51:39.521 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 11:52:50.635 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MMBench_DEV_EN combination failed: (MaxRetryError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Max retries exceeded with url: /google/pix2struct-large/resolve/main/preprocessor_config.json (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:997)')))"), '(Request ID: 349fe02b-ebd1-4c1f-8f8d-01307514a209)'), skipping this combination.
+urllib3.exceptions.SSLError: EOF occurred in violation of protocol (_ssl.c:997)
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+           │    └ <function HTTPConnectionPool.urlopen at 0x7f8081f75360>
+           └ <urllib3.connectionpool.HTTPSConnectionPool object at 0x7f80181779d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              │       └ <function Retry.increment at 0x7f8081ea9ea0>
+              └ Retry(total=0, connect=None, read=False, redirect=None, status=None)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+          │             │      │    │            └ SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:997)'))
+          │             │      │    └ SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:997)'))
+          │             │      └ '/google/pix2struct-large/resolve/main/preprocessor_config.json'
+          │             └ <urllib3.connectionpool.HTTPSConnectionPool object at 0x7f80181779d0>
+          └ <class 'urllib3.exceptions.MaxRetryError'>
+
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hf-mirror.com', port=443): Max retries exceeded with url: /google/pix2struct-large/resolve/main/preprocessor_config.json (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:997)')))
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f80527bb2e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f80527ba170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f80527ba0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 38, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto")
+    │                     │                 └ 'finetune_eagle_x4_vicuna_7b'
+    │                     └ '../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b'
+    └ <function load_pretrained_model at 0x7f8050158160>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f805f458310>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+            │       "architectures": [
+            │         "EagleLla...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │            │                   "architectures": [
+    │            │                     "EagleLla...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+          │                │                  "architectures": [
+          │                │                    "EagleLla...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLla...
+    │                   └ <function build_vision_tower at 0x7f805f48f7f0>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLla...
+           │                                            └ 'clip-448;convnext-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 50, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLla...
+    │    │                  └ ['clip-448', 'convnext-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f8052995480>
+    └ MultiBackboneChannelConcatenationVisionTower(
+        (vision_towers): ModuleList(
+          (0): HRCLIPVisionTower(
+            (vision_tower)...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 101, in load_vision_towers
+    pix_vision_tower = Pix2StructLargeVisionTower(
+                       └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.pix2struct_encoder.Pix2StructLargeVisionTower'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/pix2struct_encoder.py", line 65, in __init__
+    self.load_model()
+    │    └ <function Pix2StructLargeVisionTower.load_model at 0x7f8052976830>
+    └ Pix2StructLargeVisionTower(
+        (vision_tower): Pix2StructVisionModel(
+          (embeddings): Pix2StructVisionEmbeddings(
+            (pat...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/pix2struct_encoder.py", line 72, in load_model
+    self.pix2struct_processor = AutoProcessor.from_pretrained("google/pix2struct-large")
+    │                           │             └ <classmethod(<function AutoProcessor.from_pretrained at 0x7f80529764d0>)>
+    │                           └ <class 'transformers.models.auto.processing_auto.AutoProcessor'>
+    └ Pix2StructLargeVisionTower(
+        (vision_tower): Pix2StructVisionModel(
+          (embeddings): Pix2StructVisionEmbeddings(
+            (pat...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/models/auto/processing_auto.py", line 313, in from_pretrained
+    return processor_class.from_pretrained(
+           │               └ <classmethod(<function ProcessorMixin.from_pretrained at 0x7f805290b880>)>
+           └ <class 'transformers.models.pix2struct.processing_pix2struct.Pix2StructProcessor'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/processing_utils.py", line 458, in from_pretrained
+    args = cls._get_arguments_from_pretrained(pretrained_model_name_or_path, **kwargs)
+           │   │                              │                                └ {'trust_remote_code': False, '_from_auto': True, 'cache_dir': None, 'force_download': False, 'local_files_only': False, 'revi...
+           │   │                              └ 'google/pix2struct-large'
+           │   └ <classmethod(<function ProcessorMixin._get_arguments_from_pretrained at 0x7f805290b9a0>)>
+           └ <class 'transformers.models.pix2struct.processing_pix2struct.Pix2StructProcessor'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/processing_utils.py", line 514, in _get_arguments_from_pretrained
+    args.append(attribute_class.from_pretrained(pretrained_model_name_or_path, **kwargs))
+    │    │      │               │               │                                └ {'trust_remote_code': False, '_from_auto': True, 'cache_dir': None, 'force_download': False, 'local_files_only': False, 'revi...
+    │    │      │               │               └ 'google/pix2struct-large'
+    │    │      │               └ <classmethod(<function ImageProcessingMixin.from_pretrained at 0x7f80587ece50>)>
+    │    │      └ <class 'transformers.models.pix2struct.image_processing_pix2struct.Pix2StructImageProcessor'>
+    │    └ <method 'append' of 'list' objects>
+    └ []
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/image_processing_utils.py", line 206, in from_pretrained
+    image_processor_dict, kwargs = cls.get_image_processor_dict(pretrained_model_name_or_path, **kwargs)
+                                   │   │                        │                                └ {'trust_remote_code': False, '_from_auto': True, 'cache_dir': None, 'force_download': False, 'local_files_only': False, 'revi...
+                                   │   │                        └ 'google/pix2struct-large'
+                                   │   └ <classmethod(<function ImageProcessingMixin.get_image_processor_dict at 0x7f80587ecf70>)>
+                                   └ <class 'transformers.models.pix2struct.image_processing_pix2struct.Pix2StructImageProcessor'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/image_processing_utils.py", line 335, in get_image_processor_dict
+    resolved_image_processor_file = cached_file(
+                                    └ <function cached_file at 0x7f8077b200d0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/hub.py", line 385, in cached_file
+    resolved_file = hf_hub_download(
+                    └ <function hf_hub_download at 0x7f8077cd2ef0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           │   │       └ {'subfolder': None, 'repo_type': None, 'revision': 'main', 'cache_dir': '/mnt/petrelfs/wangyizhou1/.cache/huggingface/hub', '...
+           │   └ ('google/pix2struct-large', 'preprocessor_config.json')
+           └ <function hf_hub_download at 0x7f8077cd2e60>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1010, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           └ <function _hf_hub_download_to_cache_dir at 0x7f8077cd2f80>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1073, in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+                                                                                          └ <function _get_metadata_or_catch_error at 0x7f8077cd32e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1546, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               └ <function get_hf_file_metadata at 0x7f8077cd3250>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           │   │       └ {'url': 'https://hf-mirror.com/google/pix2struct-large/resolve/main/preprocessor_config.json', 'proxies': None, 'timeout': 10...
+           │   └ ()
+           └ <function get_hf_file_metadata at 0x7f8077cd31c0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1463, in get_hf_file_metadata
+    r = _request_wrapper(
+        └ <function _request_wrapper at 0x7f8077cd2830>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 286, in _request_wrapper
+    response = _request_wrapper(
+               └ <function _request_wrapper at 0x7f8077cd2830>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 309, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               │                   │           │      └ {'headers': {'user-agent': 'unknown/None; hf_hub/0.34.4; python/3.10.0; torch/2.2.0; transformers/4.37.0; session_id/b2eeb197...
+               │                   │           └ 'https://hf-mirror.com/google/pix2struct-large/resolve/main/preprocessor_config.json'
+               │                   └ 'HEAD'
+               └ <function http_backoff at 0x7f808003ae60>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 310, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               │       │              │           │      └ {'headers': {'user-agent': 'unknown/None; hf_hub/0.34.4; python/3.10.0; torch/2.2.0; transformers/4.37.0; session_id/b2eeb197...
+               │       │              │           └ 'https://hf-mirror.com/google/pix2struct-large/resolve/main/preprocessor_config.json'
+               │       │              └ 'HEAD'
+               │       └ <function Session.request at 0x7f80817a1900>
+               └ <requests.sessions.Session object at 0x7f80527afdc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           │    │    │       └ {'timeout': 10, 'allow_redirects': False, 'proxies': OrderedDict([('http', 'http://wangyizhou1:Yi2IqywC9zsW6aMQmdq10eNbSW5wts...
+           │    │    └ <PreparedRequest [HEAD]>
+           │    └ <function Session.send at 0x7f80817a1d80>
+           └ <requests.sessions.Session object at 0x7f80527afdc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        │       │    │          └ {'timeout': 10, 'proxies': OrderedDict([('http', 'http://wangyizhou1:Yi2IqywC9zsW6aMQmdq10eNbSW5wtsPT7mKbVFmdADQCJPkhfohsc3sr...
+        │       │    └ <PreparedRequest [HEAD]>
+        │       └ <function UniqueRequestIdAdapter.send at 0x7f808003aa70>
+        └ <huggingface_hub.utils._http.UniqueRequestIdAdapter object at 0x7f8018177850>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+                        │         │       └ {'timeout': 10, 'proxies': OrderedDict([('http', 'http://wang2025-09-19 11:53:02.474 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1, 2]
+2025-09-19 11:53:02.475 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-19 11:53:43.468 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 11:53:43.469 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 11:53:43.469 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-19 11:53:43.470 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 11:53:43.470 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+24
+2025-09-19 11:53:43.466 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 11:53:43.467 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-19 11:53:43.467 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 11:53:43.468 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+eval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 11:53:43.338 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-19 11:53:43.338 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 11:53:43.339 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024

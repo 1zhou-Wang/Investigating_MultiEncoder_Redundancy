@@ -1,0 +1,37 @@
+2025-09-19 20:13:07.652 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:49 - Masking features from vision tower [1, 2, 3]
+2025-09-19 20:13:07.652 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 0, Loading vision tower: clip-448
+2025-09-19 20:13:10.439 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers2025-09-19 20:13:11.033 | INFO     | eagle.model.mul2025-09-19 20:13:11.280 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers2025-09-19 20:13:11.881 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 20:13:11.881 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 2, Loading vision tower: det-1024
+2025-09-19 20:13:11.881 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 20:13:11.881 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 20:13:11.881 | INFO     | eagle.model.multimodal2025-09-19 20:13:35.888 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: 'LlamaTokenizer' objec2025-09-19 20:13:35.903 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: 'LlamaTokenizer' object has no attribute 'to', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f552233b250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f552233a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f552233a050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-7B'
+            │             │             │                     └ 'Eagle-X4-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X4-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 40, in __init__
+    self.tokenizer.to(torch.bfloat16)
+    │    │            │     └ torch.bfloat16
+    │    │            └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │    └ LlamaTokenizer(name_or_path='../EAGLE/Eagle/checkpoints/finetune_eagle_x4_vicuna_7b', vocab_size=32000, model_max_length=2048...
+    └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f552232fe50>
+
+AttributeError: 'LlamaTokenizer' object has no attribute 'to'

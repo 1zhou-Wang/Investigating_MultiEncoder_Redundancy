@@ -1,0 +1,26 @@
+2025-08-22 11:19:55.328 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkp2025-08-22 11:19:552025-08-22 11:19:55.809 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 11:19:55.809 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 11:19:55.809 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-22 11:19:55.810 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 11:19:56.192 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading *2025-08-22 11:19:56.549 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-08-22 11:19:56.549 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 11:19:56.821 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-08-22 11:19:56.821 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Towe2025-08-22 11:20:52.925 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-08-22 11:36:28.036 | INFO     | __main__:main:384 - args.retry: None, args.judge: None
+2025-08-22 11:36:28.403 | ERROR    | __main__:main:290 - Dataset TextVQA is not valid, will be skipped. 
+2025-08-22 11:36:28.404 | ERROR    | __main__:main:290 - Dataset DocVQA is not valid, will be skipped. 
+ose': False, 'retry': 3}
+2025-08-22 11:36:28.397 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset OCRBench has finished! 
+2025-08-22 11:36:28.397 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 11:36:28.397 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 206,
+    "Scene Text-centric VQA": 170,
+    "Doc-oriented VQA": 107,
+    "Key Information Extraction": 114,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 597,
+    "Final Score Norm": 59.7
+}
+2025-08-22 11:36:28.402 | ERROR    | __main__:main:290 - Dataset TextVQA is not valid, will be skipped. 
+2025-08-22 11:36:28.404 | ERROR    | __main__:main:290 - Dataset DocVQA is not valid, will be skipped. 

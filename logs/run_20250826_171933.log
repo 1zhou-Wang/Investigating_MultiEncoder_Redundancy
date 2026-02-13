@@ -1,0 +1,26 @@
+2025-08-26 17:19:55.742 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ediction & temporary pickle files
+2025-08-26 17:19:55.742 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 17:19:55.743 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 17:19:56.248 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 17:20:00.629 | INFO     | __main__:main:469 - The evaluation of model deepseek_vl_1.3b x dataset MME has finished! 
+2025-08-26 17:20:00.630 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 17:20:00.632 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1293.44
+reasoning               225.357
+OCR                      80
+artwork                 126.5
+celebrity               116.471
+code_reasoning           40
+color                   125
+commonsense_reasoning    87.8571
+count                   113.333
+existence               190
+landmark                155.75
+numerical_calculation    47.5
+position                111.667
+posters                 114.966
+scene                   159.75
+text_translation         50
+---------------------  ---------

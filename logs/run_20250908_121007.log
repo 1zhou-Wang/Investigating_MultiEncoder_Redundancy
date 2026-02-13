@@ -1,0 +1,91 @@
+2025-09-08 12:10:07.740 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-09-08 12:10:08.910 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower []
+2025-09-08 12:10:08.911 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-08 12:10:11.523 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 12:10:12.510 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-08 12:10:15.617 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-09-08 12:16:24.842 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc823070b80>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc8230179a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fc823017910>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7fc82cced090>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc823075000>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Eagle.generate_inner at 0x7fc8232553f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7fc823075000>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 116, in generate_inner
+    breakpoint()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 116, in generate_inner
+    breakpoint()
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x555d5c0a2ab0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py', line 116, code genera...
+           │    └ <function Bdb.dispatch_line at 0x7fc900b2c040>
+           └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/bdb.py", line 114, in dispatch_line
+    self.user_line(frame)
+    │    │         └ <frame at 0x555d5c0a2ab0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py', line 116, code genera...
+    │    └ <function Pdb.user_line at 0x7fc9008017e0>
+    └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/pdb.py", line 262, in user_line
+    self.interaction(frame, None)
+    │    │           └ <frame at 0x555d5c0a2ab0, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py', line 116, code genera...
+    │    └ <function Pdb.interaction at 0x7fc900801b40>
+    └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/pdb.py", line 357, in interaction
+    self._cmdloop()
+    │    └ <function Pdb._cmdloop at 0x7fc900801a20>
+    └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/pdb.py", line 322, in _cmdloop
+    self.cmdloop()
+    │    └ <function Cmd.cmdloop at 0x7fc900acacb0>
+    └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/cmd.py", line 138, in cmdloop
+    stop = self.onecmd(line)
+           │    │      └ 'EOF'
+           │    └ <function Pdb.onecmd at 0x7fc900801d80>
+           └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/pdb.py", line 422, in onecmd
+    return cmd.Cmd.onecmd(self, line)
+           │   │   │      │     └ 'EOF'
+           │   │   │      └ <pdb.Pdb object at 0x7fc8205d7340>
+           │   │   └ <function Cmd.onecmd at 0x7fc900acb010>
+           │   └ <class 'cmd.Cmd'>
+           └ <module 'cmd' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/cmd.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/cmd.py", line 217, in onecmd
+    return func(arg)
+           │    └ ''
+           └ <bound method Pdb.do_EOF of <pdb.Pdb object at 0x7fc8205d7340>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/pdb.py", line 1132, in do_EOF
+    self.message('')
+    │    └ <function Pdb.message at 0x7fc900801ea0>
+    └ <pdb.Pdb object at 0x7fc8205d7340>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/pdb.py", line 457, in message
+    print(msg, file=self.stdout)
+          │         │    └ <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+          │         └ <pdb.Pdb object at 0x7fc8205d7340>
+          └ ''
+
+BrokenPipeError: [Errno 32] Broken pipe

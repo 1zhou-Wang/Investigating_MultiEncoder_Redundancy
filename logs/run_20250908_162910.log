@@ -1,0 +1,36 @@
+2025-09-08 16:29:16.143 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:50 - Masking features from vision tower [1, 2, 3, 4]
+2025-09-08 16:29:16.143 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - index: 0, Loading vision tower: clip-448
+2025-09-08 16:29:19.473 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - index: 1, Loading vision tower: convnext-1024
+2025-09-08 16:29:20.645 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:72 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-08 16:29:20.645 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - index: 2, Loading vision tower: sam-1024
+2025-09-08 16:29:20.645 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:72 - Skipping vision tower: sam-1024 with index: 2
+2025-09-08 16:29:20.645 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - index: 3, Loading vision tower: det-1024
+2025-09-08 16:29:20.646 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:72 - Skipping vision tower: det-1024 with index: 3
+2025-09-08 16:29:20.646 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:61 - index: 4, Loading vision tower: pix2struct-1024
+2025-09-08 16:29:20.646 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:72 - Skipping vision tower: pix2struct-1024 with index: 4
+2025-09-08 16:31:48.272 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+er: pix2struct-1024 with index: 4
+2025-09-08 16:31:48.272 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-08 16:31:48.272 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-08 16:31:52.652 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-08 16:31:57.075 | INFO     | __main__:main:469 - The evaluation of model Eagle-X5-7B x dataset MME has finished! 
+2025-09-08 16:31:57.075 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-08 16:31:57.077 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1119.06
+reasoning               304.643
+OCR                     152.5
+artwork                 113
+celebrity                58.5294
+code_reasoning           67.5
+color                    75
+commonsense_reasoning   102.143
+count                   116.667
+existence               140
+landmark                119
+numerical_calculation    77.5
+position                 58.3333
+posters                 118.027
+scene                   168
+text_translation         57.5
+---------------------  ---------

@@ -1,0 +1,119 @@
+2025-09-22 16:42:42.496 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [3]
+2025-09-22 16:42:42.497 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 16:43:18.584 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 16:43:19.604 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 16:43:22.922 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 18:07:21.202 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 18:08:03.968 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+etry: None, args.judge: qwen-plus
+2025-09-22 18:07:21.203 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-22 18:07:23.334 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-22 18:08:02.264 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus-Average x dataset MMBench_DEV_EN has finished! 
+2025-09-22 18:08:02.264 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-22 18:08:02.267 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.25601374570446733
+AR                                      0.3065326633165829
+CP                                      0.4155405405405405
+FP-C                                    0.1958041958041958
+FP-S                                    0.2354948805460751
+LR                                      0.06779661016949153
+RR                                      0.0782608695652174
+action_recognition                      0.35185185185185186
+attribute_comparison                    0.11363636363636363
+attribute_recognition                   0.36486486486486486
+celebrity_recognition                   0.1919191919191919
+function_reasoning                      0.24050632911392406
+future_prediction                       0.075
+identity_reasoning                      0.5333333333333333
+image_emotion                           0.42
+image_quality                           0.11320754716981132
+image_scene                             0.5192307692307693
+image_style                             0.5471698113207547
+image_topic                             0.3611111111111111
+nature_relation                         0.041666666666666664
+object_localization                     0.16049382716049382
+ocr                                     0.2564102564102564
+physical_property_reasoning             0.24
+physical_relation                       0.0
+social_relation                         0.16279069767441862
+spatial_relationship                    0.08888888888888889
+structuralized_imagetext_understanding  0.0641025641025641
+--------------------------------------  --------------------
+2025-09-22 18:08:03.968 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22 18:08:03.969 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-22 18:08:04.007 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-22 18:08:38.578 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus-Average x dataset ScienceQA_VAL has finished! 
+2025-09-22 18:08:38.579 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-22 18:08:38.582 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.5340963280877444
+Adaptations                          0.7083333333333334
+Adaptations and natural selection    0.5
+Age of Exploration                   0.0
+Ancient Egypt and Kush               0.0
+Ancient Mesopotamia                  1.0
+Animals                              1.0
+Astronomy                            0.21739130434782608
+Atoms and molecules                  0.7380952380952381
+Basic economic principles            0.109375
+Chemical reactions                   1.0
+Cities                               0.5
+Classification                       0.6904761904761905
+Classification and scientific names  0.8297872340425532
+Climate change                       1.0
+Colonial America                     0.7142857142857143
+Context clues                        0.6
+Descriptive details                  1.0
+Designing experiments                0.7258064516129032
+Domain-specific vocabulary           0.6
+Early 19th century American history  1.0
+Early Americas                       0.5
+Earth events                         1.0
+Ecological interactions              0.4
+Ecosystems                           0.6865671641791045
+Engineering practices                0.6792452830188679
+English colonies in North America    0.717948717948718
+Force and motion                     0.36
+Fossils                              0.6470588235294118
+Genes to traits                      0.19148936170212766
+Geography                            0.6619718309859155
+Government                           1.0
+Independent reading comprehension    1.0
+Informational texts: level 1         0.6
+Magnets                              0.16541353383458646
+Maps                                 0.6774193548387096
+Materials                            0.4224137931034483
+Medieval Asia                        0.0
+Natural resources and human impacts  1.0
+Oceania: geography                   0.425531914893617
+Oceans and continents                0.8
+Oceans and continents                0.5
+Particle motion and energy           0.38235294117647056
+Persuasive strategies                0.05555555555555555
+Physical Geography                   0.5581395348837209
+Plant reproduction                   0.4
+Plants                               1.0
+Plate tectonics                      0.75
+Read-alone texts                     1.0
+Rocks and minerals                   0.6585365853658537
+Rome and the Byzantine Empire        0.0
+Scientific names                     0.9523809523809523
+Solutions                            0.5373134328358209
+State capitals                       0.6069182389937107
+States                               1.0
+States of matter                     0.7631578947368421
+The American Revolution              0.6666666666666666
+The Americas: geography              0.43333333333333335
+The Antebellum period                0.3333333333333333
+The Civil War and Reconstruction     1.0
+The Silk Road                        1.0
+Thermal energy                       0.16666666666666666
+Velocity, acceleration, and forces   0.27450980392156865
+Visual elements                      0.3333333333333333
+Water cycle                          1.0
+Weather and climate                  0.34375
+World religions                      0.3333333333333333
+-----------------------------------  -------------------

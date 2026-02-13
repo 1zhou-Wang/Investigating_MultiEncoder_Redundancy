@@ -1,0 +1,99 @@
+2025-09-22 10:30:41.609 | ERROR    | __main__:main:494 - Model Eagle-X4-9B-Plus-Average x Dataset MMBench_DEV_EN combination failed: 'Eagle-X4-9B-Plus-Average', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f257c23f490>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f257c23e3b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f257c23e320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-9B-Plus-Average'
+            │             │             │                     └ 'Eagle-X4-9B-Plus-Average'
+            │             │             └ {}
+            │             └ 'Eagle-X4-9B-Plus-Average'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'Eagle-X4-9B-Plus-Average'
+2025-09-22 10:30:42.779 | ERROR    | __main__:main:494 - Model Eagle-X4-9B-Plus-Average x Dataset ScienceQA_VAL combination failed: 'Eagle-X4-9B-Plus-Average', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc08187f490>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc08187e3b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fc08187e320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-9B-Plus-Average'
+            │             │             │                     └ 'Eagle-X4-9B-Plus-Average'
+            │             │             └ {}
+            │             └ 'Eagle-X4-9B-Plus-Average'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'Eagle-X4-9B-Plus-Average'
+2025-09-22 10:30:49.202 | ERROR    | __main__:main:494 - Model Eagle-X4-9B-Plus-Average x Dataset TextVQA_VAL combination failed: 'Eagle-X4-9B-Plus-Average', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f3bd1663400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f3bd1662320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f3bd1662290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-9B-Plus-Average'
+            │             │             │                     └ 'Eagle-X4-9B-Plus-Average'
+            │             │             └ {}
+            │             └ 'Eagle-X4-9B-Plus-Average'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'Eagle-X4-9B-Plus-Average'
+2025-09-22 10:30:49.327 | ERROR    | __main__:main:494 - Model Eagle-X4-9B-Plus-Average x Dataset MMVP combination failed: 'Eagle-X4-9B-Plus-Average', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1bd2b9f400>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1bd2b9e320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f1bd2b9e290>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X4-9B-Plus-Average'
+            │             │             │                     └ 'Eagle-X4-9B-Plus-Average'
+            │             │             └ {}
+            │             └ 'Eagle-X4-9B-Plus-Average'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'Eagle-X4-9B-Plus-Average'
+meval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+KeyError: 'Eagle-X4-9B-Plus-Average'

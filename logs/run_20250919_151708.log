@@ -1,0 +1,238 @@
+2025-09-19 15:17:25.442 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-19 15:17:25.443 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-19 15:18:12.241 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 15:18:21.493 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-19 15:18:21.535 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 15:18:33.736 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: Cannot copy out of meta tensor; no data!, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f827d47f250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f827d47e0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f827d47e050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/3.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f8287f569e0>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f827d473c40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/3.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Eagle.generate_inner at 0x7f827d65b760>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f827d473c40>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f827d65b0a0>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f827d473c40>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │     │                   [-0.0113, -0.0113, -0.0113,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f827d65b010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f827d65ad40>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f827d65acb0>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 160, in encode_images
+    image_features = self.get_model().get_vision_tower()(images)
+                     │    │                              └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                                          [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f827d65aef0>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │    │                       [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           │    └ <function Module._call_impl at 0x7f82b658eef0>
+           └ MultiBackboneChannelConcatenationVisionTower(
+               (vision_towers): ModuleList(
+                 (0): HRCLIPVisionTower(
+                   (vision_tower)...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           └ <function MultiBackboneChannelConcatenationVisionTower.forward at 0x7f820328b400>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/hooks.py", line 165, in new_forward
+    output = old_forward(*args, **kwargs)
+             │            │       └ {}
+             │            └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+             │                        [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+             └ <bound method MultiBackboneChannelConcatenationVisionTower.forward of MultiBackboneChannelConcatenationVisionTower(
+                 (vision...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 222, in forward
+    feature = vision_tower(resized_x)
+              │            └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+              │                        [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+              └ ConvNextVisionTower(
+                  (vision_tower): ConvNeXt(
+                    (stem): Sequential(
+                      (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │    │                       [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           │    └ <function Module._call_impl at 0x7f82b658eef0>
+           └ ConvNextVisionTower(
+               (vision_tower): ConvNeXt(
+                 (stem): Sequential(
+                   (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+           │                         [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+           └ <function ConvNextVisionTower.forward at 0x7f82032ae0e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/hooks.py", line 165, in new_forward
+    output = old_forward(*args, **kwargs)
+             │            │       └ {}
+             │            └ (tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+             │                        [-0.0113, -0.0113, -0.0113,  ..., -0.0113,...
+             └ <bound method ConvNextVisionTower.forward of ConvNextVisionTower(
+                 (vision_tower): ConvNeXt(
+                   (stem): Sequential(
+                     (...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/convnext_encoder.py", line 99, in forward
+    image_features = self._forward_images(images)
+                     │    │               └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                     │    │                           [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                     │    └ <function ConvNextVisionTower._forward_images at 0x7f827d758d30>
+                     └ ConvNextVisionTower(
+                         (vision_tower): ConvNeXt(
+                           (stem): Sequential(
+                             (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/convnext_encoder.py", line 105, in _forward_images
+    image_forward_outs = self.forward_features(images.to(device=self.device, dtype=self.dtype))
+                         │    │                │      │         │    │             │    └ <property object at 0x7f827f3c1350>
+                         │    │                │      │         │    │             └ ConvNextVisionTower(
+                         │    │                │      │         │    │                 (vision_tower): ConvNeXt(
+                         │    │                │      │         │    │                   (stem): Sequential(
+                         │    │                │      │         │    │                     (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+                         │    │                │      │         │    └ <property object at 0x7f827f3c1710>
+                         │    │                │      │         └ ConvNextVisionTower(
+                         │    │                │      │             (vision_tower): ConvNeXt(
+                         │    │                │      │               (stem): Sequential(
+                         │    │                │      │                 (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+                         │    │                │      └ <method 'to' of 'torch._C.TensorBase' objects>
+                         │    │                └ tensor([[[[-0.0113, -0.0113, -0.0113,  ..., -0.0113, -0.0113, -0.0113],
+                         │    │                            [-0.0113, -0.0113, -0.0113,  ..., -0.0113, ...
+                         │    └ <function ConvNextVisionTower.forward_features at 0x7f827d758c10>
+                         └ ConvNextVisionTower(
+                             (vision_tower): ConvNeXt(
+                               (stem): Sequential(
+                                 (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/convnext_encoder.py", line 86, in forward_features
+    x = self.vision_tower.stem(x)
+        │                      └ tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16)
+        └ ConvNextVisionTower(
+            (vision_tower): ConvNeXt(
+              (stem): Sequential(
+                (0): Conv2d(3, 384, kernel_size=(4, 4), stride...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16),)
+           │    └ <function Module._call_impl at 0x7f82b658eef0>
+           └ Sequential(
+               (0): Conv2d(3, 384, kernel_size=(4, 4), stride=(4, 4))
+               (1): LayerNorm2d((384,), eps=1e-05, elementwise_affine...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16),)
+           └ <function Sequential.forward at 0x7f82032ae200>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/hooks.py", line 160, in new_forward
+    args, kwargs = module._hf_hook.pre_forward(module, *args, **kwargs)
+    │              │      │        │           │        │       └ {}
+    │              │      │        │           │        └ (tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16),)
+    │              │      │        │           └ Sequential(
+    │              │      │        │               (0): Conv2d(3, 384, kernel_size=(4, 4), stride=(4, 4))
+    │              │      │        │               (1): LayerNorm2d((384,), eps=1e-05, elementwise_affine...
+    │              │      │        └ <function AlignDevicesHook.pre_forward at 0x7f82873f24d0>
+    │              │      └ AlignDevicesHook(execution_device=0, offload=False, io_same_device=False, offload_buffers=False, place_submodules=False, skip...
+    │              └ Sequential(
+    │                  (0): Conv2d(3, 384, kernel_size=(4, 4), stride=(4, 4))
+    │                  (1): LayerNorm2d((384,), eps=1e-05, elementwise_affine...
+    └ (tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16),)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/hooks.py", line 290, in pre_forward
+    return send_to_device(args, self.execution_device), send_to_device(
+           │              │     │    │                  └ <function send_to_device at 0x7f82873ca440>
+           │              │     │    └ 0
+           │              │     └ AlignDevicesHook(execution_device=0, offload=False, io_same_device=False, offload_buffers=False, place_submodules=False, skip...
+           │              └ (tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16),)
+           └ <function send_to_device at 0x7f82873ca440>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/utils/operations.py", line 151, in send_to_device
+    return honor_type(
+           └ <function honor_type at 0x7f82873ca320>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/utils/operations.py", line 83, in honor_type
+    return type(obj)(generator)
+                │    └ <generator object send_to_device.<locals>.<genexpr> at 0x7f820328d690>
+                └ (tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16),)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/utils/operations.py", line 152, in <genexpr>
+    tensor, (send_to_device(t, device, non_blocking=non_blocking, skip_keys=skip_keys) for t in tensor)
+             │              │  │                    │                       │              └ tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16)
+             │              │  │                    │                       └ None
+             │              │  │                    └ False
+             │              │  └ 0
+             │              └ tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16)
+             └ <function send_to_device at 0x7f82873ca440>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/accelerate/utils/operations.py", line 167, in send_to_device
+    return tensor.to(device, non_blocking=non_blocking)
+           │      │  │                    └ False
+           │      │  └ 0
+           │      └ <method 'to' of 'torch._C.TensorBase' objects>
+           └ tensor(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16)
+
+NotImplementedError: Cannot copy out of meta tensor; no data!
+r(..., device='meta', size=(1, 3, 1024, 1024), dtype=torch.float16)
+
+NotImplementedError: Cannot copy out of meta tensor; no data!

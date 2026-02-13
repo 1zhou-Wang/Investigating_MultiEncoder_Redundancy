@@ -1,0 +1,343 @@
+2025-08-22 12:51:07.958 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset ScienceQA_TEST combination failed: Failed to download https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    │ │       │   │             │   │         │   │     └ {'Host': 'opencompass.openxlab.space', 'User-Agent': 'Python-urllib/3.10', 'Connection': 'close'}
+    │ │       │   │             │   │         │   └ <property object at 0x7f6a7c0ce660>
+    │ │       │   │             │   │         └ <urllib.request.Request object at 0x7f6a43749b40>
+    │ │       │   │             │   └ '/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+    │ │       │   │             └ <urllib.request.Request object at 0x7f6a43749b40>
+    │ │       │   └ <function Request.get_method at 0x7f6a7c0e08b0>
+    │ │       └ <urllib.request.Request object at 0x7f6a43749b40>
+    │ └ <function HTTPConnection.request at 0x7f6a7c0a7b50>
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1276, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    │    │             │       │    │     │        └ False
+    │    │             │       │    │     └ {'Host': 'opencompass.openxlab.space', 'User-Agent': 'Python-urllib/3.10', 'Connection': 'close'}
+    │    │             │       │    └ None
+    │    │             │       └ '/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+    │    │             └ 'GET'
+    │    └ <function HTTPConnection._send_request at 0x7f6a7c0a7be0>
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1322, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    │    │          │                    └ False
+    │    │          └ None
+    │    └ <function HTTPConnection.endheaders at 0x7f6a7c0a7ac0>
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1271, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    │    │            │                            └ False
+    │    │            └ None
+    │    └ <function HTTPConnection._send_output at 0x7f6a7c0a76d0>
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1031, in _send_output
+    self.send(msg)
+    │    │    └ b'GET /utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: opencompass.openxlab.spac...
+    │    └ <function HTTPConnection.send at 0x7f6a7c0a7520>
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 969, in send
+    self.connect()
+    │    └ <function HTTPSConnection.connect at 0x7f6a7c0a7d90>
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1441, in connect
+    super().connect()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 940, in connect
+    self.sock = self._create_connection(
+    │    │      │    └ <function create_connection at 0x7f6b2e2a9b40>
+    │    │      └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+    │    └ None
+    └ <http.client.HTTPSConnection object at 0x7f6a4374a680>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/socket.py", line 845, in create_connection
+    raise err
+          └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/socket.py", line 833, in create_connection
+    sock.connect(sa)
+    │    │       └ ('180.163.123.248', 443)
+    │    └ <method 'connect' of '_socket.socket' objects>
+    └ <socket.socket [closed] fd=-1, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6>
+
+TimeoutError: [Errno 110] Connection timed out
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 216, in download_file
+    urllib.request.urlretrieve(url, filename=filename, reporthook=t.update_to)
+    │      │       │           │             │                    │ └ <function download_file.<locals>.DownloadProgressBar.update_to at 0x7f6a43733eb0>
+    │      │       │           │             │                    └ <vlmeval.smp.file.download_file.<locals>.DownloadProgressBar object at 0x7f6a437494e0>
+    │      │       │           │             └ '/mnt/petrelfs/wangyizhou1/LMUData/ScienceQA_TEST.tsv'
+    │      │       │           └ 'https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+    │      │       └ <function urlretrieve at 0x7f6a7c0e01f0>
+    │      └ <module 'urllib.request' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py'>
+    └ <module 'urllib' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/__init__.py'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 241, in urlretrieve
+    with contextlib.closing(urlopen(url, data)) as fp:
+         │          │       │       │    └ None
+         │          │       │       └ 'https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+         │          │       └ <function urlopen at 0x7f6a7c21bbe0>
+         │          └ <class 'contextlib.closing'>
+         └ <module 'contextlib' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/contextlib.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           │      │    │    │     └ <object object at 0x7f6b359106a0>
+           │      │    │    └ None
+           │      │    └ 'https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+           │      └ <function OpenerDirector.open at 0x7f6a7c0e1090>
+           └ <urllib.request.OpenerDirector object at 0x7f6a43749bd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               │    │     │    └ None
+               │    │     └ <urllib.request.Request object at 0x7f6a43749b40>
+               │    └ <function OpenerDirector._open at 0x7f6a7c0e1120>
+               └ <urllib.request.OpenerDirector object at 0x7f6a43749bd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             │    │           │    │            │         └ 'https'
+             │    │           │    │            └ 'https'
+             │    │           │    └ {'unknown': [<urllib.request.UnknownHandler object at 0x7f6a43749c00>], 'http': [<urllib.request.HTTPHandler object at 0x7f6a...
+             │    │           └ <urllib.request.OpenerDirector object at 0x7f6a43749bd0>
+             │    └ <function OpenerDirector._call_chain at 0x7f6a7c0e1000>
+             └ <urllib.request.OpenerDirector object at 0x7f6a43749bd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             │     └ (<urllib.request.Request object at 0x7f6a43749b40>,)
+             └ <bound method HTTPSHandler.https_open of <urllib.request.HTTPSHandler object at 0x7f6a4374a500>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           │    │       │    │      │                └ <urllib.request.Request object at 0x7f6a43749b40>
+           │    │       │    │      └ <class 'http.client.HTTPSConnection'>
+           │    │       │    └ <module 'http.client' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py'>
+           │    │       └ <module 'http' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/__init__.py'>
+           │    └ <function AbstractHTTPHandler.do_open at 0x7f6a7c0e2a70>
+           └ <urllib.request.HTTPSHandler object at 0x7f6a4374a500>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+          └ <class 'urllib.error.URLError'>
+
+urllib.error.URLError: <urlopen error [Errno 110] Connection timed out>
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f6a43733d90>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 288, in main
+    dataset = build_dataset(dataset_name, **dataset_kwargs)
+              │             │               └ {}
+              │             └ 'ScienceQA_TEST'
+              └ <function build_dataset at 0x7f6a4e3883a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/__init__.py", line 239, in build_dataset
+    return cls(dataset=dataset_name, **kwargs)
+           │           │               └ {}
+           │           └ 'ScienceQA_TEST'
+           └ <class 'vlmeval.dataset.image_mcq.ImageMCQDataset'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 45, in __init__
+    data = self.load_data(dataset)
+           │    │         └ 'ScienceQA_TEST'
+           │    └ <function ImageBaseDataset.load_data at 0x7f6a66e875b0>
+           └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f6a43749c30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 146, in load_data
+    return self.prepare_tsv(url, file_md5)
+           │    │           │    └ 'e42e9e00f9c59a80d8a5db35bc32b71f'
+           │    │           └ 'https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+           │    └ <function ImageBaseDataset.prepare_tsv at 0x7f6a66e87370>
+           └ <vlmeval.dataset.image_mcq.ImageMCQDataset object at 0x7f6a43749c30>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 95, in prepare_tsv
+    download_file(url, data_path)
+    │             │    └ '/mnt/petrelfs/wangyizhou1/LMUData/ScienceQA_TEST.tsv'
+    │             └ 'https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv'
+    └ <function download_file at 0x7f6a6d225000>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 230, in download_file
+    raise Exception(f'Failed to download {url}')
+
+Exception: Failed to download https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv
+d to download {url}')
+
+Exception: Failed to download https://opencompass.openxlab.space/utils/benchmarks/ScienceQA/ScienceQA_TEST.tsv
+2025-08-22 12:51:07.958 | ERROR    | __main__:main:494 - Model cambrian_13b x Dataset MMMU_TEST combination failed: Failed to download https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    │ │       │   │             │   │         │   │     └ {'Host': 'opencompass.openxlab.space', 'User-Agent': 'Python-urllib/3.10', 'Connection': 'close'}
+    │ │       │   │             │   │         │   └ <property object at 0x7f1630e2e8e0>
+    │ │       │   │             │   │         └ <urllib.request.Request object at 0x7f15f848ea70>
+    │ │       │   │             │   └ '/utils/VLMEval/MMMU_TEST.tsv'
+    │ │       │   │             └ <urllib.request.Request object at 0x7f15f848ea70>
+    │ │       │   └ <function Request.get_method at 0x7f1630e408b0>
+    │ │       └ <urllib.request.Request object at 0x7f15f848ea70>
+    │ └ <function HTTPConnection.request at 0x7f1630e07b50>
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1276, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    │    │             │       │    │     │        └ False
+    │    │             │       │    │     └ {'Host': 'opencompass.openxlab.space', 'User-Agent': 'Python-urllib/3.10', 'Connection': 'close'}
+    │    │             │       │    └ None
+    │    │             │       └ '/utils/VLMEval/MMMU_TEST.tsv'
+    │    │             └ 'GET'
+    │    └ <function HTTPConnection._send_request at 0x7f1630e07be0>
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1322, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    │    │          │                    └ False
+    │    │          └ None
+    │    └ <function HTTPConnection.endheaders at 0x7f1630e07ac0>
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1271, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    │    │            │                            └ False
+    │    │            └ None
+    │    └ <function HTTPConnection._send_output at 0x7f1630e076d0>
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1031, in _send_output
+    self.send(msg)
+    │    │    └ b'GET /utils/VLMEval/MMMU_TEST.tsv HTTP/1.1\r\nAccept-Encoding: identity\r\nHost: opencompass.openxlab.space\r\nUser-Agent: P...
+    │    └ <function HTTPConnection.send at 0x7f1630e07520>
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 969, in send
+    self.connect()
+    │    └ <function HTTPSConnection.connect at 0x7f1630e07d90>
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 1441, in connect
+    super().connect()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py", line 940, in connect
+    self.sock = self._create_connection(
+    │    │      │    └ <function create_connection at 0x7f16e3009b40>
+    │    │      └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+    │    └ None
+    └ <http.client.HTTPSConnection object at 0x7f15f848ebc0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/socket.py", line 845, in create_connection
+    raise err
+          └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/socket.py", line 833, in create_connection
+    sock.connect(sa)
+    │    │       └ ('180.163.123.248', 443)
+    │    └ <method 'connect' of '_socket.socket' objects>
+    └ <socket.socket [closed] fd=-1, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6>
+
+TimeoutError: [Errno 110] Connection timed out
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 216, in download_file
+    urllib.request.urlretrieve(url, filename=filename, reporthook=t.update_to)
+    │      │       │           │             │                    │ └ <function download_file.<locals>.DownloadProgressBar.update_to at 0x7f15f849e440>
+    │      │       │           │             │                    └ <vlmeval.smp.file.download_file.<locals>.DownloadProgressBar object at 0x7f15f848e860>
+    │      │       │           │             └ '/mnt/petrelfs/wangyizhou1/LMUData/MMMU_TEST.tsv'
+    │      │       │           └ 'https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv'
+    │      │       └ <function urlretrieve at 0x7f1630e401f0>
+    │      └ <module 'urllib.request' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py'>
+    └ <module 'urllib' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/__init__.py'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 241, in urlretrieve
+    with contextlib.closing(urlopen(url, data)) as fp:
+         │          │       │       │    └ None
+         │          │       │       └ 'https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv'
+         │          │       └ <function urlopen at 0x7f1630f7bbe0>
+         │          └ <class 'contextlib.closing'>
+         └ <module 'contextlib' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/contextlib.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           │      │    │    │     └ <object object at 0x7f16ea6706a0>
+           │      │    │    └ None
+           │      │    └ 'https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv'
+           │      └ <function OpenerDirector.open at 0x7f1630e41090>
+           └ <urllib.request.OpenerDirector object at 0x7f15f848de40>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               │    │     │    └ None
+               │    │     └ <urllib.request.Request object at 0x7f15f848ea70>
+               │    └ <function OpenerDirector._open at 0x7f1630e41120>
+               └ <urllib.request.OpenerDirector object at 0x7f15f848de40>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             │    │           │    │            │         └ 'https'
+             │    │           │    │            └ 'https'
+             │    │           │    └ {'unknown': [<urllib.request.UnknownHandler object at 0x7f15f848dd80>], 'http': [<urllib.request.HTTPHandler object at 0x7f15...
+             │    │           └ <urllib.request.OpenerDirector object at 0x7f15f848de40>
+             │    └ <function OpenerDirector._call_chain at 0x7f1630e41000>
+             └ <urllib.request.OpenerDirector object at 0x7f15f848de40>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             │     └ (<urllib.request.Request object at 0x7f15f848ea70>,)
+             └ <bound method HTTPSHandler.https_open of <urllib.request.HTTPSHandler object at 0x7f15f848e620>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           │    │       │    │      │                └ <urllib.request.Request object at 0x7f15f848ea70>
+           │    │       │    │      └ <class 'http.client.HTTPSConnection'>
+           │    │       │    └ <module 'http.client' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/client.py'>
+           │    │       └ <module 'http' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/http/__init__.py'>
+           │    └ <function AbstractHTTPHandler.do_open at 0x7f1630e42a70>
+           └ <urllib.request.HTTPSHandler object at 0x7f15f848e620>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+          └ <class 'urllib.error.URLError'>
+
+urllib.error.URLError: <urlopen error [Errno 110] Connection timed out>
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f15f8477d90>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 285, in main
+    dataset = build_dataset(dataset_name, **dataset_kwargs)
+              │             │               └ {}
+              │             └ 'MMMU_TEST'
+              └ <function build_dataset at 0x7f16030943a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/__init__.py", line 239, in build_dataset
+    return cls(dataset=dataset_name, **kwargs)
+           │           │               └ {}
+           │           └ 'MMMU_TEST'
+           └ <class 'vlmeval.dataset.image_mcq.MMMUDataset'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 45, in __init__
+    data = self.load_data(dataset)
+           │    │         └ 'MMMU_TEST'
+           │    └ <function ImageBaseDataset.load_data at 0x7f161b9f75b0>
+           └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f15f848dc60>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 146, in load_data
+    return self.prepare_tsv(url, file_md5)
+           │    │           │    └ 'c19875d11a2d348d07e5eb4bdf33166d'
+           │    │           └ 'https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv'
+           │    └ <function ImageBaseDataset.prepare_tsv at 0x7f161b9f7370>
+           └ <vlmeval.dataset.image_mcq.MMMUDataset object at 0x7f15f848dc60>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/dataset/image_base.py", line 95, in prepare_tsv
+    download_file(url, data_path)
+    │             │    └ '/mnt/petrelfs/wangyizhou1/LMUData/MMMU_TEST.tsv'
+    │             └ 'https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv'
+    └ <function download_file at 0x7f161d16d000>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 230, in download_file
+    raise Exception(f'Failed to download {url}')
+
+Exception: Failed to download https://opencompass.openxlab.space/utils/VLMEval/MMMU_TEST.tsv

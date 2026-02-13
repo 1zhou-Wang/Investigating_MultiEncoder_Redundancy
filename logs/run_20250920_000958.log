@@ -1,0 +1,34 @@
+2025-09-20 00:10:06.371 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+ion failed: Ran out of input, skip2025-09-20 00:10:06.362 | ERROR    | __main__:main:494 - Model Eagle-X2-7B x Dataset MME combination failed: Ran out of input, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc0323432e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc032342170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 7
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/{}8_MME.pkl'
+    │        │      └ <function load at 0x7fc05ae4b640>
+    │        └ <method 'update' of 'dict' objects>
+    └ {0: 'Yes', 8: 'Yes', 16: 'Yes', 24: 'Yes', 32: 'Yes', 40: 'Yes', 48: 'No', 56: 'Yes', 64: 'No', 72: 'No', 80: 'No', 88: 'Yes'...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/Eagle-X2-7B/T20250920_Gbd4aa605/78_MME.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc0323dc040>, 'json': <function load.<locals>.load_json at 0x7fc0323dc0d0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outp2025-09-20 00:10:07.141 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower []
+2025-09-20 00:10:07.142 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-20 00:10:07.142 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-20 00:10:09.696 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: det-1024
+2025-09-20 00:10:09.723 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: pix2struct-1024

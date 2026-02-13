@@ -1,0 +1,67 @@
+2025-08-27 06:17:22.809 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [3]
+2025-08-27 06:17:22.810 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-08-27 06:17:25.844 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-08-27 06:17:26.754 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-08-27 06:17:30.575 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_v2025-08-27 06:17:30.576 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-08-27 06:17:30.576 | INFO     | vlmeval.vlm.eagle.model.mul2025-08-27 07:01:24.375 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 08:50:37.708 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+etry: None, args.judge: qwen-plus
+2025-08-27 07:01:24.375 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 07:01:25.445 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 07:26:34.739 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MME has finished! 
+2025-08-27 07:26:34.739 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 07:26:34.742 | INFO     | __main__:main:476 - 
+---------------------  --------
+perception             251.303
+reasoning              143.571
+OCR                     12.5
+artwork                 54.5
+celebrity               20
+code_reasoning          32.5
+color                   25
+commonsense_reasoning   28.5714
+count                   23.3333
+existence               26.6667
+landmark                 9.75
+numerical_calculation   30
+position                13.3333
+posters                 23.4694
+scene                   42.75
+text_translation        52.5
+---------------------  --------
+2025-08-27 08:50:37.708 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 08:50:37.708 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-27 08:50:38.941 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-27 08:54:49.862 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MMBench_DEV_EN has finished! 
+2025-08-27 08:54:49.862 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-27 08:54:49.864 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.10223367697594501
+AR                                      0.11557788944723618
+CP                                      0.16554054054054054
+FP-C                                    0.08391608391608392
+FP-S                                    0.08873720136518772
+LR                                      0.06779661016949153
+RR                                      0.008695652173913044
+action_recognition                      0.07407407407407407
+attribute_comparison                    0.09090909090909091
+attribute_recognition                   0.17567567567567569
+celebrity_recognition                   0.050505050505050504
+function_reasoning                      0.10126582278481013
+future_prediction                       0.025
+identity_reasoning                      0.06666666666666667
+image_emotion                           0.1
+image_quality                           0.2641509433962264
+image_scene                             0.11538461538461539
+image_style                             0.24528301886792453
+image_topic                             0.1388888888888889
+nature_relation                         0.020833333333333332
+object_localization                     0.06172839506172839
+ocr                                     0.07692307692307693
+physical_property_reasoning             0.16
+physical_relation                       0.0
+social_relation                         0.0
+spatial_relationship                    0.08888888888888889
+structuralized_imagetext_understanding  0.08974358974358974
+--------------------------------------  --------------------

@@ -1,0 +1,113 @@
+2025-09-19 20:09:54.322 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:49 - Masking features from vision tower [1, 2, 3]
+2025-09-19 20:09:54.322 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 0, Loading vision tower: clip-448
+2025-09-19 20:09:57.553 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers2025-09-19 20:10:13.659 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 20:10:14.540 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 20:10:14.540 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 2, Loading vision tower: det-1024
+2025-09-19 20:10:14.540 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:70 - Skipping vision tower: det-1024 with index: 2
+2025-09-19 20:10:14.541 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 20:10:14.541 | INFO     | eagle.model.multimodal2025-09-19 20:13:45.837 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f9e3ced3250>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f9e3ced20e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f9e3ced2050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/151.jpg'}, {'type': 'text', 'value': 'Is this artwo...
+               │     └ <function BaseModel.generate at 0x7f9e47b7e9e0>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f9e3cec7cd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/151.jpg'}, {'type': 'text', 'value': 'Is this artwo...
+           │    └ <function Eagle.generate_inner at 0x7f9e3d0af760>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f9e3cec7cd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f9e3c12d7e0>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f9e3cec7cd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 98, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f9e3c12d7e0>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f9e3cec7cd0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x559d68d03190, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py', line 98, code generat...
+           │    └ <function Bdb.dispatch_line at 0x7f9e76034940>
+           └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/bdb.py", line 114, in dispatch_line
+    self.user_line(frame)
+    │    │         └ <frame at 0x559d68d03190, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py', line 98, code generat...
+    │    └ <function Pdb.user_line at 0x7f9e75d0e200>
+    └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 262, in user_line
+    self.interaction(frame, None)
+    │    │           └ <frame at 0x559d68d03190, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py', line 98, code generat...
+    │    └ <function Pdb.interaction at 0x7f9e75d0e560>
+    └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 357, in interaction
+    self._cmdloop()
+    │    └ <function Pdb._cmdloop at 0x7f9e75d0e440>
+    └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 322, in _cmdloop
+    self.cmdloop()
+    │    └ <function Cmd.cmdloop at 0x7f9e75fd35b0>
+    └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py", line 138, in cmdloop
+    stop = self.onecmd(line)
+           │    │      └ 'EOF'
+           │    └ <function Pdb.onecmd at 0x7f9e75d0e7a0>
+           └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 422, in onecmd
+    return cmd.Cmd.onecmd(self, line)
+           │   │   │      │     └ 'EOF'
+           │   │   │      └ <pdb.Pdb object at 0x7f9e3cf91300>
+           │   │   └ <function Cmd.onecmd at 0x7f9e75fd3910>
+           │   └ <class 'cmd.Cmd'>
+           └ <module 'cmd' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/cmd.py", line 217, in onecmd
+    return func(arg)
+           │    └ ''
+           └ <bound method Pdb.do_EOF of <pdb.Pdb object at 0x7f9e3cf91300>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 1132, in do_EOF
+    self.message('')
+    │    └ <function Pdb.message at 0x7f9e75d0e8c0>
+    └ <pdb.Pdb object at 0x7f9e3cf91300>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pdb.py", line 457, in message
+    print(msg, file=self.stdout)
+          │         │    └ <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+          │         └ <pdb.Pdb object at 0x7f9e3cf91300>
+          └ ''
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('\n',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7f9e3dadc040>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ '\n'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7f9f2eebd080>
+
+BrokenPipeError: [Errno 32] Broken pipe

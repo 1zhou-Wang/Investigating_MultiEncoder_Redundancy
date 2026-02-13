@@ -1,0 +1,28 @@
+2025-09-19 13:20:12.428 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-09-19 13:20:12.993 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle-X5-7B/T20250908_Gbd4aa605/Eagle-X5-7B_MME_auxmatch.xlsx.
+2025-09-19 13:20:12.999 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle-X5-7B/T20250908_Gbd4aa605/Eagle-X5-7B_MME_score.csv.
+2025-09-19 13:20:13.003 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle-X5-7B/T20250908_Gbd4aa605/Eagle-X5-7B_MME_tmp.pkl.
+2025-09-19 13:20:13.007 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle-X5-7B/T20250908_Gbd4aa605/Eagle-X5-7B_MME.xlsx.
+2025-09-19 13:20:13.721 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-19 13:20:13.721 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-19 13:20:14.420 | INFO     | __main__:main:469 - The evaluation of model Eagle-X5-7B x dataset MME has finished! 
+2025-09-19 13:20:14.420 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-19 13:20:14.422 | INFO     | __main__:main:476 - 
+---------------------  --------
+perception             637.891
+reasoning              223.929
+OCR                     65
+artwork                 57.25
+celebrity               41.1765
+code_reasoning          50
+color                   56.6667
+commonsense_reasoning   66.4286
+count                   78.3333
+existence               73.3333
+landmark                66
+numerical_calculation   50
+position                51.6667
+posters                 85.7143
+scene                   62.75
+text_translation        57.5
+---------------------  --------

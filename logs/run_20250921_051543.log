@@ -1,0 +1,9 @@
+2025-09-21 05:15:49.705 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [2, 3]
+2025-09-21 05:15:49.707 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-21 05:15:53.046 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-21 05:15:54.066 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-21 05:15:57.952 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-21 05:26:00.303 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-21 05:33:33.964 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-21 05:43:02.668 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-21 05:43:47.762 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus

@@ -1,0 +1,47 @@
+2025-09-22 15:14:39.129 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-09-22 15:14:39.131 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-09-22 15:14:42.965 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22 15:14:43.959 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2struct-1024
+2025-09-22 15:14:48.222 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 15:16:13.101 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus-Average x Dataset MMBench_DEV_EN combination failed: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/58_MMBench_DEV_EN.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f1c02cc7490>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f1c02cc63b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f1c02cc6320>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 156, in infer_data
+    dump(res, out_file)
+    │    │    └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/58_MMBench_DEV_EN.pkl'
+    │    └ {258: "The question that Carson's experiment can best answer is B. Do muffins made with white flour have larger volumes than ...
+    └ <function dump at 0x7f1c3059b640>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 159, in dump
+    return handlers[suffix](data, f, **kwargs)
+           │        │       │     │    └ {}
+           │        │       │     └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/58_MMBench_DEV_EN.pkl'
+           │        │       └ {258: "The question that Carson's experiment can best answer is B. Do muffins made with white flour have larger volumes than ...
+           │        └ 'pkl'
+           └ {'pkl': <function dump.<locals>.dump_pkl at 0x7f1bc8366b00>, 'json': <function dump.<locals>.dump_json at 0x7f1bc8367010>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 138, in dump_pkl
+    pickle.dump(data, open(pth, 'wb'))
+    │      │    │          └ 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/58_MMBench_DEV_EN.pkl'
+    │      │    └ {258: "The question that Carson's experiment can best answer is B. Do muffins made with white flour have larger volumes than ...
+    │      └ <built-in function dump>
+    └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/Eagle-X4-8B-Plus-Average/T20250922_Gbd4aa605/58_MMBench_DEV_EN.pkl'
+2025-09-22025-09-22 15:16:22.509 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0, 1, 2]
+2025-09-22 15:16:22.511 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: 2025-09-22 15:16:25.565 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-09-22025-09-22 15:16:26.551 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: pix2str2025-09-22 15:16:30.242 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-09-22 15:23:16.076 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-22025-09-22 16:41:38.289 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus

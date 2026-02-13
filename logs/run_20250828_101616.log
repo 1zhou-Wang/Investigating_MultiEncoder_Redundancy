@@ -1,0 +1,680 @@
+2025-08-28 10:16:22.249 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [0, 1, 3]
+2025-08-28 10:16:22.250 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-08-28 10:16:22.250 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: clip-448 with index: 0
+2025-08-28 10:16:22.250 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-08-28 10:16:22.250 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-08-28 10:16:22.250 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-08-28 10:16:28.009 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-08-28 10:16:28.009 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 3
+2025-08-28 10:26:01.057 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 11:22:16.713 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 12:19:31.898 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:42:27.117 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:50:24.780 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:59:58.471 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:06:12.659 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:22:34.014 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:39:39.287 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:43:36.317 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:02:27.718 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:24:10.408 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:25:20.519 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:29:11.563 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:37:05.454 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:45:21.831 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+1) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201090%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+2025-08-28 10:34:55.749 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 10:34:55.749 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201090%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+Log: None
+2025-08-28 10:34:55.761 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201094%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+2025-08-28 10:34:55.761 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 10:34:55.761 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201094%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+Log: None
+2025-08-28 10:34:55.938 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201043%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+2025-08-28 10:34:55.938 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 10:34:55.939 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201043%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+Log: None
+2025-08-28 10:34:55.946 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201112%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+2025-08-28 10:34:55.947 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-08-28 10:34:55.947 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta type="copyright" content="Copyright (C) 1996-2021 The Squid Software Foundation and contributors">
+<meta http-equiv="Content-Type" CONTENT="text/html; charset=utf-8">
+<title>ERROR: The requested URL could not be retrieved</title>
+<style type="text/css"><!-- 
+ 
+
+body
+:lang(fa) { direction: rtl; font-size: 100%; font-family: Tahoma, Roya, sans-serif; float: right; }
+:lang(he) { direction: rtl; }
+ --></style>
+</head><body id=ERR_CONNECT_FAIL>
+<div id="titles">
+<h1>ERROR</h1>
+<h2>The requested URL could not be retrieved</h2>
+</div>
+<hr>
+
+<div id="content">
+<p>The following error was encountered while trying to retrieve the URL: <a href="http://35.220.164.252:3888/v1/chat/completions">http://35.220.164.252:3888/v1/chat/completions</a></p>
+
+<blockquote id="error">
+<p><b>Connection to 35.220.164.252 failed.</b></p>
+</blockquote>
+
+<p id="sysmsg">The system returned: <i>(111) Connection refused</i></p>
+
+<p>The remote host or network may be down. Please try the request again.</p>
+
+<p>Your cache administrator is <a href="mailto:webmaster?subject=CacheErrorInfo%20-%20ERR_CONNECT_FAIL&amp;body=CacheHost%3A%20cluster-squid-02%0D%0AErrPage%3A%20ERR_CONNECT_FAIL%0D%0AErr%3A%20(111)%20Connection%20refused%0D%0ATimeStamp%3A%20Thu,%2028%20Aug%202025%2002%3A34%3A55%20GMT%0D%0A%0D%0AClientIP%3A%2010.140.37.100%0D%0AServerIP%3A%2035.220.164.252%0D%0A%0D%0AHTTP%20Request%3A%0D%0APOST%20%2Fv1%2Fchat%2Fcompletions%20HTTP%2F1.1%0AHost%3A%2035.220.164.252%3A3888%0D%0AProxy-Authorization%3A%20Basic%20d2FuZ3lpemhvdTE6WWkySXF5d0M5enNXNmFNUW1kcTEwZU5iU1c1d3RzUFQ3bUtiVkZtZEFEUUNKUGtoZm9oc2Mzc3JXTlcw%0D%0AAccept-Encoding%3A%20gzip,%20deflate,%20br%0D%0AConnection%3A%20keep-alive%0D%0AAccept%3A%20application%2Fjson%0D%0AContent-Type%3A%20application%2Fjson%0D%0AUser-Agent%3A%20OpenAI%2FPython%201.99.9%0D%0AX-Stainless-Lang%3A%20python%0D%0AX-Stainless-Package-Version%3A%201.99.9%0D%0AX-Stainless-OS%3A%20Linux%0D%0AX-Stainless-Arch%3A%20x64%0D%0AX-Stainless-Runtime%3A%20CPython%0D%0AX-Stainless-Runtime-Version%3A%203.10.0%0D%0AAuthorization%3A%20Bearer%20sk-4wFKcAJIfk8EdvNBNH0KsayZyQeurTOF0qF4OaEoIG3VAkdR%0D%0AX-Stainless-Async%3A%20false%0D%0Ax-stainless-retry-count%3A%202%0D%0Ax-stainless-read-timeout%3A%20600%0D%0ACookie%3A%20acw_tc%3D2454fc25-3457-9c3b-b14d-fb8a30d4d2960d597918fe0b65b2616c5a09c846b2d8%0D%0AContent-Length%3A%201112%0D%0A%0D%0A%0D%0A">webmaster</a>.</p>
+
+<br>
+</div>
+
+<hr>
+<div id="footer">
+<p>Generated Thu, 28 Aug 2025 02:34:55 GMT by cluster-squid-02 (squid)</p>
+<!-- ERR_CONNECT_FAIL -->
+</div>
+</body></html>
+Log: None
+2025-08-28 11:05:59.227 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MME has finished! 
+2025-08-28 11:05:59.228 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 11:05:59.230 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             95.1647
+reasoning               5
+OCR                     0
+artwork                10
+celebrity               0.882353
+code_reasoning          0
+color                  21.6667
+commonsense_reasoning   5
+count                  13.3333
+existence              15
+landmark               13.5
+numerical_calculation   0
+position                0
+posters                 5.78231
+scene                  15
+text_translation        0
+---------------------  ---------
+2025-08-28 11:22:16.713 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 11:22:16.713 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 11:22:17.848 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 11:25:45.233 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MMBench_DEV_EN has finished! 
+2025-08-28 11:25:45.233 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 11:25:45.234 | INFO     | __main__:main:476 - 
+--------------------------------------  --------------------
+split                                   dev
+Overall                                 0.048109965635738834
+AR                                      0.10552763819095477
+CP                                      0.033783783783783786
+FP-C                                    0.02097902097902098
+FP-S                                    0.05460750853242321
+LR                                      0.05084745762711865
+RR                                      0.0
+action_recognition                      0.018518518518518517
+attribute_comparison                    0.022727272727272728
+attribute_recognition                   0.06756756756756757
+celebrity_recognition                   0.020202020202020204
+function_reasoning                      0.0759493670886076
+future_prediction                       0.025
+identity_reasoning                      0.022222222222222223
+image_emotion                           0.0
+image_quality                           0.05660377358490566
+image_scene                             0.028846153846153848
+image_style                             0.03773584905660377
+image_topic                             0.05555555555555555
+nature_relation                         0.0
+object_localization                     0.037037037037037035
+ocr                                     0.15384615384615385
+physical_property_reasoning             0.18666666666666668
+physical_relation                       0.0
+social_relation                         0.0
+spatial_relationship                    0.022222222222222223
+structuralized_imagetext_understanding  0.0641025641025641
+--------------------------------------  --------------------
+2025-08-28 12:19:31.898 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 12:19:31.898 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 12:19:31.917 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 12:55:16.874 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset SEEDBench_IMG has finished! 
+2025-08-28 12:55:16.874 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 12:55:16.875 | INFO     | __main__:main:476 - 
+--------------------  -------------------
+split                 none
+Overall               0.17790893760539628
+Instance Attributes   0.1907937190793719
+Instance Identity     0.2058984161660295
+Instance Interaction  0.25773195876288657
+Instance Location     0.14826175869120656
+Instances Counting    0.11197384552513281
+Scene Understanding   0.19917669411019634
+Spatial Relation      0.1643835616438356
+Text Understanding    0.14285714285714285
+Visual Reasoning      0.22658610271903323
+--------------------  -------------------
+2025-08-28 13:42:27.117 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:42:27.118 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:42:31.594 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset GQA_TestDev_Balanced has finished! 
+2025-08-28 13:42:31.595 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 13:42:31.595 | INFO     | __main__:main:476 - 
+-------  -
+Overall  0
+choose   0
+compare  0
+logical  0
+query    0
+verify   0
+-------  -
+2025-08-28 13:50:24.780 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:50:24.780 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:50:24.799 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 13:55:56.535 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset ScienceQA_VAL has finished! 
+2025-08-28 13:55:56.535 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 13:55:56.538 | INFO     | __main__:main:476 - 
+-----------------------------------  --------------------
+split                                val
+Overall                              0.3710061993323796
+Adaptations                          0.6354166666666666
+Adaptations and natural selection    0.0
+Age of Exploration                   1.0
+Ancient Egypt and Kush               0.0
+Ancient Mesopotamia                  1.0
+Animals                              0.3333333333333333
+Astronomy                            0.5869565217391305
+Atoms and molecules                  0.4523809523809524
+Basic economic principles            0.234375
+Chemical reactions                   0.0
+Cities                               0.125
+Classification                       0.5476190476190477
+Classification and scientific names  0.7021276595744681
+Climate change                       0.0
+Colonial America                     0.047619047619047616
+Context clues                        0.2
+Descriptive details                  0.6666666666666666
+Designing experiments                0.3870967741935484
+Domain-specific vocabulary           0.4
+Early 19th century American history  0.0
+Early Americas                       0.5
+Earth events                         0.25
+Ecological interactions              0.12
+Ecosystems                           0.26865671641791045
+Engineering practices                0.2641509433962264
+English colonies in North America    0.0
+Force and motion                     0.48
+Fossils                              0.11764705882352941
+Genes to traits                      0.1702127659574468
+Geography                            0.1267605633802817
+Government                           1.0
+Independent reading comprehension    0.0
+Informational texts: level 1         0.2
+Magnets                              0.17293233082706766
+Maps                                 0.20967741935483872
+Materials                            0.1724137931034483
+Medieval Asia                        0.0
+Natural resources and human impacts  0.5
+Oceania: geography                   0.02127659574468085
+Oceans and continents                0.0
+Oceans and continents                0.0
+Particle motion and energy           0.25
+Persuasive strategies                0.3333333333333333
+Physical Geography                   0.16279069767441862
+Plant reproduction                   0.3
+Plants                               0.4
+Plate tectonics                      0.25
+Read-alone texts                     0.0
+Rocks and minerals                   0.34146341463414637
+Rome and the Byzantine Empire        0.5
+Scientific names                     0.7142857142857143
+Solutions                            0.3283582089552239
+State capitals                       0.7955974842767296
+States                               0.0
+States of matter                     0.47368421052631576
+The American Revolution              0.6666666666666666
+The Americas: geography              0.06666666666666667
+The Antebellum period                0.3333333333333333
+The Civil War and Reconstruction     0.0
+The Silk Road                        1.0
+Thermal energy                       0.2222222222222222
+Velocity, acceleration, and forces   0.0392156862745098
+Visual elements                      0.4444444444444444
+Water cycle                          0.0
+Weather and climate                  0.328125
+World religions                      0.0
+-----------------------------------  --------------------
+2025-08-28 13:59:58.471 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 13:59:58.472 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 13:59:58.495 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 14:02:27.847 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MMMU_DEV_VAL has finished! 
+2025-08-28 14:02:27.847 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:02:27.849 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  ----
+split                                validation           dev
+Overall                              0.21888888888888888  0.22
+Accounting                           0.3                  0.2
+Agriculture                          0.0                  0.4
+Architecture_and_Engineering         0.23333333333333334  0.2
+Art                                  0.2                  0.0
+Art_Theory                           0.2                  0.2
+Basic_Medical_Science                0.16666666666666666  0.0
+Biology                              0.2                  0.2
+Chemistry                            0.16666666666666666  0.2
+Clinical_Medicine                    0.1                  0.0
+Computer_Science                     0.16666666666666666  0.4
+Design                               0.23333333333333334  0.4
+Diagnostics_and_Laboratory_Medicine  0.16666666666666666  0.2
+Economics                            0.26666666666666666  0.6
+Electronics                          0.4                  0.2
+Energy_and_Power                     0.23333333333333334  0.2
+Finance                              0.2                  0.2
+Geography                            0.3                  0.0
+History                              0.16666666666666666  0.4
+Literature                           0.43333333333333335  0.4
+Manage                               0.2                  0.2
+Marketing                            0.26666666666666666  0.4
+Materials                            0.16666666666666666  0.0
+Math                                 0.23333333333333334  0.4
+Mechanical_Engineering               0.16666666666666666  0.0
+Music                                0.3333333333333333   0.0
+Pharmacy                             0.23333333333333334  0.4
+Physics                              0.2                  0.2
+Psychology                           0.3                  0.4
+Public_Health                        0.26666666666666666  0.0
+Sociology                            0.06666666666666667  0.2
+Art & Design                         0.24166666666666667  0.15
+Business                             0.24666666666666667  0.32
+Health & Medicine                    0.18666666666666668  0.12
+Humanities & Social Science          0.24166666666666667  0.35
+Science                              0.22                 0.2
+Tech & Engineering                   0.19523809523809524  0.2
+-----------------------------------  -------------------  ----
+2025-08-28 14:06:12.659 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:06:12.659 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 14:06:12.779 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 14:10:55.944 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MathVista_MINI has finished! 
+2025-08-28 14:10:55.944 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:10:55.945 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  ---  ---  --------  --------
+ 0  Overall                      1000  155  249  15.5      24.9
+ 1  scientific reasoning          122   28   46  22.9508   37.7049
+ 2  textbook question answering   158   34   52  21.519    32.9114
+ 3  numeric commonsense           144    9   17   6.25     11.8056
+ 4  arithmetic reasoning          353   20   49   5.66572  13.881
+ 5  visual question answering     179   21   42  11.7318   23.4637
+ 6  geometry reasoning            239   62   93  25.9414   38.9121
+ 7  algebraic reasoning           281   74  109  26.3345   38.79
+ 8  geometry problem solving      208   61   92  29.3269   44.2308
+ 9  math word problem             186    6   10   3.22581   5.37634
+10  logical reasoning              37    1    1   2.7027    2.7027
+11  figure question answering     269   33   53  12.2677   19.7026
+12  statistical reasoning         301   34   58  11.2957   19.2691
+--  ---------------------------  ----  ---  ---  --------  --------
+2025-08-28 14:22:34.014 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:22:34.014 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 14:22:34.033 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 14:30:11.940 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset AI2D_TEST has finished! 
+2025-08-28 14:30:11.940 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:30:11.941 | INFO     | __main__:main:476 - 
+-------------------------  -------------------
+split                      none
+Overall                    0.23056994818652848
+atomStructure              0.25
+eclipses                   0.5161290322580645
+faultsEarthquakes          0.32142857142857145
+foodChainsWebs             0.19707401032702238
+lifeCycles                 0.21342925659472423
+moonPhaseEquinox           0.21660649819494585
+partsOfA                   0.29774127310061604
+partsOfTheEarth            0.3076923076923077
+photosynthesisRespiration  0.16455696202531644
+rockCycle                  0.22388059701492538
+rockStrata                 0.2926829268292683
+solarSystem                0.2222222222222222
+typesOf                    0.24489795918367346
+volcano                    0.25
+waterCNPCycle              0.22727272727272727
+-------------------------  -------------------
+2025-08-28 14:39:39.287 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:39:39.287 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 14:39:40.615 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset ChartQA_TEST has finished! 
+2025-08-28 14:39:40.615 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:39:40.616 | INFO     | __main__:main:476 - 
+--------------  -
+test_augmented  0
+test_human      0
+Overall         0
+--------------  -
+2025-08-28 14:43:36.317 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 14:43:36.317 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 14:43:36.464 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset OCRBench has finished! 
+2025-08-28 14:43:36.464 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 14:43:36.464 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 26,
+    "Scene Text-centric VQA": 13,
+    "Doc-oriented VQA": 0,
+    "Key Information Extraction": 1,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 40,
+    "Final Score Norm": 4.0
+}
+2025-08-28 15:02:27.718 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:02:27.718 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:02:29.428 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset TextVQA_VAL has finished! 
+2025-08-28 15:02:29.428 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:02:29.429 | INFO     | __main__:main:476 - 
+-  -
+0  0
+-  -
+2025-08-28 15:24:10.407 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:24:10.407 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:24:12.703 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset DocVQA_VAL has finished! 
+2025-08-28 15:24:12.704 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:24:12.705 | INFO     | __main__:main:476 - 
+-------  -
+val      0
+Overall  0
+-------  -
+2025-08-28 15:25:20.519 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:25:20.520 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:25:20.540 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:26:12.271 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MMVP has finished! 
+2025-08-28 15:26:12.271 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:26:12.272 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    none
+Overall  0.32666666666666666
+-------  -------------------
+2025-08-28 15:29:11.563 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:29:11.563 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:29:11.583 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:31:35.022 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset RealWorldQA has finished! 
+2025-08-28 15:31:35.022 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:31:35.023 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    none
+Overall  0.25620915032679736
+-------  -------------------
+2025-08-28 15:37:05.453 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:37:05.454 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:37:05.473 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:40:44.301 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset CV-Bench-2D has finished! 
+2025-08-28 15:40:44.301 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:40:44.302 | INFO     | __main__:main:476 - 
+-------  -------------------
+split    2D
+ADE20K   0.10426540284360189
+COCO     0.07950310559006211
+Overall  0.091884254216832
+-------  -------------------
+2025-08-28 15:45:21.831 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-28 15:45:21.831 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-28 15:45:21.852 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-28 15:46:07.683 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset CV-Bench-3D has finished! 
+2025-08-28 15:46:07.684 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-28 15:46:07.684 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.4558333333333333
+Depth     0.5033333333333333
+Distance  0.4083333333333333
+--------  ------------------

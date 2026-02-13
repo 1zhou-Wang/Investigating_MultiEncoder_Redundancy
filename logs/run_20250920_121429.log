@@ -1,0 +1,357 @@
+2025-09-20 12:14:35.148 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:14:39.943 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:14:57.999 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:20.200 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:24.399 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:30.626 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:45.871 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:41.413 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:47.490 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:50.795 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:58.236 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:13.062 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:14.963 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:20.028 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:25.430 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:31.743 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+Bench_DEV_EN.xlsx
+2025-09-20 12:14:39.942 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:14:39.943 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:14:41.154 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:14:43.767 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset MMBench_DEV_EN has finished! 
+2025-09-20 12:14:43.767 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:14:43.769 | INFO     | __main__:main:476 - 
+--------------------------------------  -------------------
+split                                   dev
+Overall                                 0.6503436426116839
+AR                                      0.6733668341708543
+CP                                      0.8108108108108109
+FP-C                                    0.5944055944055944
+FP-S                                    0.6518771331058021
+LR                                      0.3559322033898305
+RR                                      0.5652173913043478
+action_recognition                      0.8888888888888888
+attribute_comparison                    0.5454545454545454
+attribute_recognition                   0.7432432432432432
+celebrity_recognition                   0.6767676767676768
+function_reasoning                      0.7215189873417721
+future_prediction                       0.3
+identity_reasoning                      0.9777777777777777
+image_emotion                           0.82
+image_quality                           0.49056603773584906
+image_scene                             0.9711538461538461
+image_style                             0.7547169811320755
+image_topic                             0.8888888888888888
+nature_relation                         0.4791666666666667
+object_localization                     0.5185185185185185
+ocr                                     0.6923076923076923
+physical_property_reasoning             0.44
+physical_relation                       0.3333333333333333
+social_relation                         0.7906976744186046
+spatial_relationship                    0.28888888888888886
+structuralized_imagetext_understanding  0.38461538461538464
+--------------------------------------  -------------------
+2025-09-20 12:14:54.989 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_SEEDBench_IMG.xlsx
+2025-09-20 12:14:57.999 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:14:57.999 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:14:58.017 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:15:05.555 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset SEEDBench_IMG has finished! 
+2025-09-20 12:15:05.555 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:15:05.556 | INFO     | __main__:main:476 - 
+--------------------  ------------------
+split                 none
+Overall               0.7134626194491287
+Instance Attributes   0.7309098730909873
+Instance Identity     0.756417258328782
+Instance Interaction  0.7010309278350515
+Instance Location     0.6390593047034765
+Instances Counting    0.6522272170004086
+Scene Understanding   0.7697910069664344
+Spatial Relation      0.5555555555555556
+Text Understanding    0.4166666666666667
+Visual Reasoning      0.7583081570996979
+--------------------  ------------------
+2025-09-20 12:15:18.058 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_GQA_TestDev_Balanced_acc.csv
+2025-09-20 12:15:18.058 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_GQA_TestDev_Balanced.xlsx
+2025-09-20 12:15:20.200 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:20.201 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:15:22.510 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset GQA_TestDev_Balanced has finished! 
+2025-09-20 12:15:22.511 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:15:22.512 | INFO     | __main__:main:476 - 
+-------  -------
+Overall  60.1844
+choose   74.0478
+compare  64.3463
+logical  81.4753
+query    43.8207
+verify   84.5471
+-------  -------
+2025-09-20 12:15:23.649 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_ScienceQA_VAL.xlsx
+2025-09-20 12:15:24.399 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:24.399 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:15:24.417 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:15:26.987 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset ScienceQA_VAL has finished! 
+2025-09-20 12:15:26.987 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:15:26.989 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.6695278969957081
+Adaptations                          0.8958333333333334
+Adaptations and natural selection    1.0
+Age of Exploration                   1.0
+Ancient Egypt and Kush               1.0
+Ancient Mesopotamia                  1.0
+Animals                              1.0
+Astronomy                            0.5
+Atoms and molecules                  0.5952380952380952
+Basic economic principles            0.25
+Chemical reactions                   1.0
+Cities                               0.375
+Classification                       0.8809523809523809
+Classification and scientific names  0.9361702127659575
+Climate change                       1.0
+Colonial America                     0.40476190476190477
+Context clues                        0.4
+Descriptive details                  1.0
+Designing experiments                0.9838709677419355
+Domain-specific vocabulary           1.0
+Early 19th century American history  0.0
+Early Americas                       1.0
+Earth events                         1.0
+Ecological interactions              0.72
+Ecosystems                           0.8208955223880597
+Engineering practices                0.9245283018867925
+English colonies in North America    0.3333333333333333
+Force and motion                     0.8
+Fossils                              0.6470588235294118
+Genes to traits                      0.06382978723404255
+Geography                            0.6197183098591549
+Government                           1.0
+Independent reading comprehension    1.0
+Informational texts: level 1         0.8
+Magnets                              0.37593984962406013
+Maps                                 0.5806451612903226
+Materials                            0.7672413793103449
+Medieval Asia                        0.5
+Natural resources and human impacts  0.5
+Oceania: geography                   0.19148936170212766
+Oceans and continents                0.4
+Oceans and continents                0.5
+Particle motion and energy           0.39705882352941174
+Persuasive strategies                0.6666666666666666
+Physical Geography                   0.3953488372093023
+Plant reproduction                   0.9
+Plants                               1.0
+Plate tectonics                      1.0
+Read-alone texts                     1.0
+Rocks and minerals                   0.926829268292683
+Rome and the Byzantine Empire        1.0
+Scientific names                     0.9047619047619048
+Solutions                            0.5074626865671642
+State capitals                       0.9685534591194969
+States                               0.0
+States of matter                     0.8157894736842105
+The American Revolution              0.6666666666666666
+The Americas: geography              0.23333333333333334
+The Antebellum period                1.0
+The Civil War and Reconstruction     1.0
+The Silk Road                        1.0
+Thermal energy                       0.3333333333333333
+Velocity, acceleration, and forces   0.5098039215686274
+Visual elements                      1.0
+Water cycle                          1.0
+Weather and climate                  0.46875
+World religions                      0.0
+-----------------------------------  -------------------
+2025-09-20 12:15:29.877 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MMMU_DEV_VAL.xlsx
+2025-09-20 12:15:30.626 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:30.626 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:15:30.643 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:15:44.083 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset MMMU_DEV_VAL has finished! 
+2025-09-20 12:15:44.083 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:15:44.087 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  -------------------
+split                                dev                  validation
+Overall                              0.36                 0.2922222222222222
+Accounting                           0.4                  0.3
+Agriculture                          0.2                  0.5
+Architecture_and_Engineering         0.2                  0.1
+Art                                  0.4                  0.6333333333333333
+Art_Theory                           0.6                  0.36666666666666664
+Basic_Medical_Science                1.0                  0.4
+Biology                              0.4                  0.23333333333333334
+Chemistry                            0.4                  0.16666666666666666
+Clinical_Medicine                    0.2                  0.43333333333333335
+Computer_Science                     0.6                  0.16666666666666666
+Design                               0.6                  0.5333333333333333
+Diagnostics_and_Laboratory_Medicine  0.2                  0.3
+Economics                            0.4                  0.3
+Electronics                          0.0                  0.16666666666666666
+Energy_and_Power                     0.0                  0.13333333333333333
+Finance                              0.2                  0.23333333333333334
+Geography                            0.2                  0.26666666666666666
+History                              0.6                  0.3333333333333333
+Literature                           0.6                  0.6666666666666666
+Manage                               0.4                  0.26666666666666666
+Marketing                            0.2                  0.26666666666666666
+Materials                            0.2                  0.2
+Math                                 0.4                  0.16666666666666666
+Mechanical_Engineering               0.0                  0.2
+Music                                0.2                  0.16666666666666666
+Pharmacy                             0.4                  0.16666666666666666
+Physics                              0.2                  0.1
+Psychology                           0.8                  0.2
+Public_Health                        0.0                  0.36666666666666664
+Sociology                            0.8                  0.43333333333333335
+Art & Design                         0.45                 0.425
+Business                             0.32                 0.2733333333333333
+Health & Medicine                    0.36                 0.3333333333333333
+Humanities & Social Science          0.7                  0.4083333333333333
+Science                              0.32                 0.18666666666666668
+Tech & Engineering                   0.17142857142857143  0.20952380952380953
+-----------------------------------  -------------------  -------------------
+2025-09-20 12:15:45.477 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MathVista_MINI.xlsx
+2025-09-20 12:15:45.871 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:15:45.872 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:15:45.977 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:16:37.705 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset MathVista_MINI has finished! 
+2025-09-20 12:16:37.705 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:16:37.707 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  ---  ---  -------  -------
+ 0  Overall                      1000  413  324  41.3     32.4
+ 1  scientific reasoning          122   93   59  76.2295  48.3607
+ 2  textbook question answering   158  107   72  67.7215  45.5696
+ 3  numeric commonsense           144   49   32  34.0278  22.2222
+ 4  arithmetic reasoning          353  123   77  34.8442  21.813
+ 5  visual question answering     179   99   59  55.3073  32.9609
+ 6  geometry reasoning            239   35   93  14.6444  38.9121
+ 7  algebraic reasoning           281   61  104  21.7082  37.0107
+ 8  geometry problem solving      208   23   83  11.0577  39.9038
+ 9  math word problem             186   42   26  22.5806  13.9785
+10  logical reasoning              37   25    4  67.5676  10.8108
+11  figure question answering     269  142   84  52.7881  31.2268
+12  statistical reasoning         301  134   90  44.5183  29.9003
+--  ---------------------------  ----  ---  ---  -------  -------
+2025-09-20 12:16:40.650 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_AI2D_TEST.xlsx
+2025-09-20 12:16:41.413 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:41.413 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:16:41.431 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:16:44.318 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset AI2D_TEST has finished! 
+2025-09-20 12:16:44.318 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:16:44.319 | INFO     | __main__:main:476 - 
+-------------------------  ------------------
+split                      none
+Overall                    0.7451424870466321
+atomStructure              1.0
+eclipses                   0.8064516129032258
+faultsEarthquakes          0.6785714285714286
+foodChainsWebs             0.8950086058519794
+lifeCycles                 0.6235011990407674
+moonPhaseEquinox           0.5812274368231047
+partsOfA                   0.7474332648870636
+partsOfTheEarth            0.7115384615384616
+photosynthesisRespiration  0.620253164556962
+rockCycle                  0.5671641791044776
+rockStrata                 0.6097560975609756
+solarSystem                0.8611111111111112
+typesOf                    0.597667638483965
+volcano                    0.6875
+waterCNPCycle              0.6363636363636364
+-------------------------  ------------------
+2025-09-20 12:16:47.161 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_ChartQA_TEST.xlsx
+2025-09-20 12:16:47.161 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_ChartQA_TEST_acc.csv
+2025-09-20 12:16:47.490 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:47.491 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:16:48.033 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset ChartQA_TEST has finished! 
+2025-09-20 12:16:48.033 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:16:48.034 | INFO     | __main__:main:476 - 
+--------------  -----
+test_human      17.28
+test_augmented   7.76
+Overall         12.52
+--------------  -----
+2025-09-20 12:16:50.605 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_OCRBench.xlsx
+2025-09-20 12:16:50.606 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_OCRBench_score.json
+2025-09-20 12:16:50.795 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:50.795 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:16:50.894 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset OCRBench has finished! 
+2025-09-20 12:16:50.894 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:16:50.894 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 39,
+    "Scene Text-centric VQA": 40,
+    "Doc-oriented VQA": 23,
+    "Key Information Extraction": 5,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 107,
+    "Final Score Norm": 10.7
+}
+2025-09-20 12:16:57.504 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_TextVQA_VAL_acc.csv
+2025-09-20 12:16:57.504 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_TextVQA_VAL.xlsx
+2025-09-20 12:16:58.236 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:16:58.236 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:16:59.350 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset TextVQA_VAL has finished! 
+2025-09-20 12:16:59.351 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:16:59.351 | INFO     | __main__:main:476 - 
+-  ------
+0  37.414
+-  ------
+2025-09-20 12:17:11.764 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_DocVQA_VAL.xlsx
+2025-09-20 12:17:11.765 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_DocVQA_VAL_acc.csv
+2025-09-20 12:17:13.062 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:13.063 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:17:14.701 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset DocVQA_VAL has finished! 
+2025-09-20 12:17:14.701 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:17:14.702 | INFO     | __main__:main:476 - 
+-------  -------
+val      19.0622
+Overall  19.0622
+-------  -------
+2025-09-20 12:17:14.880 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_MMVP.xlsx
+2025-09-20 12:17:14.963 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:14.964 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:17:14.981 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:17:16.266 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset MMVP has finished! 
+2025-09-20 12:17:16.266 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:17:16.267 | INFO     | __main__:main:476 - 
+-------  ----
+split    none
+Overall  0.65
+-------  ----
+2025-09-20 12:17:19.829 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_RealWorldQA.xlsx
+2025-09-20 12:17:20.028 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:20.029 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:17:20.046 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:17:21.768 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset RealWorldQA has finished! 
+2025-09-20 12:17:21.768 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:17:21.768 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    none
+Overall  0.5947712418300654
+-------  ------------------
+2025-09-20 12:17:24.905 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_CV-Bench-2D.xlsx
+2025-09-20 12:17:25.430 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:25.430 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:17:25.448 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:17:27.873 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset CV-Bench-2D has finished! 
+2025-09-20 12:17:27.874 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:17:27.874 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    2D
+COCO     0.7055900621118012
+ADE20K   0.5829383886255924
+Overall  0.6442642253686968
+-------  ------------------
+2025-09-20 12:17:31.302 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X2-7B/T20250920_Gbd4aa605/Eagle-X2-7B_CV-Bench-3D.xlsx
+2025-09-20 12:17:31.743 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-20 12:17:31.744 | INFO     | __main__:main:414 - {'nproc': 16, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-20 12:17:31.762 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-20 12:17:33.904 | INFO     | __main__:main:469 - The evaluation of model Eagle-X2-7B x dataset CV-Bench-3D has finished! 
+2025-09-20 12:17:33.904 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-20 12:17:33.905 | INFO     | __main__:main:476 - 
+--------  ------------------
+split     3D
+Overall   0.6741666666666667
+Depth     0.7216666666666667
+Distance  0.6266666666666667
+--------  ------------------

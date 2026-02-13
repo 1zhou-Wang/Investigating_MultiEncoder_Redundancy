@@ -1,0 +1,67 @@
+2025-09-18 10:23:43.807 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-18 10:23:46.967 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-18 10:24:02.557 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [2]
+2025-09-18 10:24:02.560 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 10:24:05.597 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 10:24:06.511 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 10:24:06.512 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-18 10:24:06.513 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024
+         0
+code_reasoning          0
+color                   0
+commonsense_reasoning   0
+count                   0
+existence               1.66667
+landmark                0.25
+numerical_calculation  10
+position                0
+posters                 0
+scene                   0.5
+text_translation        0
+---------------------  --------
+2025-09-18 10:23:45.556 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250918_Gbd4aa605/Eagle-X4-7B_MMBench_DEV_EN.xlsx
+2025-09-18 10:23:45.557 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250918_Gbd4aa605/Eagle-X4-7B_MMBench_DEV_EN_qwen-plus_result.xlsx
+2025-09-18 10:23:45.558 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250918_Gbd4aa605/Eagle-X4-7B_MMBench_DEV_EN_acc.csv
+2025-09-18 10:23:45.558 | WARNING  | __main__:main:326 - File already exists: outputs/Eagle-X4-7B/T20250918_Gbd4aa605/Eagle-X4-7B_MMBench_DEV_EN_qwen-plus_result.pkl
+2025-09-18 10:23:46.967 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-18 10:23:46.967 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-18 10:23:48.279 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-18 10:23:50.904 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-7B x dataset MMBench_DEV_EN has finished! 
+2025-09-18 10:23:50.905 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-18 10:23:50.907 | INFO     | __main__:main:476 - 
+--------------------------------------  ---------------------
+split                                   dev
+Overall                                 0.01632302405498282
+AR                                      0.05527638190954774
+CP                                      0.0033783783783783786
+FP-C                                    0.006993006993006993
+FP-S                                    0.017064846416382253
+LR                                      0.00847457627118644
+RR                                      0.0
+action_recognition                      0.0
+attribute_comparison                    0.0
+attribute_recognition                   0.04054054054054054
+celebrity_recognition                   0.010101010101010102
+function_reasoning                      0.012658227848101266
+future_prediction                       0.0
+identity_reasoning                      0.022222222222222223
+image_emotion                           0.0
+image_quality                           0.018867924528301886
+image_scene                             0.0
+image_style                             0.0
+image_topic                             0.0
+nature_relation                         0.0
+object_localization                     0.0
+ocr                                     0.02564102564102564
+physical_property_reasoning             0.12
+physical_relation                       0.0
+social_relation                         0.0
+spatial_relationship                    0.022222222222222223
+structuralized_imagetext_understanding  0.01282051282051282
+--------------------------------------  ---------------------
+2025-09-18 10:24:02.554 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [2]
+2025-09-18 10:24:02.555 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-09-18 10:24:05.445 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-09-18 10:24:06.511 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: det-1024
+2025-09-18 10:24:06.512 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: det-1024 with index: 2
+2025-09-18 10:24:06.512 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: pix2struct-1024

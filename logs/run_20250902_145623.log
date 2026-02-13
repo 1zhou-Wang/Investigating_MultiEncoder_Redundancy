@@ -1,0 +1,116 @@
+2025-09-02 14:56:26.943 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset MMVP combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f05c4cfa440>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f05c4cf92d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f05c4cf9240>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle2-9B'
+            │             │             │                     └ 'Eagle2-9B'
+            │             │             └ {}
+            │             └ 'Eagle2-9B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 35, in __init__
+    assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+           │           └ <module 'transformers' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/__init...
+           └ <function version_cmp at 0x7f05ee522830>
+
+AssertionError: assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+2025-09-02 14:56:30.548 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset RealWorldQA combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb383b06440>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb383b052d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb383b05240>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle2-9B'
+            │             │             │                     └ 'Eagle2-9B'
+            │             │             └ {}
+            │             └ 'Eagle2-9B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 35, in __init__
+    assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+           │           └ <module 'transformers' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/__init...
+           └ <function version_cmp at 0x7fb3a881a830>
+
+AssertionError: assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+2025-09-02 14:56:33.885 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset CV-Bench-2D combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb383b06440>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb383b052d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb383b05240>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle2-9B'
+            │             │             │                     └ 'Eagle2-9B'
+            │             │             └ {}
+            │             └ 'Eagle2-9B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 35, in __init__
+    assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+           │           └ <module 'transformers' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/__init...
+           └ <function version_cmp at 0x7fb3a881a830>
+
+AssertionError: assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+2025-09-02 14:56:37.293 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset CV-Bench-3D combination failed: , skipping this 2025-09-02 14:56:37.293 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset CV-Bench-3D combination failed: , skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f30c261e3b0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f30c261d240>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f30c261d1b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle2-9B'
+            │             │             │                     └ 'Eagle2-9B'
+            │             │             └ {}
+            │             └ 'Eagle2-9B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 35, in __init__
+    assert version_cmp(transformers.__version__, '4.37.2', 'ge')
+           │           └ <module 'transformers' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/__init...
+           └ <function version_cmp at 0x7f30ec12a830>
+
+AssertionError: assert version_cmp(transformers.__version__, '4.37.2', 'ge')

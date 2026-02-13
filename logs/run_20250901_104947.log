@@ -1,0 +1,20 @@
+2025-09-01 10:50:02.694 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: palisiglip with index: 0
+2025-09-01 10:50:02.695 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-01 11:19:14.973 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+5-09-01 10:50:01.198 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/Eagle2-9B/T20250829_Gbd4aa605/68_DocVQA_VAL.pkl.
+2025-09-01 10:50:01.202 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/Eagle2-9B/T20250829_Gbd4aa605/78_DocVQA_VAL.pkl.
+2025-09-01 10:50:01.205 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/Eagle2-9B/T20250829_Gbd4aa605/18_DocVQA_VAL.pkl.
+2025-09-01 10:50:01.208 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/Eagle2-9B/T20250829_Gbd4aa605/28_DocVQA_VAL.pkl.
+2025-09-01 10:50:01.213 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/Eagle2-9B/T20250829_Gbd4aa605/48_DocVQA_VAL.pkl.
+2025-09-01 10:50:01.216 | INFO     | __main__:main:333 - --reuse is set, will reuse the prediction pickle file outputs/Eagle2-9B/T20250829_Gbd4aa605/08_DocVQA_VAL.pkl.
+2025-09-01 10:50:02.694 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: palisiglip with index: 0
+2025-09-01 10:50:02.694 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:83 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-01 11:19:14.973 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-09-01 11:19:14.973 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-09-01 11:19:17.155 | INFO     | __main__:main:469 - The evaluation of model Eagle2-9B x dataset DocVQA_VAL has finished! 
+2025-09-01 11:19:17.155 | INFO     | __main__:main:470 - Evaluation Results:
+2025-09-01 11:19:17.157 | INFO     | __main__:main:476 - 
+-------  -------
+val      5.96212
+Overall  5.96212
+-------  -------

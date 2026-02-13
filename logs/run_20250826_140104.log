@@ -1,0 +1,32 @@
+2025-08-26 14:01:07.741 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:46 - Masking features from vision tower [1]
+2025-08-26 14:01:07.741 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 0, Loading vision tower: clip-448
+2025-08-26 14:01:10.735 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 1, Loading vision tower: convnext-1024
+2025-08-26 14:01:10.736 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:58 - Skipping vision tower: convnext-1024 with index: 1
+2025-08-26 14:01:10.736 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 2, Loading vision tower: pix2struct-1024
+2025-08-26 14:01:14.481 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:55 - index: 3, Loading vision tower: det-1024
+2025-08-26 14:09:02.421 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+3, Loading vision tower: det-1024
+2025-08-26 14:09:02.421 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-26 14:09:02.421 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-26 14:09:02.910 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-26 14:09:06.492 | INFO     | __main__:main:469 - The evaluation of model Eagle-X4-8B-Plus x dataset MME has finished! 
+2025-08-26 14:09:06.492 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-26 14:09:06.494 | INFO     | __main__:main:476 - 
+---------------------  ---------
+perception             1485.07
+reasoning               258.214
+OCR                     110
+artwork                 114.75
+celebrity               133.824
+code_reasoning           50
+color                   190
+commonsense_reasoning    95.7143
+count                   150
+existence               200
+landmark                144
+numerical_calculation    55
+position                133.333
+posters                 137.415
+scene                   171.75
+text_translation         57.5
+---------------------  ---------

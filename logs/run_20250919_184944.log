@@ -1,0 +1,546 @@
+2025-09-19 18:49:47.768 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:49 - Masking features from vision tower [0, 1, 3]
+2025-09-19 18:49:47.768 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 0, Loading vision tower: clip-448
+2025-09-19 18:49:47.768 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:62 - Skipping vision tower: clip-448 with index: 0
+2025-09-19 18:49:47.768 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 1, Loading vision tower: convnext-1024
+2025-09-19 18:49:47.769 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:62 - Skipping vision tower: convnext-1024 with index: 1
+2025-09-19 18:49:47.769 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 2, Loading vision tower: det-1024
+2025-09-19 18:49:47.789 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:59 - index: 3, Loading vision tower: pix2struct-1024
+2025-09-19 18:49:47.789 | INFO     | eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:62 - Skipping vision tower: pix2struct-1024 with index: 3
+2025-09-19 18:50:13.133 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: The size of tensor a (2025-09-19 18:50:13.133 | ERROR    | __main__:main:494 - Model Eagle-X4-7B x Dataset MME combination failed: The size of tensor a (196) must match the size of tensor b (4096) at non-singleton dimension 2, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 117, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f3f78025900>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f3f79c5feb0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │     │                   [1.8428, 1.8428, 1.8281,  ..., 1.7695,...
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f3f78025870>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f3f780255a0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/eagle_arch.py", line 221, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+                     │    │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f3f78025510>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/eagle_arch.py", line 160, in encode_images
+    image_features = self.get_model().get_vision_tower()(images)
+                     │    │                              └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+                     │    │                                          [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f3f78025750>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │    │                       [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ MultiBackboneChannelConcatenationVisionTower(
+               (vision_towers): ModuleList(
+                 (0-1): 2 x None
+                 (2): EVAVITVisionTower(
+             ...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           └ <bound method MultiBackboneChannelConcatenationVisionTower.forward of MultiBackboneChannelConcatenationVisionTower(
+               (vision...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 154, in forward
+    feature = vision_tower(resized_x)
+              │            └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+              │                        [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+              └ EVAVITVisionTower(
+                  (vision_tower): EVAViT(
+                    (patch_embed): PatchEmbed(
+                      (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │    │                       [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ EVAVITVisionTower(
+               (vision_tower): EVAViT(
+                 (patch_embed): PatchEmbed(
+                   (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           └ <bound method EVAVITVisionTower.forward of EVAVITVisionTower(
+               (vision_tower): EVAViT(
+                 (patch_embed): PatchEmbed(
+                   ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 1113, in forward
+    image_forward_out = self.vision_tower(images.to(device=self.device, dtype=self.dtype))
+                        │                 │      │         │    │             │    └ <property object at 0x7f3f78050cc0>
+                        │                 │      │         │    │             └ EVAVITVisionTower(
+                        │                 │      │         │    │                 (vision_tower): EVAViT(
+                        │                 │      │         │    │                   (patch_embed): PatchEmbed(
+                        │                 │      │         │    │                     (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+                        │                 │      │         │    └ <property object at 0x7f3f78050d10>
+                        │                 │      │         └ EVAVITVisionTower(
+                        │                 │      │             (vision_tower): EVAViT(
+                        │                 │      │               (patch_embed): PatchEmbed(
+                        │                 │      │                 (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+                        │                 │      └ <method 'to' of 'torch._C.TensorBase' objects>
+                        │                 └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+                        │                             [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+                        └ EVAVITVisionTower(
+                            (vision_tower): EVAViT(
+                              (patch_embed): PatchEmbed(
+                                (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │    │                       [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ EVAViT(
+               (patch_embed): PatchEmbed(
+                 (proj): Conv2d(3, 1024, kernel_size=(16, 16), stride=(16, 16))
+               )
+               (rope_win): Vis...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           └ <bound method EVAViT.forward of EVAViT(
+               (patch_embed): PatchEmbed(
+                 (proj): Conv2d(3, 1024, kernel_size=(16, 16), stride...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 1023, in forward
+    x = blk(x, with_cp=self.gradient_checkpointing)   # b, h, w, c
+        │   │          │    └ False
+        │   │          └ EVAViT(
+        │   │              (patch_embed): PatchEmbed(
+        │   │                (proj): Conv2d(3, 1024, kernel_size=(16, 16), stride=(16, 16))
+        │   │              )
+        │   │              (rope_win): Vis...
+        │   └ tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+        │               [-0.6152,  1.0586, -1.1484,  ...,  0.8408, ...
+        └ Block(
+            (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (attn): Attention(
+              (q_proj): Linear(in_feature...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'with_cp': False}
+           │    │           └ (tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+           │    │                       [-0.6152,  1.0586, -1.1484,  ...,  0.8408,...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ Block(
+               (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+               (attn): Attention(
+                 (q_proj): Linear(in_feature...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'with_cp': False}
+           │             └ (tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+           │                         [-0.6152,  1.0586, -1.1484,  ...,  0.8408,...
+           └ <bound method Block.forward of Block(
+               (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+               (attn): Attention(
+             ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 879, in forward
+    x = self._forward(x)
+        │    │        └ tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+        │    │                    [-0.6152,  1.0586, -1.1484,  ...,  0.8408, ...
+        │    └ <function Block._forward at 0x7f3f7803a560>
+        └ Block(
+            (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (attn): Attention(
+              (q_proj): Linear(in_feature...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 860, in _forward
+    x = self.attn(x)
+        │         └ tensor([[[[ 0.1338,  0.1069, -0.9157,  ..., -0.7871,  0.0264,  0.0463],
+        │                     [-0.3354,  0.5878, -0.7181,  ...,  0.2254, ...
+        └ Block(
+            (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (attn): Attention(
+              (q_proj): Linear(in_feature...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[ 0.1338,  0.1069, -0.9157,  ..., -0.7871,  0.0264,  0.0463],
+           │    │                       [-0.3354,  0.5878, -0.7181,  ...,  0.2254,...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ Attention(
+               (q_proj): Linear(in_features=1024, out_features=1024, bias=False)
+               (k_proj): Linear(in_features=1024, out_featu...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[ 0.1338,  0.1069, -0.9157,  ..., -0.7871,  0.0264,  0.0463],
+           │                         [-0.3354,  0.5878, -0.7181,  ...,  0.2254,...
+           └ <bound method Attention.forward of Attention(
+               (q_proj): Linear(in_features=1024, out_features=1024, bias=False)
+               (k_proj):...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 695, in forward
+    q = self.rope(q).type_as(v)
+        │         │          └ tensor([[[[-0.1108,  0.3459, -0.2382,  ...,  0.4475, -0.1469,  0.0210],
+        │         │                      [-0.0432,  0.6733, -0.0894,  ..., -0.0992, ...
+        │         └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+        │                       1.0339e-01, -5.0000e-01],
+        │                     [-4.4297...
+        └ Attention(
+            (q_proj): Linear(in_features=1024, out_features=1024, bias=False)
+            (k_proj): Linear(in_features=1024, out_featu...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+           │    │                         1.0339e-01, -5.0000e-01],
+           │    │                       [-4.429...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ VisionRotaryEmbeddingFast()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+           │                           1.0339e-01, -5.0000e-01],
+           │                         [-4.429...
+           └ <bound method VisionRotaryEmbeddingFast.forward of VisionRotaryEmbeddingFast()>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 400, in forward
+    def forward(self, t): return  t * self.freqs_cos + rotate_half(t) * self.freqs_sin
+                │     │           │   │                │           │    └ VisionRotaryEmbeddingFast()
+                │     │           │   │                │           └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+                │     │           │   │                │                         1.0339e-01, -5.0000e-01],
+                │     │           │   │                │                       [-4.4297...
+                │     │           │   │                └ <function rotate_half at 0x7f3f780396c0>
+                │     │           │   └ VisionRotaryEmbeddingFast()
+                │     │           └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+                │     │                         1.0339e-01, -5.0000e-01],
+                │     │                       [-4.4297...
+                │     └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+                │                   1.0339e-01, -5.0000e-01],
+                │                 [-4.4297...
+                └ VisionRotaryEmbeddingFast()
+
+RuntimeError: The size of tensor a (196) must match the size of tensor b (4096) at non-singleton dimension 2
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f3f79c6b2e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f3f79c6a170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f3f79c6a0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f3f847629e0>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f3f79c5feb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/0.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Eagle.generate_inner at 0x7f3f79e4f7f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f3f79c5feb0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 131, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7f3f78025900>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7f3f79c5feb0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │     │                   [1.8428, 1.8428, 1.8281,  ..., 1.7695,...
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7f3f78025870>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f3f780255a0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/eagle_arch.py", line 221, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+                     │    │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7f3f78025510>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/eagle_arch.py", line 160, in encode_images
+    image_features = self.get_model().get_vision_tower()(images)
+                     │    │                              └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+                     │    │                                          [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7f3f78025750>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │    │                       [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ MultiBackboneChannelConcatenationVisionTower(
+               (vision_towers): ModuleList(
+                 (0-1): 2 x None
+                 (2): EVAVITVisionTower(
+             ...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           └ <bound method MultiBackboneChannelConcatenationVisionTower.forward of MultiBackboneChannelConcatenationVisionTower(
+               (vision...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 154, in forward
+    feature = vision_tower(resized_x)
+              │            └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+              │                        [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+              └ EVAVITVisionTower(
+                  (vision_tower): EVAViT(
+                    (patch_embed): PatchEmbed(
+                      (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │    │                       [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ EVAVITVisionTower(
+               (vision_tower): EVAViT(
+                 (patch_embed): PatchEmbed(
+                   (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           └ <bound method EVAVITVisionTower.forward of EVAVITVisionTower(
+               (vision_tower): EVAViT(
+                 (patch_embed): PatchEmbed(
+                   ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 1113, in forward
+    image_forward_out = self.vision_tower(images.to(device=self.device, dtype=self.dtype))
+                        │                 │      │         │    │             │    └ <property object at 0x7f3f78050cc0>
+                        │                 │      │         │    │             └ EVAVITVisionTower(
+                        │                 │      │         │    │                 (vision_tower): EVAViT(
+                        │                 │      │         │    │                   (patch_embed): PatchEmbed(
+                        │                 │      │         │    │                     (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+                        │                 │      │         │    └ <property object at 0x7f3f78050d10>
+                        │                 │      │         └ EVAVITVisionTower(
+                        │                 │      │             (vision_tower): EVAViT(
+                        │                 │      │               (patch_embed): PatchEmbed(
+                        │                 │      │                 (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+                        │                 │      └ <method 'to' of 'torch._C.TensorBase' objects>
+                        │                 └ tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+                        │                             [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1....
+                        └ EVAVITVisionTower(
+                            (vision_tower): EVAViT(
+                              (patch_embed): PatchEmbed(
+                                (proj): Conv2d(3, 1024, kernel_size=(16, 16...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │    │                       [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ EVAViT(
+               (patch_embed): PatchEmbed(
+                 (proj): Conv2d(3, 1024, kernel_size=(16, 16), stride=(16, 16))
+               )
+               (rope_win): Vis...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[1.8574, 1.8574, 1.8428,  ..., 1.7549, 1.7402, 1.7109],
+           │                         [1.8428, 1.8428, 1.8281,  ..., 1.7695, 1.7695, 1...
+           └ <bound method EVAViT.forward of EVAViT(
+               (patch_embed): PatchEmbed(
+                 (proj): Conv2d(3, 1024, kernel_size=(16, 16), stride...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 1023, in forward
+    x = blk(x, with_cp=self.gradient_checkpointing)   # b, h, w, c
+        │   │          │    └ False
+        │   │          └ EVAViT(
+        │   │              (patch_embed): PatchEmbed(
+        │   │                (proj): Conv2d(3, 1024, kernel_size=(16, 16), stride=(16, 16))
+        │   │              )
+        │   │              (rope_win): Vis...
+        │   └ tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+        │               [-0.6152,  1.0586, -1.1484,  ...,  0.8408, ...
+        └ Block(
+            (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (attn): Attention(
+              (q_proj): Linear(in_feature...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'with_cp': False}
+           │    │           └ (tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+           │    │                       [-0.6152,  1.0586, -1.1484,  ...,  0.8408,...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ Block(
+               (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+               (attn): Attention(
+                 (q_proj): Linear(in_feature...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'with_cp': False}
+           │             └ (tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+           │                         [-0.6152,  1.0586, -1.1484,  ...,  0.8408,...
+           └ <bound method Block.forward of Block(
+               (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+               (attn): Attention(
+             ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 879, in forward
+    x = self._forward(x)
+        │    │        └ tensor([[[[ 0.3052,  0.2085, -0.9824,  ..., -1.0332,  0.2578, -0.0081],
+        │    │                    [-0.6152,  1.0586, -1.1484,  ...,  0.8408, ...
+        │    └ <function Block._forward at 0x7f3f7803a560>
+        └ Block(
+            (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (attn): Attention(
+              (q_proj): Linear(in_feature...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 860, in _forward
+    x = self.attn(x)
+        │         └ tensor([[[[ 0.1338,  0.1069, -0.9157,  ..., -0.7871,  0.0264,  0.0463],
+        │                     [-0.3354,  0.5878, -0.7181,  ...,  0.2254, ...
+        └ Block(
+            (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (attn): Attention(
+              (q_proj): Linear(in_feature...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[ 0.1338,  0.1069, -0.9157,  ..., -0.7871,  0.0264,  0.0463],
+           │    │                       [-0.3354,  0.5878, -0.7181,  ...,  0.2254,...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ Attention(
+               (q_proj): Linear(in_features=1024, out_features=1024, bias=False)
+               (k_proj): Linear(in_features=1024, out_featu...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[ 0.1338,  0.1069, -0.9157,  ..., -0.7871,  0.0264,  0.0463],
+           │                         [-0.3354,  0.5878, -0.7181,  ...,  0.2254,...
+           └ <bound method Attention.forward of Attention(
+               (q_proj): Linear(in_features=1024, out_features=1024, bias=False)
+               (k_proj):...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 695, in forward
+    q = self.rope(q).type_as(v)
+        │         │          └ tensor([[[[-0.1108,  0.3459, -0.2382,  ...,  0.4475, -0.1469,  0.0210],
+        │         │                      [-0.0432,  0.6733, -0.0894,  ..., -0.0992, ...
+        │         └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+        │                       1.0339e-01, -5.0000e-01],
+        │                     [-4.4297...
+        └ Attention(
+            (q_proj): Linear(in_features=1024, out_features=1024, bias=False)
+            (k_proj): Linear(in_features=1024, out_featu...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+           │    │                         1.0339e-01, -5.0000e-01],
+           │    │                       [-4.429...
+           │    └ <function Module._call_impl at 0x7f3fb2d6aef0>
+           └ VisionRotaryEmbeddingFast()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+           │                           1.0339e-01, -5.0000e-01],
+           │                         [-4.429...
+           └ <bound method VisionRotaryEmbeddingFast.forward of VisionRotaryEmbeddingFast()>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/EAGLE/Eagle/eagle/model/multimodal_encoder/vision_models/eva_vit.py", line 400, in forward
+    def forward(self, t): return  t * self.freqs_cos + rotate_half(t) * self.freqs_sin
+                │     │           │   │                │           │    └ VisionRotaryEmbeddingFast()
+                │     │           │   │                │           └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+                │     │           │   │                │                         1.0339e-01, -5.0000e-01],
+                │     │           │   │                │                       [-4.4297...
+                │     │           │   │                └ <function rotate_half at 0x7f3f780396c0>
+                │     │           │   └ VisionRotaryEmbeddingFast()
+                │     │           └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+                │     │                         1.0339e-01, -5.0000e-01],
+                │     │                       [-4.4297...
+                │     └ tensor([[[[-2.7227e+00, -4.4062e+00, -2.2754e+00,  ..., -3.3936e-01,
+                │                   1.0339e-01, -5.0000e-01],
+                │                 [-4.4297...
+                └ VisionRotaryEmbeddingFast()
+
+RuntimeError: The size of tensor a (196) must match the size of tensor b (4096) at non-singleton dimension 2

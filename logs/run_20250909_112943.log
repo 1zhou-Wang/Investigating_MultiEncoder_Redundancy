@@ -1,0 +1,138 @@
+2025-09-09 11:29:48.732 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from /mnt/petrelfs/wangyizhou1/checkpoints/cambrian-8b
+2025-09-09 11:29:49.586 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-09-09 11:29:49.586 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 11:29:49.586 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-09-09 11:29:49.586 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 11:29:50.590 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-09-09 11:29:50.590 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 11:29:50.977 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-09-09 11:29:50.978 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-09-09 11:29:51.007 | INFO     | vlmeval.vlm.cambrian.model.language_model.cambrian_llama:__init__:69 - masked_index: []
+2025-09-09 11:31:24.353 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-09-09 11:36:48.570 | ERROR    | __main__:main:494 - Model cambrian_8b x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f423e583a30>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f423e582830>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f423e5827a0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/4.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+               │     └ <function BaseModel.generate at 0x7f422607e3b0>
+               └ <vlmeval.vlm.cambrian.cambrian.Cambrian object at 0x7f423e58e4d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/4.jpg'}, {'type': 'text', 'value': 'Is the word in ...
+           │    └ <function Cambrian.generate_inner at 0x7f423e83b760>
+           └ <vlmeval.vlm.cambrian.cambrian.Cambrian object at 0x7f423e58e4d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/cambrian.py", line 78, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function CambrianLlamaForCausalLM.generate at 0x7f423e838a60>
+                 │    └ CambrianLlamaForCausalLM(
+                 │        (model): CambrianLlamaModel(
+                 │          (embed_tokens): Embedding(128256, 4096)
+                 │          (layers): ModuleList...
+                 └ <vlmeval.vlm.cambrian.cambrian.Cambrian object at 0x7f423e58e4d0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': [tensor([[[[-0.0432, -0.0432, -0.0432,  ..., -0.0432, -0.0432, -0.0432],
+           │     │                   [-0.0432, -0.0432, -0.0432,  .....
+           │     └ (CambrianLlamaForCausalLM(
+           │         (model): CambrianLlamaModel(
+           │           (embed_tokens): Embedding(128256, 4096)
+           │           (layers): ModuleLis...
+           └ <function CambrianLlamaForCausalLM.generate at 0x7f423e8389d0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/language_model/cambrian_llama.py", line 587, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function CambrianMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7f423e838670>
+        └ CambrianLlamaForCausalLM(
+            (model): CambrianLlamaModel(
+              (embed_tokens): Embedding(128256, 4096)
+              (layers): ModuleList...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py", line 451, in prepare_inputs_labels_for_multimodal
+    if self.get_model().config.mm_projector_type == 'sva':
+       │    └ <function CambrianLlamaForCausalLM.get_model at 0x7f423e8388b0>
+       └ CambrianLlamaForCausalLM(
+           (model): CambrianLlamaModel(
+             (embed_tokens): Embedding(128256, 4096)
+             (layers): ModuleList...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py", line 451, in prepare_inputs_labels_for_multimodal
+    if self.get_model().config.mm_projector_type == 'sva':
+       │    └ <function CambrianLlamaForCausalLM.get_model at 0x7f423e8388b0>
+       └ CambrianLlamaForCausalLM(
+           (model): CambrianLlamaModel(
+             (embed_tokens): Embedding(128256, 4096)
+             (layers): ModuleList...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/bdb.py", line 90, in trace_dispatch
+    return self.dispatch_line(frame)
+           │    │             └ <frame at 0x5603608f9f10, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py', line 4...
+           │    └ <function Bdb.dispatch_line at 0x7f425405b7f0>
+           └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/bdb.py", line 114, in dispatch_line
+    self.user_line(frame)
+    │    │         └ <frame at 0x5603608f9f10, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py', line 4...
+    │    └ <function Pdb.user_line at 0x7f4253d85000>
+    └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/pdb.py", line 262, in user_line
+    self.interaction(frame, None)
+    │    │           └ <frame at 0x5603608f9f10, file '/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/cambrian/model/cambrian_arch.py', line 4...
+    │    └ <function Pdb.interaction at 0x7f4253d85360>
+    └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/pdb.py", line 357, in interaction
+    self._cmdloop()
+    │    └ <function Pdb._cmdloop at 0x7f4253d85240>
+    └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/pdb.py", line 322, in _cmdloop
+    self.cmdloop()
+    │    └ <function Cmd.cmdloop at 0x7f425405a560>
+    └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/cmd.py", line 138, in cmdloop
+    stop = self.onecmd(line)
+           │    │      └ 'EOF'
+           │    └ <function Pdb.onecmd at 0x7f4253d855a0>
+           └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/pdb.py", line 422, in onecmd
+    return cmd.Cmd.onecmd(self, line)
+           │   │   │      │     └ 'EOF'
+           │   │   │      └ <pdb.Pdb object at 0x7f41a8fe33a0>
+           │   │   └ <function Cmd.onecmd at 0x7f425405a8c0>
+           │   └ <class 'cmd.Cmd'>
+           └ <module 'cmd' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/cmd.py'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/cmd.py", line 217, in onecmd
+    return func(arg)
+           │    └ ''
+           └ <bound method Pdb.do_EOF of <pdb.Pdb object at 0x7f41a8fe33a0>>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/pdb.py", line 1132, in do_EOF
+    self.message('')
+    │    └ <function Pdb.message at 0x7f4253d856c0>
+    └ <pdb.Pdb object at 0x7f41a8fe33a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/cambrian/lib/python3.10/pdb.py", line 457, in message
+    print(msg, file=self.stdout)
+          │         │    └ <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+          │         └ <pdb.Pdb object at 0x7f41a8fe33a0>
+          └ ''
+
+BrokenPipeError: [Errno 32] Broken pipe
+ng='utf-8'>
+          │         └ <pdb.Pdb object at 0x7f7fa4683370>
+          └ ''
+
+BrokenPipeError: [Errno 32] Broken pipe

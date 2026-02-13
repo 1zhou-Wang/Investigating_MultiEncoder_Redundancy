@@ -1,0 +1,331 @@
+2025-11-14 15:59:16.877 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0]
+2025-11-14 15:59:16.877 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-11-14 15:59:16.877 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:96 - Skipping vision tower: clip-448 with index: 0
+2025-11-14 15:59:16.877 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-11-14 15:59:30.306 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: sam-1024
+2025-11-14 15:59:43.278 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-11-14 15:59:43.314 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 4, Loading vision tower: pix2struct-1024
+2025-11-14 16:00:03.222 | ERROR    | __main__:main:494 - Model Eagle-X5-7B x Dataset MME combination failed: We couldn't connect to 'https://hf-mirror.com' to load this file, couldn't find it in the cached files and it looks like google/pix2struct-large is not the path to a directory containing a file named processor_config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'., skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               │    └ <function HTTPConnection.getresponse at 0x7f19d1d4d5a0>
+               └ <urllib3.connection.HTTPSConnection object at 0x7f1934e94100>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connection.py", line 565, in getresponse
+    httplib_response = super().getresponse()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/http/client.py", line 1368, in getresponse
+    response.begin()
+    │        └ <function HTTPResponse.begin at 0x7f19def51e10>
+    └ <http.client.HTTPResponse object at 0x7f19349f37f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/http/client.py", line 317, in begin
+    version, status, reason = self._read_status()
+                              │    └ <function HTTPResponse._read_status at 0x7f19def51d80>
+                              └ <http.client.HTTPResponse object at 0x7f19349f37f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/http/client.py", line 278, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               │    │           └ 65536
+               │    └ None
+               └ <http.client.HTTPResponse object at 0x7f19349f37f0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+           │    │               └ <memory at 0x7f19a26ef400>
+           │    └ None
+           └ <socket.SocketIO object at 0x7f19349f38e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/ssl.py", line 1273, in recv_into
+    return self.read(nbytes, buffer)
+           │    │    │       └ <memory at 0x7f19a26ef400>
+           │    │    └ 8192
+           │    └ <function SSLSocket.read at 0x7f1a91f5e320>
+           └ <ssl.SSLSocket [closed] fd=-1, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/ssl.py", line 1129, in read
+    return self._sslobj.read(len, buffer)
+           │    │            │    └ <memory at 0x7f19a26ef400>
+           │    │            └ 8192
+           │    └ None
+           └ <ssl.SSLSocket [closed] fd=-1, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6>
+
+TimeoutError: The read operation timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+           │    └ <function HTTPConnectionPool.urlopen at 0x7f19d1d5d2d0>
+           └ <urllib3.connectionpool.HTTPSConnectionPool object at 0x7f1934f22020>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              │       └ <function Retry.increment at 0x7f19d1c8de10>
+              └ Retry(total=0, connect=None, read=False, redirect=None, status=None)
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/util/retry.py", line 474, in increment
+    raise reraise(type(error), error, _stacktrace)
+          │            │       │      └ <traceback object at 0x7f196812ec40>
+          │            │       └ ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)")
+          │            └ ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)")
+          └ <function reraise at 0x7f19d1c8c3a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+          └ None
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               │    └ <function HTTPConnectionPool._make_request at 0x7f19d1d5d120>
+               └ <urllib3.connectionpool.HTTPSConnectionPool object at 0x7f1934f22020>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connectionpool.py", line 536, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    │    │                         │                  └ 10
+    │    │                         └ '/google/pix2struct-large/resolve/main/processor_config.json'
+    │    └ <function HTTPConnectionPool._raise_timeout at 0x7f19d1d5d090>
+    └ <urllib3.connectionpool.HTTPSConnectionPool object at 0x7f1934f22020>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/urllib3/connectionpool.py", line 367, in _raise_timeout
+    raise ReadTimeoutError(
+          └ <class 'urllib3.exceptions.ReadTimeoutError'>
+
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1546, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               └ <function get_hf_file_metadata at 0x7f19c7ac31c0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           │   │       └ {'url': 'https://hf-mirror.com/google/pix2struct-large/resolve/main/processor_config.json', 'proxies': None, 'timeout': 10, '...
+           │   └ ()
+           └ <function get_hf_file_metadata at 0x7f19c7ac3130>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1463, in get_hf_file_metadata
+    r = _request_wrapper(
+        └ <function _request_wrapper at 0x7f19c7ac27a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 286, in _request_wrapper
+    response = _request_wrapper(
+               └ <function _request_wrapper at 0x7f19c7ac27a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 309, in _request_wrapper
+    response = http_backoff(method=method, url=url, **params, retry_on_exceptions=(), retry_on_status_codes=(429,))
+               │                   │           │      └ {'headers': {'user-agent': 'unknown/None; hf_hub/0.34.4; python/3.10.0; torch/2.2.0; transformers/4.37.0; session_id/cdbb9a07...
+               │                   │           └ 'https://hf-mirror.com/google/pix2struct-large/resolve/main/processor_config.json'
+               │                   └ 'HEAD'
+               └ <function http_backoff at 0x7f19cfe2add0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 310, in http_backoff
+    response = session.request(method=method, url=url, **kwargs)
+               │       │              │           │      └ {'headers': {'user-agent': 'unknown/None; hf_hub/0.34.4; python/3.10.0; torch/2.2.0; transformers/4.37.0; session_id/cdbb9a07...
+               │       │              │           └ 'https://hf-mirror.com/google/pix2struct-large/resolve/main/processor_config.json'
+               │       │              └ 'HEAD'
+               │       └ <function Session.request at 0x7f19d158d870>
+               └ <requests.sessions.Session object at 0x7f1934e95540>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           │    │    │       └ {'timeout': 10, 'allow_redirects': False, 'proxies': OrderedDict([('http', 'http://wangyizhou1:Yi2IqywC9zsW6aMQmdq10eNbSW5wts...
+           │    │    └ <PreparedRequest [HEAD]>
+           │    └ <function Session.send at 0x7f19d158dcf0>
+           └ <requests.sessions.Session object at 0x7f1934e95540>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        │       │    │          └ {'timeout': 10, 'proxies': OrderedDict([('http', 'http://wangyizhou1:Yi2IqywC9zsW6aMQmdq10eNbSW5wtsPT7mKbVFmdADQCJPkhfohsc3sr...
+        │       │    └ <PreparedRequest [HEAD]>
+        │       └ <function UniqueRequestIdAdapter.send at 0x7f19cfe2a9e0>
+        └ <huggingface_hub.utils._http.UniqueRequestIdAdapter object at 0x7f1934f21ea0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+                        │         │       └ {'timeout': 10, 'proxies': OrderedDict([('http', 'http://wangyizhou1:Yi2IqywC9zsW6aMQmdq10eNbSW5wtsPT7mKbVFmdADQCJPkhfohsc3sr...
+                        │         └ ()
+                        └ <PreparedRequest [HEAD]>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/requests/adapters.py", line 713, in send
+    raise ReadTimeout(e, request=request)
+          │                      └ <PreparedRequest [HEAD]>
+          └ <class 'requests.exceptions.ReadTimeout'>
+
+requests.exceptions.ReadTimeout: (ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)"), '(Request ID: 4808c211-d3e4-44b3-8de0-3ef703f4f388)')
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/hub.py", line 385, in cached_file
+    resolved_file = hf_hub_download(
+                    └ <function hf_hub_download at 0x7f19c7ac2e60>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           │   │       └ {'subfolder': None, 'repo_type': None, 'revision': 'main', 'cache_dir': '/mnt/petrelfs/wangyizhou1/.cache/huggingface/hub', '...
+           │   └ ('google/pix2struct-large', 'processor_config.json')
+           └ <function hf_hub_download at 0x7f19c7ac2dd0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1010, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           └ <function _hf_hub_download_to_cache_dir at 0x7f19c7ac2ef0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1117, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+    │                         │                │               └ False
+    │                         │                └ False
+    │                         └ ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)"), '(Req...
+    └ <function _raise_on_head_call_error at 0x7f19c7ac32e0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1661, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+          └ <class 'huggingface_hub.errors.LocalEntryNotFoundError'>
+
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7f19a2563130>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7f19a2562050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7f19a2561fc0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle-X5-7B'
+            │             │             │                     └ 'Eagle-X5-7B'
+            │             │             └ {}
+            │             └ 'Eagle-X5-7B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 52, in __init__
+    load_pretrained_model(model_path, None, model_name, False, False, device_map="auto", torch_dtype=torch.bfloat16)
+    │                     │                 │                                                        │     └ torch.bfloat16
+    │                     │                 │                                                        └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/__init__.py'>
+    │                     │                 └ 'Eagle-X5-7B'
+    │                     └ '../../checkpoints/Eagle-X5-7B'
+    └ <function load_pretrained_model at 0x7f19a2563250>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/builder.py", line 117, in load_pretrained_model
+    model = EagleLlamaForCausalLM.from_pretrained(
+            │                     └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7f19af1b4040>)>
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3596, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ EagleConfig {
+            │       "_name_or_path": "../../checkpoints/Eagle-X5-7B",
+            │       "architectures": [
+            │         "EagleLlamaForCausalLM"
+            │       ],
+            │       "at...
+            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaForCausalLM'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 60, in __init__
+    self.model = EagleLlamaModel(config)
+    │            │               └ EagleConfig {
+    │            │                   "_name_or_path": "../../checkpoints/Eagle-X5-7B",
+    │            │                   "architectures": [
+    │            │                     "EagleLlamaForCausalLM"
+    │            │                   ],
+    │            │                   "at...
+    │            └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+    └ EagleLlamaForCausalLM()
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 52, in __init__
+    super(EagleLlamaModel, self).__init__(config)
+          │                │              └ EagleConfig {
+          │                │                  "_name_or_path": "../../checkpoints/Eagle-X5-7B",
+          │                │                  "architectures": [
+          │                │                    "EagleLlamaForCausalLM"
+          │                │                  ],
+          │                │                  "at...
+          │                └ EagleLlamaModel(
+          │                    (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+          │                    (layers): ModuleList(
+          │                      (0-31): 32 x LlamaDecode...
+          └ <class 'vlmeval.vlm.eagle.model.language_model.eagle_llama.EagleLlamaModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 51, in __init__
+    self.vision_tower = build_vision_tower(config, delay_load=True)
+    │                   │                  └ EagleConfig {
+    │                   │                      "_name_or_path": "../../checkpoints/Eagle-X5-7B",
+    │                   │                      "architectures": [
+    │                   │                        "EagleLlamaForCausalLM"
+    │                   │                      ],
+    │                   │                      "at...
+    │                   └ <function build_vision_tower at 0x7f19af1ef520>
+    └ EagleLlamaModel(
+        (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+        (layers): ModuleList(
+          (0-31): 32 x LlamaDecode...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/builder.py", line 31, in build_vision_tower
+    return MultiBackboneChannelConcatenationVisionTower(vision_tower, args=vision_tower_cfg)
+           │                                            │                  └ EagleConfig {
+           │                                            │                      "_name_or_path": "../../checkpoints/Eagle-X5-7B",
+           │                                            │                      "architectures": [
+           │                                            │                        "EagleLlamaForCausalLM"
+           │                                            │                      ],
+           │                                            │                      "at...
+           │                                            └ 'clip-448;convnext-1024;sam-1024;det-1024;pix2struct-1024'
+           └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder.MultiBackboneChannelConcatena...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 57, in __init__
+    self.load_vision_towers(vision_tower_name_list, args)
+    │    │                  │                       └ EagleConfig {
+    │    │                  │                           "_name_or_path": "../../checkpoints/Eagle-X5-7B",
+    │    │                  │                           "architectures": [
+    │    │                  │                             "EagleLlamaForCausalLM"
+    │    │                  │                           ],
+    │    │                  │                           "at...
+    │    │                  └ ['clip-448', 'convnext-1024', 'sam-1024', 'det-1024', 'pix2struct-1024']
+    │    └ <function MultiBackboneChannelConcatenationVisionTower.load_vision_towers at 0x7f19a273d630>
+    └ MultiBackboneChannelConcatenationVisionTower(
+        (vision_towers): ModuleList(
+          (0): None
+          (1): ConvNextVisionTower(
+          ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 139, in load_vision_towers
+    pix_vision_tower = Pix2StructLargeVisionTower(
+                       └ <class 'vlmeval.vlm.eagle.model.multimodal_encoder.pix2struct_encoder.Pix2StructLargeVisionTower'>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/pix2struct_encoder.py", line 65, in __init__
+    self.load_model()
+    │    └ <function Pix2StructLargeVisionTower.load_model at 0x7f19a271e5f0>
+    └ Pix2StructLargeVisionTower(
+        (vision_tower): Pix2StructVisionModel(
+          (embeddings): Pix2StructVisionEmbeddings(
+            (pat...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/pix2struct_encoder.py", line 72, in load_model
+    self.pix2struct_processor = AutoProcessor.from_pretrained("google/pix2struct-large")
+    │                           │             └ <classmethod(<function AutoProcessor.from_pretrained at 0x7f19a271e290>)>
+    │                           └ <class 'transformers.models.auto.processing_auto.AutoProcessor'>
+    └ Pix2StructLargeVisionTower(
+        (vision_tower): Pix2StructVisionModel(
+          (embeddings): Pix2StructVisionEmbeddings(
+            (pat...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/models/auto/processing_auto.py", line 313, in from_pretrained
+    return processor_class.from_pretrained(
+           │               └ <classmethod(<function ProcessorMixin.from_pretrained at 0x7f19a28b75b0>)>
+           └ <class 'transformers.models.pix2struct.processing_pix2struct.Pix2StructProcessor'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/processing_utils.py", line 464, in from_pretrained
+    processor_dict, kwargs = cls.get_processor_dict(pretrained_model_name_or_path, **kwargs)
+                             │   │                  │                                └ {'trust_remote_code': False, '_from_auto': True, 'cache_dir': None, 'force_download': False, 'local_files_only': False, 'revi...
+                             │   │                  └ 'google/pix2struct-large'
+                             │   └ <classmethod(<function ProcessorMixin.get_processor_dict at 0x7f19a28b4040>)>
+                             └ <class 'transformers.models.pix2struct.processing_pix2struct.Pix2StructProcessor'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/processing_utils.py", line 308, in get_processor_dict
+    resolved_processor_file = cached_file(
+                              └ <function cached_file at 0x7f19c771c040>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/utils/hub.py", line 425, in cached_file
+    raise EnvironmentError(
+
+OSError: We couldn't connect to 'https://hf-mirror.com' to load this file, couldn't find it in the cached files and it looks like google/pix2struct-large is not the path to a directory containing a file named processor_config.json.
+Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.

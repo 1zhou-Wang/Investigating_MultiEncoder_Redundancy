@@ -1,0 +1,202 @@
+2025-11-14 16:11:08.109 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:__init__:47 - Masking features from vision tower [0]
+2025-11-14 16:11:08.110 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 0, Loading vision tower: clip-448
+2025-11-14 16:11:08.110 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:96 - Skipping vision tower: clip-448 with index: 0
+2025-11-14 16:11:08.110 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 1, Loading vision tower: convnext-1024
+2025-11-14 16:11:16.864 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 2, Loading vision tower: sam-1024
+2025-11-14 16:11:27.740 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 3, Loading vision tower: det-1024
+2025-11-14 16:11:27.790 | INFO     | vlmeval.vlm.eagle.model.multimodal_encoder.multi_backbone_channel_concatenation_encoder:load_vision_towers:93 - index: 4, Loading vision tower: pix2struct-1024
+2025-11-14 16:12:48.843 | ERROR    | __main__:main:494 - Model Eagle-X5-7B x Dataset MME combination failed: Unable to create tensor, you should probably activate padding with 'padding=True' to have batched tensors with the same length., skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/feature_extraction_utils.py", line 182, in convert_to_tensors
+    tensor = as_tensor(value)
+             │         └ [array([[1.        , 1.        , 0.6354567 , ..., 0.6354567 , 0.49301797,
+             │                   0.22001024],
+             │                  [1.        , 2.        ...
+             └ <function BatchFeature._get_is_as_tensor_fns.<locals>.as_tensor at 0x7ff878885c60>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/feature_extraction_utils.py", line 140, in as_tensor
+    value = np.array(value)
+            │  │     └ [array([[1.        , 1.        , 0.6354567 , ..., 0.6354567 , 0.49301797,
+            │  │               0.22001024],
+            │  │              [1.        , 2.        ...
+            │  └ <built-in function array>
+            └ <module 'numpy' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/numpy/__init__.py'>
+
+KeyboardInterrupt
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7ff90d1fb1c0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7ff90d1fa0e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7ff90d1fa050>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/658.jpg'}, {'type': 'text', 'value': 'Is the actor ...
+               │     └ <function BaseModel.generate at 0x7ff917cbe950>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7ff90d1efdf0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/658.jpg'}, {'type': 'text', 'value': 'Is the actor ...
+           │    └ <function Eagle.generate_inner at 0x7ff90d3d77f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7ff90d1efdf0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 118, in generate_inner
+    output_ids = self.model.generate(
+                 │    │     └ <function EagleLlamaForCausalLM.generate at 0x7ff90d3d7010>
+                 │    └ EagleLlamaForCausalLM(
+                 │        (model): EagleLlamaModel(
+                 │          (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                 │          (layers): Mo...
+                 └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7ff90d1efdf0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'images': tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+           │     │                   [-0.0112, -0.0112, -0.0112,  ......
+           │     └ (EagleLlamaForCausalLM(
+           │         (model): EagleLlamaModel(
+           │           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+           │           (layers): M...
+           └ <function EagleLlamaForCausalLM.generate at 0x7ff90d3d6f80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/language_model/eagle_llama.py", line 140, in generate
+    ) = self.prepare_inputs_labels_for_multimodal(
+        │    └ <function EagleMetaForCausalLM.prepare_inputs_labels_for_multimodal at 0x7ff90d3d6cb0>
+        └ EagleLlamaForCausalLM(
+            (model): EagleLlamaModel(
+              (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+              (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 225, in prepare_inputs_labels_for_multimodal
+    image_features = self.encode_images(images)
+                     │    │             └ tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+                     │    │                         [-0.0112, -0.0112, -0.0112,  ..., -0.0112, ...
+                     │    └ <function EagleMetaForCausalLM.encode_images at 0x7ff90d3d6c20>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/eagle_arch.py", line 160, in encode_images
+    image_features = self.get_model().get_vision_tower()(images)
+                     │    │                              └ tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+                     │    │                                          [-0.0112, -0.0112, -0.0112,  ..., -0.0112, ...
+                     │    └ <function EagleLlamaForCausalLM.get_model at 0x7ff90d3d6e60>
+                     └ EagleLlamaForCausalLM(
+                         (model): EagleLlamaModel(
+                           (embed_tokens): Embedding(32000, 4096, padding_idx=0)
+                           (layers): Mo...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+           │    │                       [-0.0112, -0.0112, -0.0112,  ..., -0.0112,...
+           │    └ <function Module._call_impl at 0x7ff9462e70a0>
+           └ MultiBackboneChannelConcatenationVisionTower(
+               (vision_towers): ModuleList(
+                 (0): None
+                 (1): ConvNextVisionTower(
+                 ...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1561, in _call_impl
+    result = forward_call(*args, **kwargs)
+             │             │       └ {}
+             │             └ (tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+             │                         [-0.0112, -0.0112, -0.0112,  ..., -0.0112,...
+             └ <bound method MultiBackboneChannelConcatenationVisionTower.forward of MultiBackboneChannelConcatenationVisionTower(
+                 (vision...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/multi_backbone_channel_concatenation_encoder.py", line 222, in forward
+    feature = vision_tower(resized_x)
+              │            └ tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+              │                        [-0.0112, -0.0112, -0.0112,  ..., -0.0112, ...
+              └ Pix2StructLargeVisionTower(
+                  (vision_tower): Pix2StructVisionModel(
+                    (embeddings): Pix2StructVisionEmbeddings(
+                      (pat...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+           │    │                       [-0.0112, -0.0112, -0.0112,  ..., -0.0112,...
+           │    └ <function Module._call_impl at 0x7ff9462e70a0>
+           └ Pix2StructLargeVisionTower(
+               (vision_tower): Pix2StructVisionModel(
+                 (embeddings): Pix2StructVisionEmbeddings(
+                   (pat...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1561, in _call_impl
+    result = forward_call(*args, **kwargs)
+             │             │       └ {}
+             │             └ (tensor([[[[-0.0112, -0.0112, -0.0112,  ..., -0.0112, -0.0112, -0.0112],
+             │                         [-0.0112, -0.0112, -0.0112,  ..., -0.0112,...
+             └ <bound method Pix2StructLargeVisionTower.forward of Pix2StructLargeVisionTower(
+                 (vision_tower): Pix2StructVisionModel(
+                   ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/model/multimodal_encoder/pix2struct_encoder.py", line 108, in forward
+    x = self.pix2struct_processor(images=x.float(), return_tensors="pt")
+        │    │                           │ └ <method 'float' of 'torch._C.TensorBase' objects>
+        │    │                           └ tensor([[[[121.5000, 121.5000, 121.5000,  ..., 121.5000, 121.5000, 121.5000],
+        │    │                                       [121.5000, 121.5000, 121.5000,  ..., ...
+        │    └ Pix2StructProcessor:
+        │      - image_processor: Pix2StructImageProcessor {
+        │        "do_convert_rgb": true,
+        │        "do_normalize": true,
+        │        "image...
+        └ Pix2StructLargeVisionTower(
+            (vision_tower): Pix2StructVisionModel(
+              (embeddings): Pix2StructVisionEmbeddings(
+                (pat...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/models/pix2struct/processing_pix2struct.py", line 104, in __call__
+    encoding_image_processor = self.image_processor(
+                               │    └ Pix2StructImageProcessor {
+                               │        "do_convert_rgb": true,
+                               │        "do_normalize": true,
+                               │        "image_processor_type": "Pix2StructImageProces...
+                               └ Pix2StructProcessor:
+                                 - image_processor: Pix2StructImageProcessor {
+                                   "do_convert_rgb": true,
+                                   "do_normalize": true,
+                                   "image...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/image_processing_utils.py", line 552, in __call__
+    return self.preprocess(images, **kwargs)
+           │    │          │         └ {'return_tensors': 'pt', 'max_patches': 2048}
+           │    │          └ tensor([[[[121.5000, 121.5000, 121.5000,  ..., 121.5000, 121.5000, 121.5000],
+           │    │                      [121.5000, 121.5000, 121.5000,  ..., ...
+           │    └ <function Pix2StructImageProcessor.preprocess at 0x7ff8c8081bd0>
+           └ Pix2StructImageProcessor {
+               "do_convert_rgb": true,
+               "do_normalize": true,
+               "image_processor_type": "Pix2StructImageProces...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/models/pix2struct/image_processing_pix2struct.py", line 456, in preprocess
+    encoded_outputs = BatchFeature(
+                      └ <class 'transformers.image_processing_utils.BatchFeature'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/feature_extraction_utils.py", line 78, in __init__
+    self.convert_to_tensors(tensor_type=tensor_type)
+    │    │                              └ 'pt'
+    │    └ <function BatchFeature.convert_to_tensors at 0x7ff90f10da20>
+    └ {'flattened_patches': [array([[1.        , 1.        , 0.6354567 , ..., 0.6354567 , 0.49301797,
+              0.22001024],
+             [...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/transformers/feature_extraction_utils.py", line 188, in convert_to_tensors
+    raise ValueError(
+
+ValueError: Unable to create tensor, you should probably activate padding with 'padding=True' to have batched tensors with the same length.

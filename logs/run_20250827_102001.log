@@ -1,0 +1,1222 @@
+2025-08-27 10:22:19.198 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:28:17.737 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:43:07.879 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:52:26.873 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 10:56:31.089 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:01:25.940 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:08:03.312 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:25:57.084 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 12:05:09.826 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 12:14:00.174 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_MME.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {0: 'A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/28_MME.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc1a01bce50>, 'json': <function load.<locals>.load_json at 0x7fc1974b0d30>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/28_MME.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/28_MME.pkl'
+2025-08-27 10:26:08.678 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMBench_DEV_EN combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMBench_DEV_EN.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_MMBench_DEV_EN.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {241: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and po...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMBench_DEV_EN.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc19661e200>, 'json': <function load.<locals>.load_json at 0x7fc19661e8c0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMBench_DEV_EN.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMBench_DEV_EN.pkl'
+2025-08-27 10:35:33.220 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset SEEDBench_IMG combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_SEEDBench_IMG.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_SEEDBench_IMG.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {101669: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_SEEDBench_IMG.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc211befd90>, 'json': <function load.<locals>.load_json at 0x7fc211befeb0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_SEEDBench_IMG.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_SEEDBench_IMG.pkl'
+2025-08-27 10:43:07.851 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset GQA_TestDev_Balanced combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_GQA_TestDev_Balanced.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_GQA_TestDev_Balanced.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {'n161313_1': "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_GQA_TestDev_Balanced.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc19717fe20>, 'json': <function load.<locals>.load_json at 0x7fc19717f490>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_GQA_TestDev_Balanced.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_GQA_TestDev_Balanced.pkl'
+2025-08-27 10:46:00.859 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset ScienceQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ScienceQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_ScienceQA_VAL.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ScienceQA_VAL.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc1a018dea0>, 'json': <function load.<locals>.load_json at 0x7fc1a01bd900>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ScienceQA_VAL.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ScienceQA_VAL.pkl'
+2025-08-27 10:54:11.344 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMMU_DEV_VAL combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMMU_DEV_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_MMMU_DEV_VAL.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMMU_DEV_VAL.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc211b7add0>, 'json': <function load.<locals>.load_json at 0x7fc19768e7a0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMMU_DEV_VAL.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMMU_DEV_VAL.pkl'
+2025-08-27 10:56:30.919 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MathVista_MINI combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MathVista_MINI.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_MathVista_MINI.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MathVista_MINI.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc197112b90>, 'json': <function load.<locals>.load_json at 0x7fc197112950>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MathVista_MINI.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MathVista_MINI.pkl'
+2025-08-27 10:59:46.213 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset AI2D_TEST combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_AI2D_TEST.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_AI2D_TEST.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {345802: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_AI2D_TEST.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc19661e830>, 'json': <function load.<locals>.load_json at 0x7fc19661fac0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_AI2D_TEST.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_AI2D_TEST.pkl'
+2025-08-27 11:03:54.070 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset ChartQA_TEST combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ChartQA_TEST.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_ChartQA_TEST.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ChartQA_TEST.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc19717eb90>, 'json': <function load.<locals>.load_json at 0x7fc19717e3b0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ChartQA_TEST.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_ChartQA_TEST.pkl'
+2025-08-27 11:08:03.208 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset OCRBench combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_OCRBench.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_OCRBench.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {0: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_OCRBench.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc1974b0e50>, 'json': <function load.<locals>.load_json at 0x7fc19768eb90>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_OCRBench.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_OCRBench.pkl'
+2025-08-27 11:24:25.397 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset TextVQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_TextVQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_TextVQA_VAL.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {34602: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_TextVQA_VAL.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc1968f05e0>, 'json': <function load.<locals>.load_json at 0x7fc1968f2050>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_TextVQA_VAL.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_TextVQA_VAL.pkl'
+2025-08-27 12:02:47.829 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset DocVQA_VAL combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_DocVQA_VAL.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_DocVQA_VAL.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {49153: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and ...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_DocVQA_VAL.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc211b7add0>, 'json': <function load.<locals>.load_json at 0x7fc211befd00>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_DocVQA_VAL.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_DocVQA_VAL.pkl'
+2025-08-27 12:05:09.800 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMVP combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMVP.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_MMVP.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {1: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMVP.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc1a018df30>, 'json': <function load.<locals>.load_json at 0x7fc1a031c1f0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMVP.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_MMVP.pkl'
+2025-08-27 12:06:46.378 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset RealWorldQA combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_RealWorldQA.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_RealWorldQA.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {0: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_RealWorldQA.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc19717fe20>, 'json': <function load.<locals>.load_json at 0x7fc19717ecb0>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_RealWorldQA.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_RealWorldQA.pkl'
+2025-08-27 12:15:48.377 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset CV-Bench-2D combination failed: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_CV-Bench-2D.pkl', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fc211b7ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fc211b79990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 194, in infer_data_job
+    data_all.update(load(tmpl.format(i)))
+    │        │      │    │    │      └ 1
+    │        │      │    │    └ <method 'format' of 'str' objects>
+    │        │      │    └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/{}8_CV-Bench-2D.pkl'
+    │        │      └ <function load at 0x7fc240c49ab0>
+    │        └ <method 'update' of 'dict' objects>
+    └ {0: "A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and poli...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 198, in load
+    return handlers[suffix](f)
+           │        │       └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_CV-Bench-2D.pkl'
+           │        └ 'pkl'
+           └ {'pkl': <function load.<locals>.load_pkl at 0x7fc19768eef0>, 'json': <function load.<locals>.load_json at 0x7fc19768f880>, 'j...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/smp/file.py", line 164, in load_pkl
+    return pickle.load(open(pth, 'rb'))
+           │      │         └ 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_CV-Bench-2D.pkl'
+           │      └ <built-in function load>
+           └ <module 'pickle' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/pickle.py'>
+
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/llava_v1.5_13b/T20250827_Gbd4aa605/18_CV-Bench-2D.pkl'
+          (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fdb49ca9f30>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ LlavaLlamaModel(
+        (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+        (layers): ModuleList(
+          (0-39): 40 x LlamaDecode...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fdb49ca9f30>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ ModuleList(
+        (0-39): 40 x LlamaDecoderLayer(
+          (self_attn): LlamaSdpaAttention(
+            (q_proj): Linear(in_features=5120, o...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fdb49ca9f30>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ LlamaDecoderLayer(
+        (self_attn): LlamaSdpaAttention(
+          (q_proj): Linear(in_features=5120, out_features=5120, bias=False)
+       ...
+  [Previous line repeated 2 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[-2.8229e-04,  2.7100e-02,  2.7924e-03,  ..., -2.4292e-02,
+                    │              2.2095e-02, -6.1646e-03],
+                    │    ...
+                    └ <function Module.cuda.<locals>.<lambda> at 0x7fdb49ca9f30>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                              │  │ │    └ None
+                              │  │ └ <method 'cuda' of 'torch._C.TensorBase' objects>
+                              │  └ Parameter containing:
+                              │    tensor([[-2.8229e-04,  2.7100e-02,  2.7924e-03,  ..., -2.4292e-02,
+                              │              2.2095e-02, -6.1646e-03],
+                              │    ...
+                              └ Parameter containing:
+                                tensor([[-2.8229e-04,  2.7100e-02,  2.7924e-03,  ..., -2.4292e-02,
+                                          2.2095e-02, -6.1646e-03],
+                                ...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 136.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 113.06 MiB is free. Process 246479 has 30.73 GiB memory in use. Process 39289 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 17.76 GiB memory in use. Of the allocated memory 16.18 GiB is allocated by PyTorch, and 40.09 MiB is reserved 2025-08-27 10:43:55.494 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMMU_DEV_VAL combination failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 9.06 MiB is free. Process 68010 has 31.73 GiB memory2025-08-27 10:43:55.569 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MMMU_DEV_VAL combination failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 13.06 MiB is free. Process 246479 has 30.73 GiB memory in use. Process 39289 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 17.85 GiB memory in use. Of the allocated memory 16.31 GiB is allocated by PyTorch, and 3.95 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fdbc190ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fdbc1909990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fdbc1909900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 61, in __init__
+    raise err
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 43, in __init__
+    load_pretrained_model(
+    └ <function load_pretrained_model at 0x7fdbc190add0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/builder.py", line 142, in load_pretrained_model
+    vision_tower.to(device=device, dtype=torch.float16)
+    │            │         │             │     └ torch.float16
+    │            │         │             └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+    │            │         └ 'cuda'
+    │            └ <function Module.to at 0x7fdc04f17250>
+    └ CLIPVisionTower(
+        (vision_tower): CLIPVisionModel(
+          (vision_model): CLIPVisionTransformer(
+            (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1152, in to
+    return self._apply(convert)
+           │    │      └ <function Module.to.<locals>.convert at 0x7fdb49ae4af0>
+           │    └ <function Module._apply at 0x7fdc04f16b90>
+           └ CLIPVisionTower(
+               (vision_tower): CLIPVisionModel(
+                 (vision_model): CLIPVisionTransformer(
+                   (embeddings): CLIPVision...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fdb49ae4af0>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ CLIPVisionModel(
+        (vision_model): CLIPVisionTransformer(
+          (embeddings): CLIPVisionEmbeddings(
+            (patch_embedding): Co...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fdb49ae4af0>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ CLIPVisionTransformer(
+        (embeddings): CLIPVisionEmbeddings(
+          (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), str...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fdb49ae4af0>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ CLIPEncoder(
+        (layers): ModuleList(
+          (0-23): 24 x CLIPEncoderLayer(
+            (self_attn): CLIPAttention(
+              (k_proj): L...
+  [Previous line repeated 4 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[ 1.5793e-02, -8.3160e-03,  2.2156e-02,  ...,  1.8814e-02,
+                    │             -5.4436e-03, -1.1604e-02],
+                    │    ...
+                    └ <function Module.to.<locals>.convert at 0x7fdb49ae4af0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1150, in convert
+    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)
+           │ │  │       │        │ │                      │ │                       └ False
+           │ │  │       │        │ │                      │ └ <method 'is_complex' of 'torch._C.TensorBase' objects>
+           │ │  │       │        │ │                      └ Parameter containing:
+           │ │  │       │        │ │                        tensor([[ 1.5793e-02, -8.3160e-03,  2.2156e-02,  ...,  1.8814e-02,
+           │ │  │       │        │ │                                 -5.4436e-03, -1.1604e-02],
+           │ │  │       │        │ │                        ...
+           │ │  │       │        │ └ <method 'is_floating_point' of 'torch._C.TensorBase' objects>
+           │ │  │       │        └ Parameter containing:
+           │ │  │       │          tensor([[ 1.5793e-02, -8.3160e-03,  2.2156e-02,  ...,  1.8814e-02,
+           │ │  │       │                   -5.4436e-03, -1.1604e-02],
+           │ │  │       │          ...
+           │ │  │       └ torch.float16
+           │ │  └ device(type='cuda')
+           │ └ <method 'to' of 'torch._C.TensorBase' objects>
+           └ Parameter containing:
+             tensor([[ 1.5793e-02, -8.3160e-03,  2.2156e-02,  ...,  1.8814e-02,
+                      -5.4436e-03, -1.1604e-02],
+             ...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 13.06 MiB is free. Process 246479 has 30.73 GiB memory in use. Process 39289 has 30.72 GiB memory in use.2025-08-27 10:47:08.417 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MathVista_MINI combination failed: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 39.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.83 GiB memory in use. Of the allocated memory 15.25 2025-08-27 10:47:08.408 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset MathVista_MINI combination failed: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 25.06 MiB is free. Process 246479 has 30.73 GiB memory in use. Process 39289 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 17.84 GiB memory in use. Of the allocated memory 16.26 GiB is allocated by PyTorch, and 43.95 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fdbc190ab00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fdbc1909990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fdbc1909900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 63, in __init__
+    self.model = self.model.cuda()
+    │    │       │    │     └ <function Module.cuda at 0x7fdbc23b4ca0>
+    │    │       │    └ LlavaLlamaForCausalLM(
+    │    │       │        (model): LlavaLlamaModel(
+    │    │       │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │    │       │          (layers): Mo...
+    │    │       └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fdb49c89690>
+    │    └ LlavaLlamaForCausalLM(
+    │        (model): LlavaLlamaModel(
+    │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          (layers): Mo...
+    └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fdb49c89690>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/modeling_utils.py", line 2569, in cuda
+    return super().cuda(*args, **kwargs)
+                         │       └ {}
+                         └ ()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           │    │                       └ None
+           │    └ <function Module._apply at 0x7fdc04f16b90>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fdbc190b910>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ LlavaLlamaModel(
+        (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+        (layers): ModuleList(
+          (0-39): 40 x LlamaDecode...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fdbc190b910>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ ModuleList(
+        (0-39): 40 x LlamaDecoderLayer(
+          (self_attn): LlamaSdpaAttention(
+            (q_proj): Linear(in_features=5120, o...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fdbc190b910>
+    │      └ <function Module._apply at 0x7fdc04f16b90>
+    └ LlamaDecoderLayer(
+        (self_attn): LlamaSdpaAttention(
+          (q_proj): Linear(in_features=5120, out_features=5120, bias=False)
+       ...
+  [Previous line repeated 2 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[ 0.0132, -0.0134,  0.0182,  ...,  0.0096,  0.0035, -0.0014],
+                    │            [-0.0012,  0.0083, -0.026...
+                    └ <function Module.cuda.<locals>.<lambda> at 0x7fdbc190b910>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                              │  │ │    └ None
+                              │  │ └ <method 'cuda' of 'torch._C.TensorBase' objects>
+                              │  └ Parameter containing:
+                              │    tensor([[ 0.0132, -0.0134,  0.0182,  ...,  0.0096,  0.0035, -0.0014],
+                              │            [-0.0012,  0.0083, -0.026...
+                              └ Parameter containing:
+                                tensor([[ 0.0132, -0.0134,  0.0182,  ...,  0.0096,  0.0035, -0.0014],
+                                        [-0.0012,  0.0083, -0.026...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 25.06 MiB is free. Process 246479 has 30.73 GiB memory in use. Process 39289 has 30.72 GiB memory in use2025-08-27 10:54:56.961 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset AI2D_TEST combination failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 19.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.85 GiB memory in use. Of the allocated memory 15.29 GiB is allocated by PyTorch, and 24.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb570b4eb00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb570b4d990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb570b4d900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 61, in __init__
+    raise err
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 43, in __init__
+    load_pretrained_model(
+    └ <function load_pretrained_model at 0x7fb570b4edd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/builder.py", line 142, in load_pretrained_model
+    vision_tower.to(device=device, dtype=torch.float16)
+    │            │         │             │     └ torch.float16
+    │            │         │             └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+    │            │         └ 'cuda'
+    │            └ <function Module.to at 0x7fb5b3f3f250>
+    └ CLIPVisionTower(
+        (vision_tower): CLIPVisionModel(
+          (vision_model): CLIPVisionTransformer(
+            (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1152, in to
+    return self._apply(convert)
+           │    │      └ <function Module.to.<locals>.convert at 0x7fb4fecaff40>
+           │    └ <function Module._apply at 0x7fb5b3f3eb90>
+           └ CLIPVisionTower(
+               (vision_tower): CLIPVisionModel(
+                 (vision_model): CLIPVisionTransformer(
+                   (embeddings): CLIPVision...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fecaff40>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPVisionModel(
+        (vision_model): CLIPVisionTransformer(
+          (embeddings): CLIPVisionEmbeddings(
+            (patch_embedding): Co...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fecaff40>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPVisionTransformer(
+        (embeddings): CLIPVisionEmbeddings(
+          (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), str...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fecaff40>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPEncoder(
+        (layers): ModuleList(
+          (0-23): 24 x CLIPEncoderLayer(
+            (self_attn): CLIPAttention(
+              (k_proj): L...
+  [Previous line repeated 4 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[-0.0150,  0.0078,  0.0025,  ..., -0.0011, -0.0016,  0.0092],
+                    │            [-0.0219,  0.0313,  0.012...
+                    └ <function Module.to.<locals>.convert at 0x7fb4fecaff40>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1150, in convert
+    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)
+           │ │  │       │        │ │                      │ │                       └ False
+           │ │  │       │        │ │                      │ └ <method 'is_complex' of 'torch._C.TensorBase' objects>
+           │ │  │       │        │ │                      └ Parameter containing:
+           │ │  │       │        │ │                        tensor([[-0.0150,  0.0078,  0.0025,  ..., -0.0011, -0.0016,  0.0092],
+           │ │  │       │        │ │                                [-0.0219,  0.0313,  0.012...
+           │ │  │       │        │ └ <method 'is_floating_point' of 'torch._C.TensorBase' objects>
+           │ │  │       │        └ Parameter containing:
+           │ │  │       │          tensor([[-0.0150,  0.0078,  0.0025,  ..., -0.0011, -0.0016,  0.0092],
+           │ │  │       │                  [-0.0219,  0.0313,  0.012...
+           │ │  │       └ torch.float16
+           │ │  └ device(type='cuda')
+           │ └ <method 'to' of 'torch._C.TensorBase' objects>
+           └ Parameter containing:
+             tensor([[-0.0150,  0.0078,  0.0025,  ..., -0.0011, -0.0016,  0.0092],
+                     [-0.0219,  0.0313,  0.012...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 19.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.85 GiB memory in use. Of the allocated memory 15.29 GiB is allocated by PyTorch, and 24.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2025-08-27 10:55:58.672 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset ChartQA_TEST combination failed: CUDA out of memory. Tried to allocate 136.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 135.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.73 GiB memory in use. Of the allocated memory 15.15 GiB is allocated by PyTorch, and 44.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb570b4eb00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb570b4d990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb570b4d900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 63, in __init__
+    self.model = self.model.cuda()
+    │    │       │    │     └ <function Module.cuda at 0x7fb5715f8ca0>
+    │    │       │    └ LlavaLlamaForCausalLM(
+    │    │       │        (model): LlavaLlamaModel(
+    │    │       │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │    │       │          (layers): Mo...
+    │    │       └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fb4fe620cd0>
+    │    └ LlavaLlamaForCausalLM(
+    │        (model): LlavaLlamaModel(
+    │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          (layers): Mo...
+    └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fb4fe620cd0>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/modeling_utils.py", line 2569, in cuda
+    return super().cuda(*args, **kwargs)
+                         │       └ {}
+                         └ ()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           │    │                       └ None
+           │    └ <function Module._apply at 0x7fb5b3f3eb90>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fb4fe7b67a0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ LlavaLlamaModel(
+        (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+        (layers): ModuleList(
+          (0-39): 40 x LlamaDecode...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fb4fe7b67a0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ ModuleList(
+        (0-39): 40 x LlamaDecoderLayer(
+          (self_attn): LlamaSdpaAttention(
+            (q_proj): Linear(in_features=5120, o...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fb4fe7b67a0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ LlamaDecoderLayer(
+        (self_attn): LlamaSdpaAttention(
+          (q_proj): Linear(in_features=5120, out_features=5120, bias=False)
+       ...
+  [Previous line repeated 2 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[-0.0234, -0.0049,  0.0232,  ...,  0.0184,  0.0173,  0.0055],
+                    │            [-0.0031, -0.0089, -0.001...
+                    └ <function Module.cuda.<locals>.<lambda> at 0x7fb4fe7b67a0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                              │  │ │    └ None
+                              │  │ └ <method 'cuda' of 'torch._C.TensorBase' objects>
+                              │  └ Parameter containing:
+                              │    tensor([[-0.0234, -0.0049,  0.0232,  ...,  0.0184,  0.0173,  0.0055],
+                              │            [-0.0031, -0.0089, -0.001...
+                              └ Parameter containing:
+                                tensor([[-0.0234, -0.0049,  0.0232,  ...,  0.0184,  0.0173,  0.0055],
+                                        [-0.0031, -0.0089, -0.001...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 136.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 135.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.73 GiB memory in use. Of the allocated memory 15.15 GiB is allocated by PyTorch, and 44.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2025-08-27 10:57:18.305 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset OCRBench combination failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 15.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.85 GiB memory in use. Of the allocated memory 15.30 GiB is allocated by PyTorch, and 12.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb570b4eb00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb570b4d990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb570b4d900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 61, in __init__
+    raise err
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 43, in __init__
+    load_pretrained_model(
+    └ <function load_pretrained_model at 0x7fb570b4edd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/builder.py", line 142, in load_pretrained_model
+    vision_tower.to(device=device, dtype=torch.float16)
+    │            │         │             │     └ torch.float16
+    │            │         │             └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+    │            │         └ 'cuda'
+    │            └ <function Module.to at 0x7fb5b3f3f250>
+    └ CLIPVisionTower(
+        (vision_tower): CLIPVisionModel(
+          (vision_model): CLIPVisionTransformer(
+            (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1152, in to
+    return self._apply(convert)
+           │    │      └ <function Module.to.<locals>.convert at 0x7fb4fecafeb0>
+           │    └ <function Module._apply at 0x7fb5b3f3eb90>
+           └ CLIPVisionTower(
+               (vision_tower): CLIPVisionModel(
+                 (vision_model): CLIPVisionTransformer(
+                   (embeddings): CLIPVision...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fecafeb0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPVisionModel(
+        (vision_model): CLIPVisionTransformer(
+          (embeddings): CLIPVisionEmbeddings(
+            (patch_embedding): Co...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fecafeb0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPVisionTransformer(
+        (embeddings): CLIPVisionEmbeddings(
+          (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), str...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fecafeb0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPEncoder(
+        (layers): ModuleList(
+          (0-23): 24 x CLIPEncoderLayer(
+            (self_attn): CLIPAttention(
+              (k_proj): L...
+  [Previous line repeated 4 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[-6.8474e-03, -1.1681e-02, -1.7517e-02,  ...,  1.0986e-02,
+                    │             -1.8341e-02,  2.0432e-02],
+                    │    ...
+                    └ <function Module.to.<locals>.convert at 0x7fb4fecafeb0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1150, in convert
+    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)
+           │ │  │       │        │ │                      │ │                       └ False
+           │ │  │       │        │ │                      │ └ <method 'is_complex' of 'torch._C.TensorBase' objects>
+           │ │  │       │        │ │                      └ Parameter containing:
+           │ │  │       │        │ │                        tensor([[-6.8474e-03, -1.1681e-02, -1.7517e-02,  ...,  1.0986e-02,
+           │ │  │       │        │ │                                 -1.8341e-02,  2.0432e-02],
+           │ │  │       │        │ │                        ...
+           │ │  │       │        │ └ <method 'is_floating_point' of 'torch._C.TensorBase' objects>
+           │ │  │       │        └ Parameter containing:
+           │ │  │       │          tensor([[-6.8474e-03, -1.1681e-02, -1.7517e-02,  ...,  1.0986e-02,
+           │ │  │       │                   -1.8341e-02,  2.0432e-02],
+           │ │  │       │          ...
+           │ │  │       └ torch.float16
+           │ │  └ device(type='cuda')
+           │ └ <method 'to' of 'torch._C.TensorBase' objects>
+           └ Parameter containing:
+             tensor([[-6.8474e-03, -1.1681e-02, -1.7517e-02,  ...,  1.0986e-02,
+                      -1.8341e-02,  2.0432e-02],
+             ...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 15.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.85 GiB memory in use. Of the allocated memory 15.30 GiB is allocated by PyTorch, and 12.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2025-08-27 11:00:50.871 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset TextVQA_VAL combination failed: CUDA out of memory. Tried to allocate 136.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 131.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.74 GiB memory in use. Of the allocated memory 15.17 GiB is allocated by PyTorch, and 32.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb570b4eb00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb570b4d990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb570b4d900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 63, in __init__
+    self.model = self.model.cuda()
+    │    │       │    │     └ <function Module.cuda at 0x7fb5715f8ca0>
+    │    │       │    └ LlavaLlamaForCausalLM(
+    │    │       │        (model): LlavaLlamaModel(
+    │    │       │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │    │       │          (layers): Mo...
+    │    │       └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fb4ff35c130>
+    │    └ LlavaLlamaForCausalLM(
+    │        (model): LlavaLlamaModel(
+    │          (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+    │          (layers): Mo...
+    └ <vlmeval.vlm.llava.llava.LLaVA object at 0x7fb4ff35c130>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/transformers/modeling_utils.py", line 2569, in cuda
+    return super().cuda(*args, **kwargs)
+                         │       └ {}
+                         └ ()
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           │    │                       └ None
+           │    └ <function Module._apply at 0x7fb5b3f3eb90>
+           └ LlavaLlamaForCausalLM(
+               (model): LlavaLlamaModel(
+                 (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+                 (layers): Mo...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fb4feaf5360>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ LlavaLlamaModel(
+        (embed_tokens): Embedding(32000, 5120, padding_idx=0)
+        (layers): ModuleList(
+          (0-39): 40 x LlamaDecode...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fb4feaf5360>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ ModuleList(
+        (0-39): 40 x LlamaDecoderLayer(
+          (self_attn): LlamaSdpaAttention(
+            (q_proj): Linear(in_features=5120, o...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.cuda.<locals>.<lambda> at 0x7fb4feaf5360>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ LlamaDecoderLayer(
+        (self_attn): LlamaSdpaAttention(
+          (q_proj): Linear(in_features=5120, out_features=5120, bias=False)
+       ...
+  [Previous line repeated 2 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[ 0.0076,  0.0089, -0.0189,  ..., -0.0037, -0.0317,  0.0114],
+                    │            [ 0.0001,  0.0182,  0.007...
+                    └ <function Module.cuda.<locals>.<lambda> at 0x7fb4feaf5360>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 911, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                              │  │ │    └ None
+                              │  │ └ <method 'cuda' of 'torch._C.TensorBase' objects>
+                              │  └ Parameter containing:
+                              │    tensor([[ 0.0076,  0.0089, -0.0189,  ..., -0.0037, -0.0317,  0.0114],
+                              │            [ 0.0001,  0.0182,  0.007...
+                              └ Parameter containing:
+                                tensor([[ 0.0076,  0.0089, -0.0189,  ..., -0.0037, -0.0317,  0.0114],
+                                        [ 0.0001,  0.0182,  0.007...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 136.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 131.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.74 GiB memory in use. Of the allocated memory 15.17 GiB is allocated by PyTorch, and 32.08 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2025-08-27 11:04:40.215 | ERROR    | __main__:main:494 - Model llava_v1.5_13b x Dataset DocVQA_VAL combination failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 11.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.85 GiB memory in use. Of the allocated memory 15.31 GiB is allocated by PyTorch, and 7.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables), skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb570b4eb00>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb570b4d990>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb570b4d900>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'llava_v1.5_13b'
+            │             │             │                     └ 'llava_v1.5_13b'
+            │             │             └ {}
+            │             └ 'llava_v1.5_13b'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 61, in __init__
+    raise err
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/llava/llava.py", line 43, in __init__
+    load_pretrained_model(
+    └ <function load_pretrained_model at 0x7fb570b4edd0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/MMVP/LLaVA/llava/model/builder.py", line 142, in load_pretrained_model
+    vision_tower.to(device=device, dtype=torch.float16)
+    │            │         │             │     └ torch.float16
+    │            │         │             └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/__init__.py'>
+    │            │         └ 'cuda'
+    │            └ <function Module.to at 0x7fb5b3f3f250>
+    └ CLIPVisionTower(
+        (vision_tower): CLIPVisionModel(
+          (vision_model): CLIPVisionTransformer(
+            (embeddings): CLIPVision...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1152, in to
+    return self._apply(convert)
+           │    │      └ <function Module.to.<locals>.convert at 0x7fb4fe9a1cf0>
+           │    └ <function Module._apply at 0x7fb5b3f3eb90>
+           └ CLIPVisionTower(
+               (vision_tower): CLIPVisionModel(
+                 (vision_model): CLIPVisionTransformer(
+                   (embeddings): CLIPVision...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fe9a1cf0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPVisionModel(
+        (vision_model): CLIPVisionTransformer(
+          (embeddings): CLIPVisionEmbeddings(
+            (patch_embedding): Co...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fe9a1cf0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPVisionTransformer(
+        (embeddings): CLIPVisionEmbeddings(
+          (patch_embedding): Conv2d(3, 1024, kernel_size=(14, 14), str...
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 802, in _apply
+    module._apply(fn)
+    │      │      └ <function Module.to.<locals>.convert at 0x7fb4fe9a1cf0>
+    │      └ <function Module._apply at 0x7fb5b3f3eb90>
+    └ CLIPEncoder(
+        (layers): ModuleList(
+          (0-23): 24 x CLIPEncoderLayer(
+            (self_attn): CLIPAttention(
+              (k_proj): L...
+  [Previous line repeated 4 more times]
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 825, in _apply
+    param_applied = fn(param)
+                    │  └ Parameter containing:
+                    │    tensor([[-0.0060, -0.0143,  0.0279,  ..., -0.0150,  0.0291,  0.0124],
+                    │            [ 0.0095, -0.0208, -0.011...
+                    └ <function Module.to.<locals>.convert at 0x7fb4fe9a1cf0>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/mmvp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1150, in convert
+    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)
+           │ │  │       │        │ │                      │ │                       └ False
+           │ │  │       │        │ │                      │ └ <method 'is_complex' of 'torch._C.TensorBase' objects>
+           │ │  │       │        │ │                      └ Parameter containing:
+           │ │  │       │        │ │                        tensor([[-0.0060, -0.0143,  0.0279,  ..., -0.0150,  0.0291,  0.0124],
+           │ │  │       │        │ │                                [ 0.0095, -0.0208, -0.011...
+           │ │  │       │        │ └ <method 'is_floating_point' of 'torch._C.TensorBase' objects>
+           │ │  │       │        └ Parameter containing:
+           │ │  │       │          tensor([[-0.0060, -0.0143,  0.0279,  ..., -0.0150,  0.0291,  0.0124],
+           │ │  │       │                  [ 0.0095, -0.0208, -0.011...
+           │ │  │       └ torch.float16
+           │ │  └ device(type='cuda')
+           │ └ <method 'to' of 'torch._C.TensorBase' objects>
+           └ Parameter containing:
+             tensor([[-0.0060, -0.0143,  0.0279,  ..., -0.0150,  0.0291,  0.0124],
+                     [ 0.0095, -0.0208, -0.011...
+
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.33 GiB of which 11.06 MiB is free. Process 68010 has 31.73 GiB memory in use. Process 39294 has 30.72 GiB memory in use. Including non-PyTorch memory, this process has 16.85 GiB memory in use. Of the allocated memory 15.31 GiB is allocated by PyTorch, and 7.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2025-08-27 11:08:03.312 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 11:25:57.083 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 12:05:09.826 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 12:14:00.174 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+3 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 12:05:09.826 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-27 12:14:00.174 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus

@@ -1,0 +1,77 @@
+2025-08-28 20:31:41.507 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 20:31:43.264 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:76 - Skipping vision tower: palisiglip with index: 0
+2025-08-28 20:32:11.641 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset MME combination failed: 'siglip', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fd6838a81f0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fd683877010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fd683876f80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+               │     └ <function BaseModel.generate at 0x7fd68d534c10>
+               └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7fd6838a0910>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+           │    └ <function Eagle2Chat.generate_inner at 0x7fd6839f03a0>
+           └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7fd6838a0910>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 204, in generate_inner
+    return self.generate_v2(message, dataset)
+           │    │           │        └ 'MME'
+           │    │           └ [{'type': 'text', 'value': 'Is this artwork titled st john the evangelist resuscitating drusiana? Please answer yes or no. An...
+           │    └ <function Eagle2Chat.generate_v2 at 0x7fd6839f0310>
+           └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7fd6838a0910>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 189, in generate_v2
+    response = self.model.chat(
+               │    │     └ <function Eagle2ChatModel.chat at 0x7fd63ae541f0>
+               │    └ Eagle2ChatModel(
+               │        (vision_model): MultiBackboneChannelConcatenationVisionModel(
+               │          (vision_model): MultiBackboneChannelConc...
+               └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7fd6838a0910>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 390, in chat
+    generation_output = self.generate(
+                        │    └ <function Eagle2ChatModel.generate at 0x7fd63ae54310>
+                        └ Eagle2ChatModel(
+                            (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                              (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'pixel_values': tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+           │     │                   [-0.6797, -0.7578, -0.8750...
+           │     └ (Eagle2ChatModel(
+           │         (vision_model): MultiBackboneChannelConcatenationVisionModel(
+           │           (vision_model): MultiBackboneChannelCon...
+           └ <function Eagle2ChatModel.generate at 0x7fd63ae54280>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 426, in generate
+    vit_embeds = self.extract_feature(pixel_values)
+                 │    │               └ tensor([[[[-0.6250, -0.7109, -0.8516,  ...,  0.4434,  0.4668,  0.4824],
+                 │    │                           [-0.6797, -0.7578, -0.8750,  ...,  0.4746, ...
+                 │    └ <function Eagle2ChatModel.extract_feature at 0x7fd63ae540d0>
+                 └ Eagle2ChatModel(
+                     (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                       (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 279, in extract_feature
+    siglip_embeds = vit_embeds['siglip']
+                    └ {'convnext': tensor([[[ 0.6602,  0.2354, -0.6055,  ..., -0.0801,  0.8164,  0.0723],
+                               [-0.2715,  0.8672, -0.6406,  ......
+
+KeyError: 'siglip'

@@ -1,0 +1,355 @@
+2025-08-22 17:06:18.776 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 17:06:47.238 | INFO     | vlmeval.vlm.cambrian.model.builder:load_pretrained_model:119 - Loading Cambrian from ../../checkpoints/cambrian-13b
+2025-08-22 17:06:47.727 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:134 - Loading **SigLIP CLIP** Vision Tower: siglip/CLIP-ViT-SO400M-14-384-interp576
+2025-08-22 17:06:47.727 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 17:06:47.727 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:118 - Loading **OpenAI CLIP** Vision Tower: openai/clip-vit-large-patch14-336-interp576
+2025-08-22 17:06:47.728 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 17:06:48.637 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:158 - Loading **DINO Vision Tower: facebook/dinov2-giant-res378-interp576
+2025-08-22 17:06:48.638 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 17:06:49.020 | INFO     | vlmeval.vlm.cambrian.model.multimodal_encoder.builder:build_vision_tower_aux_list:148 - Loading **ConvNeXt CLIP** Vision Tower: clip-convnext-XXL-multi-stage-interp9216
+2025-08-22 17:06:49.021 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.base_encoder:__init__:44 - Unfreezing MM Vision Tower: False
+2025-08-22 17:06:49.052 | INFO     | vlmeval.vlm.cambrian.model.language_model.cambrian_llama:__init__:69 - masked_index: []
+2025-08-22 17:08:47.881 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-08-22 18:28:38.029 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:03:28.057 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:26:00.979 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:47:30.909 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:56:41.024 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:06:13.499 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:26:55.625 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:27:47.660 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:27:51.789 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:28:12.409 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:44:39.281 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:48:13.940 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:54:29.871 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 23:07:22.828 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 23:19:01.440 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+807 | WARNING  | vlmeval.vlm.cambrian.model.multimodal_encoder.dino_encoder:load_model:88 - Overriding DinoVisionTower image size of 518 with 378
+2025-08-22 18:28:38.029 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 18:28:38.030 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 18:28:39.499 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 18:29:32.082 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset MMBench_DEV_EN has finished! 
+2025-08-22 18:29:32.082 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 18:29:32.084 | INFO     | __main__:main:476 - 
+--------------------------------------  -------------------
+split                                   dev
+Overall                                 0.7319587628865979
+AR                                      0.7537688442211056
+CP                                      0.8243243243243243
+FP-C                                    0.6293706293706294
+FP-S                                    0.7747440273037542
+LR                                      0.4745762711864407
+RR                                      0.7391304347826086
+action_recognition                      0.9074074074074074
+attribute_comparison                    0.6818181818181818
+attribute_recognition                   0.9324324324324325
+celebrity_recognition                   0.7777777777777778
+function_reasoning                      0.8354430379746836
+future_prediction                       0.4
+identity_reasoning                      0.9555555555555556
+image_emotion                           0.78
+image_quality                           0.5660377358490566
+image_scene                             0.9615384615384616
+image_style                             0.8301886792452831
+image_topic                             0.8611111111111112
+nature_relation                         0.7708333333333334
+object_localization                     0.6296296296296297
+ocr                                     0.7692307692307693
+physical_property_reasoning             0.5466666666666666
+physical_relation                       0.4583333333333333
+social_relation                         0.8604651162790697
+spatial_relationship                    0.24444444444444444
+structuralized_imagetext_understanding  0.5128205128205128
+--------------------------------------  -------------------
+2025-08-22 21:03:28.057 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:03:28.058 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 21:03:28.077 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 21:08:01.850 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset SEEDBench_IMG has finished! 
+2025-08-22 21:08:01.850 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 21:08:01.851 | INFO     | __main__:main:476 - 
+--------------------  ------------------
+split                 none
+Overall               0.7350337268128162
+Instance Attributes   0.7534953753495376
+Instance Identity     0.772801747678864
+Instance Interaction  0.7835051546391752
+Instance Location     0.65439672801636
+Instances Counting    0.681651001225991
+Scene Understanding   0.7830905636478784
+Spatial Relation      0.5829528158295282
+Text Understanding    0.5119047619047619
+Visual Reasoning      0.7854984894259819
+--------------------  ------------------
+2025-08-22 21:26:00.979 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:26:00.980 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 21:26:04.235 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset GQA_TestDev_Balanced has finished! 
+2025-08-22 21:26:04.236 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 21:26:04.237 | INFO     | __main__:main:476 - 
+-------  -------
+Overall  65.5271
+choose   85.2081
+compare  70.1188
+logical  80.9762
+query    51.3299
+verify   84.9911
+-------  -------
+2025-08-22 21:47:30.909 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:47:30.910 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 21:47:30.930 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 21:48:17.661 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset ScienceQA_VAL has finished! 
+2025-08-22 21:48:17.661 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 21:48:17.666 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------
+split                                val
+Overall                              0.7668097281831188
+Adaptations                          0.8958333333333334
+Adaptations and natural selection    1.0
+Age of Exploration                   1.0
+Ancient Egypt and Kush               1.0
+Ancient Mesopotamia                  1.0
+Animals                              1.0
+Astronomy                            0.8478260869565217
+Atoms and molecules                  0.7857142857142857
+Basic economic principles            0.375
+Chemical reactions                   1.0
+Cities                               0.625
+Classification                       0.9404761904761905
+Classification and scientific names  0.9787234042553191
+Climate change                       1.0
+Colonial America                     0.7142857142857143
+Context clues                        0.8
+Descriptive details                  1.0
+Designing experiments                0.9838709677419355
+Domain-specific vocabulary           0.8
+Early 19th century American history  1.0
+Early Americas                       0.5
+Earth events                         1.0
+Ecological interactions              0.64
+Ecosystems                           0.8656716417910447
+Engineering practices                0.9245283018867925
+English colonies in North America    0.717948717948718
+Force and motion                     0.52
+Fossils                              0.5882352941176471
+Genes to traits                      0.1702127659574468
+Geography                            0.7887323943661971
+Government                           1.0
+Independent reading comprehension    1.0
+Informational texts: level 1         1.0
+Magnets                              0.3157894736842105
+Maps                                 0.8225806451612904
+Materials                            0.8620689655172413
+Medieval Asia                        0.5
+Natural resources and human impacts  0.5
+Oceania: geography                   0.425531914893617
+Oceans and continents                1.0
+Oceans and continents                1.0
+Particle motion and energy           0.8235294117647058
+Persuasive strategies                0.5
+Physical Geography                   0.8837209302325582
+Plant reproduction                   0.6
+Plants                               1.0
+Plate tectonics                      1.0
+Read-alone texts                     1.0
+Rocks and minerals                   1.0
+Rome and the Byzantine Empire        0.5
+Scientific names                     1.0
+Solutions                            0.6567164179104478
+State capitals                       1.0
+States                               0.6666666666666666
+States of matter                     0.868421052631579
+The American Revolution              0.6666666666666666
+The Americas: geography              0.5333333333333333
+The Antebellum period                1.0
+The Civil War and Reconstruction     0.0
+The Silk Road                        1.0
+Thermal energy                       0.6666666666666666
+Velocity, acceleration, and forces   0.39215686274509803
+Visual elements                      0.8888888888888888
+Water cycle                          1.0
+Weather and climate                  0.515625
+World religions                      1.0
+-----------------------------------  -------------------
+2025-08-22 21:56:41.024 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 21:56:41.024 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 21:56:41.057 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 21:57:07.403 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset MMMU_DEV_VAL has finished! 
+2025-08-22 21:57:07.403 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 21:57:07.406 | INFO     | __main__:main:476 - 
+-----------------------------------  -------------------  -------------------
+split                                dev                  validation
+Overall                              0.44666666666666666  0.3977777777777778
+Accounting                           0.4                  0.36666666666666664
+Agriculture                          0.2                  0.43333333333333335
+Architecture_and_Engineering         0.4                  0.36666666666666664
+Art                                  0.6                  0.5666666666666667
+Art_Theory                           0.6                  0.6
+Basic_Medical_Science                0.8                  0.43333333333333335
+Biology                              0.4                  0.2
+Chemistry                            0.2                  0.26666666666666666
+Clinical_Medicine                    0.2                  0.36666666666666664
+Computer_Science                     0.4                  0.43333333333333335
+Design                               0.6                  0.5666666666666667
+Diagnostics_and_Laboratory_Medicine  0.2                  0.36666666666666664
+Economics                            0.6                  0.2
+Electronics                          0.2                  0.26666666666666666
+Energy_and_Power                     0.4                  0.4
+Finance                              0.6                  0.2
+Geography                            0.2                  0.3
+History                              1.0                  0.6333333333333333
+Literature                           0.6                  0.7
+Manage                               0.6                  0.4
+Marketing                            0.6                  0.36666666666666664
+Materials                            0.0                  0.4
+Math                                 0.2                  0.23333333333333334
+Mechanical_Engineering               0.6                  0.43333333333333335
+Music                                0.4                  0.36666666666666664
+Pharmacy                             0.2                  0.5
+Physics                              0.6                  0.3333333333333333
+Psychology                           0.6                  0.26666666666666666
+Public_Health                        0.2                  0.4
+Sociology                            0.8                  0.5666666666666667
+Art & Design                         0.55                 0.525
+Business                             0.56                 0.30666666666666664
+Health & Medicine                    0.32                 0.41333333333333333
+Humanities & Social Science          0.75                 0.5416666666666666
+Science                              0.32                 0.26666666666666666
+Tech & Engineering                   0.3142857142857143   0.3904761904761905
+-----------------------------------  -------------------  -------------------
+2025-08-22 22:06:13.499 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:06:13.499 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:06:13.623 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 22:08:11.635 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset MathVista_MINI has finished! 
+2025-08-22 22:08:11.635 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:08:11.637 | INFO     | __main__:main:476 - 
+--  ---------------------------  ----  ---  ---  -------  -------
+ 0  Overall                      1000  519  484  51.9     48.4
+ 1  scientific reasoning          122   92   63  75.4098  51.6393
+ 2  textbook question answering   158  105   83  66.4557  52.5316
+ 3  numeric commonsense           144   36   51  25       35.4167
+ 4  arithmetic reasoning          353   98  162  27.762   45.8924
+ 5  visual question answering     179   90   74  50.2793  41.3408
+ 6  geometry reasoning            239  188  109  78.6611  45.6067
+ 7  algebraic reasoning           281  215  126  76.5125  44.8399
+ 8  geometry problem solving      208  179   97  86.0577  46.6346
+ 9  math word problem             186   21  107  11.2903  57.5269
+10  logical reasoning              37   24   10  64.8649  27.027
+11  figure question answering     269  124  123  46.0967  45.7249
+12  statistical reasoning         301  114  165  37.8738  54.8173
+--  ---------------------------  ----  ---  ---  -------  -------
+2025-08-22 22:26:55.625 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:26:55.625 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:26:55.658 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 22:27:44.592 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset AI2D_TEST has finished! 
+2025-08-22 22:27:44.593 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:27:44.594 | INFO     | __main__:main:476 - 
+-------------------------  ------------------
+split                      none
+Overall                    0.7338082901554405
+atomStructure              0.75
+eclipses                   0.9354838709677419
+faultsEarthquakes          0.6785714285714286
+foodChainsWebs             0.8296041308089501
+lifeCycles                 0.6690647482014388
+moonPhaseEquinox           0.5740072202166066
+partsOfA                   0.7084188911704312
+partsOfTheEarth            0.75
+photosynthesisRespiration  0.7215189873417721
+rockCycle                  0.582089552238806
+rockStrata                 0.6585365853658537
+solarSystem                0.7777777777777778
+typesOf                    0.6880466472303207
+volcano                    0.875
+waterCNPCycle              0.5681818181818182
+-------------------------  ------------------
+2025-08-22 22:27:47.295 | WARNING  | __main__:main:326 - File already exists: outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_ChartQA_TEST.xlsx
+2025-08-22 22:27:47.295 | WARNING  | __main__:main:326 - File already exists: outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_ChartQA_TEST_acc.csv
+2025-08-22 22:27:47.660 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:27:47.660 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:27:48.946 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset ChartQA_TEST has finished! 
+2025-08-22 22:27:48.946 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:27:48.947 | INFO     | __main__:main:476 - 
+--------------  -----
+test_augmented  89.52
+test_human      56.48
+Overall         73
+--------------  -----
+2025-08-22 22:27:51.369 | WARNING  | __main__:main:326 - File already exists: outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_OCRBench.xlsx
+2025-08-22 22:27:51.370 | WARNING  | __main__:main:326 - File already exists: outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_OCRBench_score.json
+2025-08-22 22:27:51.789 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:27:51.789 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:27:51.893 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset OCRBench has finished! 
+2025-08-22 22:27:51.893 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:27:51.893 | INFO     | __main__:main:472 - 
+{
+    "Text Recognition": 206,
+    "Scene Text-centric VQA": 170,
+    "Doc-oriented VQA": 107,
+    "Key Information Extraction": 114,
+    "Handwritten Mathematical Expression Recognition": 0,
+    "Final Score": 597,
+    "Final Score Norm": 59.7
+}
+2025-08-22 22:28:11.674 | WARNING  | __main__:main:326 - File already exists: outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_TextVQA_VAL_acc.csv
+2025-08-22 22:28:11.675 | WARNING  | __main__:main:326 - File already exists: outputs/cambrian_13b/T20250822_Gbd4aa605/cambrian_13b_TextVQA_VAL.xlsx
+2025-08-22 22:28:12.409 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:28:12.409 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:28:14.334 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset TextVQA_VAL has finished! 
+2025-08-22 22:28:14.335 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:28:14.335 | INFO     | __main__:main:476 - 
+-  ------
+0  73.158
+-  ------
+2025-08-22 22:44:39.281 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:44:39.281 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:44:41.596 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset DocVQA_VAL has finished! 
+2025-08-22 22:44:41.596 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:44:41.597 | INFO     | __main__:main:476 - 
+-------  -------
+val      73.5228
+Overall  73.5228
+-------  -------
+2025-08-22 22:48:13.940 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:48:13.941 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:48:13.959 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 22:48:19.852 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset MMVP has finished! 
+2025-08-22 22:48:19.852 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:48:19.853 | INFO     | __main__:main:476 - 
+-------  ----
+split    none
+Overall  0.66
+-------  ----
+2025-08-22 22:54:29.871 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 22:54:29.871 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 22:54:29.891 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 22:54:43.703 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset RealWorldQA has finished! 
+2025-08-22 22:54:43.704 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 22:54:43.704 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    none
+Overall  0.5856209150326798
+-------  ------------------
+2025-08-22 23:07:22.828 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 23:07:22.828 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 23:07:22.848 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 23:08:20.913 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset CV-Bench-2D has finished! 
+2025-08-22 23:08:20.913 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 23:08:20.913 | INFO     | __main__:main:476 - 
+-------  ------------------
+split    2D
+COCO     0.8260869565217391
+ADE20K   0.688783570300158
+Overall  0.7574352634109486
+-------  ------------------
+2025-08-22 23:19:01.440 | INFO     | __main__:main:384 - args.retry: None, args.judge: qwen-plus
+2025-08-22 23:19:01.440 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'qwen-plus'}
+2025-08-22 23:19:01.491 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-08-22 23:20:31.288 | INFO     | __main__:main:469 - The evaluation of model cambrian_13b x dataset CV-Bench-3D has finished! 
+2025-08-22 23:20:31.289 | INFO     | __main__:main:470 - Evaluation Results:
+2025-08-22 23:20:31.289 | INFO     | __main__:main:476 - 
+--------  ------
+split     3D
+Overall   0.6075
+Depth     0.65
+Distance  0.565
+--------  ------

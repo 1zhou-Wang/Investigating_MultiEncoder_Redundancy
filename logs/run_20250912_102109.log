@@ -1,0 +1,47 @@
+2025-09-12 10:22:43.624 | ERROR    | __main__:main:494 - Model Eagle-X4-8B-Plus x Dataset MME combination failed: [Errno 32] Broken pipe, skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7febc7a232e0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7febc7a22170>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7febc7a220e0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 148, in infer_data
+    response = model.generate(message=struct, dataset=dataset_name)
+               │     │                │               └ 'MME'
+               │     │                └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/427.jpg'}, {'type': 'text', 'value': 'Is this artwo...
+               │     └ <function BaseModel.generate at 0x7febd6ac2c20>
+               └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7febc7a28d00>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/base.py", line 116, in generate
+    return self.generate_inner(message, dataset)
+           │    │              │        └ 'MME'
+           │    │              └ [{'type': 'image', 'value': '/mnt/petrelfs/wangyizhou1/LMUData/images/MME/427.jpg'}, {'type': 'text', 'value': 'Is this artwo...
+           │    └ <function Eagle.generate_inner at 0x7febc7c0b7f0>
+           └ <vlmeval.vlm.eagle.eagle_x.Eagle object at 0x7febc7a28d00>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/eagle_x.py", line 114, in generate_inner
+    save_vision_attention_scores(
+    └ <function save_vision_attention_scores at 0x7febc7c0b5b0>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle/save_attention_features.py", line 104, in save_vision_attention_scores
+    print(f"Saved attention data to {process_file_path} (total entries: {len(existing_data)})")
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+           │     │       └ {}
+           │     └ ('Saved attention data to attention_analysis/eagle_x5_mme_4_rank_3.pkl (total entries: 404)',)
+           └ <function _patch.<locals>.write_with_callbacks at 0x7febcc748160>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle/lib/python3.10/site-packages/wandb/sdk/lib/console_capture.py", line 168, in write_with_callbacks
+    n = orig_write(s)
+        │          └ 'Saved attention data to attention_analysis/eagle_x5_mme_4_rank_3.pkl (total entries: 404)'
+        └ <built-in method write of _io.TextIOWrapper object at 0x7fecbde25150>
+
+BrokenPipeError: [Errno 32] Broken pipe

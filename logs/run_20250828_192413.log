@@ -1,0 +1,60 @@
+2025-08-28 19:24:13.533 | WARNING  | __main__:main:221 - --reuse is set, will reuse the latest prediction & temporary pickle files
+2025-08-28 19:24:15.633 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:__init__:45 - Masking features from vision tower [0]
+2025-08-28 19:24:15.634 | INFO     | transformers_modules.Eagle2-9B.multi_backbone_channel_concatenation_encoder:load_vision_towers:68 - Skipping vision tower: palisiglip with index: 0
+2025-08-28 19:24:32.448 | ERROR    | __main__:main:494 - Model Eagle2-9B x Dataset MME combination failed: 'MultiBackboneChannelConcatenationVisionModel' object has no attribute 'hidden_size', skipping this combination.
+Traceback (most recent call last):
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 504, in <module>
+    main()
+    └ <function main at 0x7fb99a2081f0>
+
+> File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/run.py", line 365, in main
+    model = infer_data_job(
+            └ <function infer_data_job at 0x7fb99a1d7010>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 185, in infer_data_job
+    model = infer_data(
+            └ <function infer_data at 0x7fb99a1d6f80>
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/inference.py", line 118, in infer_data
+    model = supported_VLM[model_name](**kwargs) if isinstance(model, str) else model
+            │             │             │                     │                └ 'Eagle2-9B'
+            │             │             │                     └ 'Eagle2-9B'
+            │             │             └ {}
+            │             └ 'Eagle2-9B'
+            └ {'AKI': functools.partial(<class 'vlmeval.vlm.aki.AKI'>, name='AKI', ckpt_pth='Sony/AKI-4B-phi-3.5-mini'), 'TransCore_M': fun...
+
+  File "/mnt/petrelfs/wangyizhou1/MER/VLMEvalKit/vlmeval/vlm/eagle2/eagle2_chat.py", line 59, in __init__
+    self.model = AutoModel.from_pretrained(model_path, torch_dtype=torch.bfloat16,
+    │            │         │               │                       │     └ torch.bfloat16
+    │            │         │               │                       └ <module 'torch' from '/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/__init__.py'>
+    │            │         │               └ '../../checkpoints/Eagle2-9B'
+    │            │         └ <classmethod(<function _BaseAutoModelClass.from_pretrained at 0x7fb9a3549000>)>
+    │            └ <class 'transformers.models.auto.modeling_auto.AutoModel'>
+    └ <vlmeval.vlm.eagle2.eagle2_chat.Eagle2Chat object at 0x7fb99a200970>
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 561, in from_pretrained
+    return model_class.from_pretrained(
+           │           └ <classmethod(<function PreTrainedModel.from_pretrained at 0x7fb9a1f4c160>)>
+           └ <class 'transformers_modules.Eagle2-9B.modeling_eagle_chat.Eagle2ChatModel'>
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3594, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            │   │        │             └ {}
+            │   │        └ ()
+            │   └ Eagle2ChatConfig {
+            │       "_commit_hash": null,
+            │       "_name_or_path": "../../checkpoints/Eagle2-9B",
+            │       "architectures": [
+            │         "Eagle2...
+            └ <class 'transformers_modules.Eagle2-9B.modeling_eagle_chat.Eagle2ChatModel'>
+
+  File "/mnt/petrelfs/wangyizhou1/.cache/huggingface/modules/transformers_modules/Eagle2-9B/modeling_eagle_chat.py", line 90, in __init__
+    vit_hidden_size = self.vision_model.hidden_size
+                      └ Eagle2ChatModel(
+                          (vision_model): MultiBackboneChannelConcatenationVisionModel(
+                            (vision_model): MultiBackboneChannelConc...
+
+  File "/mnt/petrelfs/wangyizhou1/miniconda3/envs/eagle1/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1688, in __getattr__
+    raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
+
+AttributeError: 'MultiBackboneChannelConcatenationVisionModel' object has no attribute 'hidden_size'

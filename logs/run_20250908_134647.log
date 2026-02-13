@@ -1,0 +1,11 @@
+2025-09-08 13:46:50.897 | INFO     | __main__:main:384 - args.retry: None, args.judge: gpt-4o
+ prediction & temporary pickle files
+2025-09-08 13:46:50.155 | INFO     | __main__:main:324 - --reuse is set, will reuse the prediction file outputs/Eagle-X4-8B-Plus/T20250908_Gbd4aa605_all/Eagle-X4-8B-Plus_MME.xlsx.
+2025-09-08 13:46:50.897 | INFO     | __main__:main:384 - args.retry: None, args.judge: gpt-4o
+2025-09-08 13:46:50.897 | INFO     | __main__:main:414 - {'nproc': 4, 'verbose': True, 'retry': 3, 'model': 'gpt-4o'}
+2025-09-08 13:46:51.313 | INFO     | vlmeval.api.gpt:__init__:151 - Using API Base: http://35.220.164.252:3888/v1/
+2025-09-08 13:47:08.556 | ERROR    | vlmeval.api.gpt:generate_inner:238 - Error generating response: Request timed out.
+2025-09-08 13:47:08.556 | WARNING  | vlmeval.api.base:generate:286 - Failed to parse None as an http response: 'NoneType' object has no attribute 'text'. 
+2025-09-08 13:47:08.556 | INFO     | vlmeval.api.base:generate:289 - RetCode: 1
+Answer: Request timed out.
+Log: None
